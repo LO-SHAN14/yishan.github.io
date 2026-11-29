@@ -454,71 +454,6 @@
       display: block;
     }
 
-    /* 課本 p.108-110 綠色補充抄寫區 */
-    .copy-note-card {
-      background: #f0fdf4;
-      border: 1.5px solid #86efac;
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin-top: 24px;
-    }
-
-    .copy-note-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1.5px dashed #4ade80;
-    }
-
-    .copy-note-header h3 {
-      font-size: 1.12rem;
-      color: #166534;
-    }
-
-    .copy-item {
-      background: #fff;
-      border: 1px solid #bbf7d0;
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-    }
-
-    .copy-quote {
-      font-weight: 700;
-      color: var(--primary);
-      font-size: 1rem;
-      margin-bottom: 4px;
-    }
-
-    .copy-green-text {
-      color: #15803d;
-      font-size: 0.95rem;
-      font-weight: 600;
-      background: #f0fdf4;
-      padding: 6px 10px;
-      border-radius: 6px;
-      border-left: 3.5px solid #22c55e;
-    }
-
-    .copy-green-text.masked {
-      color: transparent;
-      text-shadow: 0 0 7px rgba(21, 128, 61, 0.45);
-      user-select: none;
-      cursor: pointer;
-    }
-
-    .copy-green-text.masked::after {
-      content: "（點擊顯示重點，方便自我默背／抄寫）";
-      color: #166534;
-      text-shadow: none;
-      font-size: 0.82rem;
-      margin-left: 6px;
-    }
-
     .mini-btn {
       background: #fff;
       border: 1px solid #16a34a;
@@ -808,7 +743,7 @@
       </div>
       <div class="stage-tab" onclick="switchStage(2, this)">
         <span class="step-num">關卡二</span>
-        <span class="step-title">點擊精讀與文意抄寫</span>
+        <span class="step-title">課文逐字點擊精讀</span>
         <span class="step-time">建議 16 分鐘</span>
       </div>
       <div class="stage-tab" onclick="switchStage(3, this)">
@@ -900,12 +835,12 @@
         </table>
 
         <div class="action-row" style="justify-content: flex-end;">
-          <button class="btn-primary" onclick="goStage(2)">前往關卡二：逐字點擊精讀與文意抄寫 ➔</button>
+          <button class="btn-primary" onclick="goStage(2)">前往關卡二：課文逐字點擊精讀 ➔</button>
         </div>
       </div>
     </section>
 
-    <!-- 關卡二：逐字點擊精讀 + p.108~110 綠色文意理解抄寫 -->
+    <!-- 關卡二：逐字點擊精讀 -->
     <section id="stage-2" class="stage-section">
       <div class="card">
         <div class="card-header">
@@ -955,7 +890,7 @@
 
           <div class="inline-gloss-box" id="gloss-box-2">
             <div class="inline-gloss-empty" id="gloss-empty-2">
-              👆 點擊上方第二段畫底線的字詞，解釋會顯示在這裡（留意「行」與「當」的讀音與詞性）。
+              👆 點擊上方第二段畫底線的字詞，解釋會顯示在這裡（留意「行」與「當」的詞性變化）。
             </div>
             <div class="inline-gloss-content" id="gloss-content-2">
               <div class="gloss-header-row">
@@ -1033,22 +968,6 @@
           </div>
         </div>
 
-        <!-- 課本 p.108~110 綠色文意理解抄寫區 -->
-        <div class="copy-note-card">
-          <div class="copy-note-header">
-            <h3>✍️ 課本 p.108～110「文意理解」重點抄寫區（綠色補充筆記）</h3>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <button class="mini-btn" id="maskToggleBtn" onclick="toggleAllMasks()">🙈 遮罩綠字（自我背誦）</button>
-              <button class="mini-btn" onclick="copyAllNotes(this)">📋 複製全部筆記</button>
-            </div>
-          </div>
-          <p style="font-size: 0.9rem; color: #166534; margin-bottom: 12px;">
-            請對照課本第 108～110 頁課文旁綠色重點框，將以下文意理解筆記抄寫在課本對應段落旁：
-          </p>
-
-          <div id="copyNotesList"></div>
-        </div>
-
         <div class="action-row">
           <button class="btn-secondary" onclick="goStage(1)">⬅ 回關卡一</button>
           <button class="btn-primary" onclick="goStage(3)">前往關卡三：多義字比較與計分 ➔</button>
@@ -1056,20 +975,20 @@
       </div>
     </section>
 
-    <!-- 關卡三：本課一字多義比較表（純課內四欄） + 計分測驗 -->
+    <!-- 關卡三：本課一字多義比較表（純字義與詞性，無注音） + 計分測驗 -->
     <section id="stage-3" class="stage-section">
       <div class="card">
         <div class="card-header">
           <h2>📊 段考必考：本課重要「一字多義」比較表</h2>
-          <span class="hint-pill">完全對照課本與備課用書，先比較詞性與字義，再挑戰下方計分測驗！</span>
+          <span class="hint-pill">完全對照備課用書 P.119-2，先比較詞性與字義，再挑戰下方計分測驗！</span>
         </div>
 
         <table class="data-table">
           <thead>
             <tr>
               <th style="width: 80px; text-align: center;">字</th>
-              <th style="width: 22%;">讀音／詞性</th>
-              <th style="width: 32%;">字義</th>
+              <th style="width: 18%;">詞性</th>
+              <th style="width: 34%;">字義</th>
               <th>本課例句</th>
             </tr>
           </thead>
@@ -1077,12 +996,12 @@
             <!-- 當 -->
             <tr>
               <td class="word-group-cell" rowspan="2">當</td>
-              <td>ㄉㄤˋ（名詞）</td>
+              <td>名詞</td>
               <td>判決（判決結果）</td>
               <td>① 廷尉奏「當」<br>② 廷尉「當」是也</td>
             </tr>
             <tr>
-              <td>ㄉㄤˋ（動詞）</td>
+              <td>動詞</td>
               <td>
                 判處
                 <span class="sub-note">※ 另一說：「當罰金」的「當」解作副詞「應當」</span>
@@ -1093,12 +1012,12 @@
             <!-- 行 -->
             <tr>
               <td class="word-group-cell" rowspan="2">行</td>
-              <td>ㄒㄧㄥˊ（動詞）</td>
+              <td>動詞</td>
               <td>出巡</td>
               <td>上「行」，出中渭橋</td>
             </tr>
             <tr>
-              <td>ㄏㄤˊ（名詞）</td>
+              <td>名詞</td>
               <td>隊伍</td>
               <td>以為「行」已過</td>
             </tr>
@@ -1106,12 +1025,12 @@
             <!-- 為 -->
             <tr>
               <td class="word-group-cell" rowspan="2">為</td>
-              <td>ㄨㄟˊ（動詞）</td>
+              <td>動詞</td>
               <td>當、擔任</td>
               <td>釋之「為」廷尉</td>
             </tr>
             <tr>
-              <td>ㄨㄟˋ（介詞）</td>
+              <td>介詞</td>
               <td>因為</td>
               <td>一傾而天下用法皆「為」輕重</td>
             </tr>
@@ -1119,7 +1038,7 @@
             <!-- 是 -->
             <tr>
               <td class="word-group-cell" rowspan="2">是</td>
-              <td>ㄕˋ（代詞）</td>
+              <td>代詞</td>
               <td>
                 此、這（這樣一來）
                 <span class="sub-note">※ 另一說作指示形容詞，形容「法」</span>
@@ -1127,7 +1046,7 @@
               <td>「是」法不信於民也</td>
             </tr>
             <tr>
-              <td>ㄕˋ（形容詞）</td>
+              <td>形容詞</td>
               <td>正確的</td>
               <td>廷尉當「是」也</td>
             </tr>
@@ -1135,12 +1054,12 @@
             <!-- 使 -->
             <tr>
               <td class="word-group-cell" rowspan="2">使</td>
-              <td>ㄕˇ（動詞）</td>
+              <td>動詞</td>
               <td>派遣</td>
               <td>於是「使」騎捕</td>
             </tr>
             <tr>
-              <td>ㄕˇ（連詞）</td>
+              <td>連詞</td>
               <td>
                 假使
                 <span class="sub-note">※ 另一說作動詞「派人」解</span>
@@ -1151,12 +1070,12 @@
             <!-- 下 -->
             <tr>
               <td class="word-group-cell" rowspan="2">下</td>
-              <td>ㄒㄧㄚˋ（名詞）</td>
+              <td>名詞</td>
               <td>低處、底部</td>
               <td>① 從橋「下」走出<br>② 匿橋「下」</td>
             </tr>
             <tr>
-              <td>ㄒㄧㄚˋ（動詞）</td>
+              <td>動詞</td>
               <td>上位者交付任務給下位者</td>
               <td>今既「下」廷尉</td>
             </tr>
@@ -1164,17 +1083,17 @@
             <!-- 之 -->
             <tr>
               <td class="word-group-cell" rowspan="3">之</td>
-              <td>ㄓ（代詞）</td>
+              <td>代詞</td>
               <td>他、它（指縣人、罪或犯罪的事）</td>
               <td>① 屬「之」廷尉 ② 而廷尉乃當「之」罰金<br>③ 今法如此而更重「之」 ④ 上使立誅「之」則已<br>⑤ 唯陛下察「之」</td>
             </tr>
             <tr>
-              <td>ㄓ（助詞）</td>
+              <td>助詞</td>
               <td>的</td>
               <td>廷尉，天下「之」平也</td>
             </tr>
             <tr>
-              <td>ㄓ（助詞）</td>
+              <td>助詞</td>
               <td>置於時間詞後，補足音節、無義</td>
               <td>久「之」，以為行已過</td>
             </tr>
@@ -1305,7 +1224,7 @@
         zhuyin: 'ㄨㄟˊ',
         pos: '動詞',
         meaning: '當、擔任。',
-        note: '對照第四段「皆為輕重」的「為（ㄨㄟˋ）」，後者作介詞「因為」解，讀音與詞性皆不同！'
+        note: '對照第四段「皆為輕重」的「為」，後者作介詞「因為」解，詞性與字義皆不同！'
       },
       '廷尉': {
         word: '廷尉',
@@ -1326,7 +1245,7 @@
         zhuyin: 'ㄒㄧㄥˊ',
         pos: '動詞',
         meaning: '出巡。',
-        note: '★重要破音字！此處讀 ㄒㄧㄥˊ（動詞，出巡）；第二段「以為行已過」的「行」讀 ㄏㄤˊ（名詞，隊伍）。'
+        note: '★重要一字多義！此處作動詞「出巡」解；第二段「以為行已過」的「行」作名詞「隊伍」解。'
       },
       '中渭橋': {
         word: '中渭橋',
@@ -1410,7 +1329,7 @@
         zhuyin: 'ㄏㄤˊ',
         pos: '名詞',
         meaning: '隊伍。',
-        note: '★重要破音字！此處讀 ㄏㄤˊ（名詞，隊伍）；第一段「上行」的「行」讀 ㄒㄧㄥˊ（動詞，出巡）。'
+        note: '★重要一字多義！此處作名詞「隊伍」解；第一段「上行」的「行」作動詞「出巡」解。'
       },
       '即': {
         word: '即',
@@ -1438,7 +1357,7 @@
         zhuyin: 'ㄗㄡˋ ㄉㄤˋ',
         pos: '動詞＋名詞',
         meaning: '向皇上報告判決結果。「奏」：上奏報告；「當」：判決（名詞）。',
-        note: '★「當」字在此讀 ㄉㄤˋ（四聲，名詞），與下一句「當罰金」的動詞「當（判處）」詞性不同！'
+        note: '★「當」字在此作名詞「判決（結果）」解，與下一句「當罰金」的動詞「當（判處）」詞性不同！'
       },
       '當_判': {
         word: '當',
@@ -1585,7 +1504,7 @@
         zhuyin: 'ㄨㄟˋ',
         pos: '介詞',
         meaning: '因為（原句省略代詞「之」，即「用法皆為之輕重」）。',
-        note: '注意讀音為四聲 ㄨㄟˋ！意指天下執行法律者都將「因為廷尉偏斜」而有或輕或重的差別。'
+        note: '對照第一段「釋之為廷尉」的「為（動詞，擔任）」，此處作介詞「因為」解。'
       },
       '民安所措其手足': {
         word: '民安所措其手足',
@@ -1656,104 +1575,13 @@
       btn.textContent = isOpen ? '🙈 隱藏白話語譯' : '👀 顯示白話語譯';
     }
 
-    // 課本 p.108~110 綠色文意理解抄寫筆記
-    var copyNotesData = [
-      {
-        page: 'p.109 第二段',
-        quote: '「縣人來，聞蹕，匿橋下。久之，以為行已過，即出，見乘輿車騎，即走耳。」',
-        green: '由犯人的自白，可知其犯蹕是無心之過，其情可憫。由語句短促，表現出惶恐、緊張、害怕的心情。'
-      },
-      {
-        page: 'p.109 第二段',
-        quote: '「廷尉奏當：『一人犯蹕，當罰金。』」',
-        green: '張釋之依法判決：「當罰金」（漢代律法：一人犯蹕，罰金四兩，二人以上，罪當加等），可見釋之乃依法斷案。'
-      },
-      {
-        page: 'p.109 第三段',
-        quote: '「此人親驚吾馬，吾馬賴柔和，令他馬，固不敗傷我乎？而廷尉乃當之罰金！」',
-        green: '連用三個「馬」字，凸顯文帝很在意馬車被驚動的事；文帝認為自己可能因此受傷，所以是犯上之罪，應判重刑，認為廷尉的判決不當。'
-      },
-      {
-        page: 'p.110 第四段',
-        quote: '「法者，天子所與天下公共也。今法如此而更重之，是法不信於民也。」',
-        green: '強調法律的公平性（法律之前，人人平等），執法須名正言順，才能取信於民。'
-      },
-      {
-        page: 'p.110 第四段',
-        quote: '「且方其時，上使立誅之則已。」',
-        green: '點出當時君王掌握生殺大權（先肯定皇權，再據理勸諫）。'
-      },
-      {
-        page: 'p.110 第四段',
-        quote: '「今既下廷尉，廷尉，天下之平也，一傾而天下用法皆為輕重，民安所錯其手足？」',
-        green: '強調法律的尊嚴性——司法獨立，不受外力干擾，執法者要尊重法律、公正無私，否則人民將無所適從。'
-      },
-      {
-        page: 'p.110 第四段',
-        quote: '「良久，上曰：『廷尉當是也。』」',
-        green: '文帝深思（從反對到認同、接納）後，終於同意廷尉的判決。由此可見：① 文帝有採納忠言的雅量；② 文帝是位從善如流的明君。'
-      }
-    ];
-
-    var allMasked = false;
-
-    function renderCopyNotes() {
-      var container = document.getElementById('copyNotesList');
-      var html = '';
-      for (var i = 0; i < copyNotesData.length; i++) {
-        var item = copyNotesData[i];
-        html += '<div class="copy-item">' +
-          '<div class="copy-quote">【' + item.page + '】' + item.quote + '</div>' +
-          '<div class="copy-green-text" id="green-note-' + i + '" onclick="toggleSingleMask(' + i + ')">' + item.green + '</div>' +
-          '</div>';
-      }
-      container.innerHTML = html;
-    }
-
-    function toggleSingleMask(idx) {
-      var el = document.getElementById('green-note-' + idx);
-      if (el.classList.contains('masked')) {
-        el.classList.remove('masked');
-      }
-    }
-
-    function toggleAllMasks() {
-      allMasked = !allMasked;
-      var btn = document.getElementById('maskToggleBtn');
-      btn.textContent = allMasked ? '👀 全部顯示綠字' : '🙈 遮罩綠字（自我背誦）';
-      for (var i = 0; i < copyNotesData.length; i++) {
-        var el = document.getElementById('green-note-' + i);
-        if (allMasked) {
-          el.classList.add('masked');
-        } else {
-          el.classList.remove('masked');
-        }
-      }
-    }
-
-    function copyAllNotes(btn) {
-      var lines = ['【〈張釋之執法〉課本 p.108～110 文意理解重點筆記】'];
-      for (var i = 0; i < copyNotesData.length; i++) {
-        lines.push((i + 1) + '. ' + copyNotesData[i].page + ' ' + copyNotesData[i].quote + '\n   → ' + copyNotesData[i].green);
-      }
-      var text = lines.join('\n');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          btn.textContent = '✅ 已複製全部筆記！';
-          setTimeout(function () { btn.textContent = '📋 複製全部筆記'; }, 2000);
-        });
-      }
-    }
-
-    renderCopyNotes();
-
-    // 關卡三：一字多義計分練習（共 7 題，每題 5 分，滿分 35 分）
+    // 關卡三：一字多義計分練習（共 7 題，每題 5 分，滿分 35 分，完全不含注音）
     var polyQuestions = [
       {
         sentence: '廷尉奏「當」：「一人犯蹕，當罰金。」',
         options: ['判決（判決結果，名詞）', '判處（動詞）', '擔任（動詞）'],
         answer: 0,
-        exp: '「奏當」是「向皇上報告判決結果」，故「當」為名詞（ㄉㄤˋ）；後面「當罰金」的「當」才是動詞「判處」。'
+        exp: '「奏當」是「向皇上報告判決結果」，故「當」為名詞；後面「當罰金」的「當」才是動詞「判處」。'
       },
       {
         sentence: '而廷尉乃「當」之罰金！',
@@ -1763,15 +1591,15 @@
       },
       {
         sentence: '久之，以為「行」已過，即出。',
-        options: ['出巡（動詞，ㄒㄧㄥˊ）', '隊伍（名詞，ㄏㄤˊ）', '走路（動詞，ㄒㄧㄥˊ）'],
+        options: ['出巡（動詞）', '隊伍（名詞）', '走路（動詞）'],
         answer: 1,
-        exp: '此處指皇上出巡的儀仗「隊伍」，讀作 ㄏㄤˊ（名詞）；第一段「上行」的「行」才讀 ㄒㄧㄥˊ（動詞，出巡）。'
+        exp: '此處指皇上出巡的儀仗「隊伍」，作名詞解；第一段「上行」的「行」才作動詞「出巡」解。'
       },
       {
         sentence: '一傾而天下用法皆「為」輕重。',
-        options: ['當、擔任（動詞，ㄨㄟˊ）', '因為（介詞，ㄨㄟˋ）', '被（介詞，ㄨㄟˊ）'],
+        options: ['當、擔任（動詞）', '因為（介詞）', '被（介詞）'],
         answer: 1,
-        exp: '原句省略代詞「之」，即「皆為之輕重」，意為「都因為（廷尉偏斜）而有輕重之別」，「為」讀四聲 ㄨㄟˋ（介詞，因為）。'
+        exp: '原句省略代詞「之」，即「皆為之輕重」，意為「都因為（廷尉偏斜）而有輕重之別」，「為」作介詞「因為」解。'
       },
       {
         sentence: '「是」法不信於民也。',
@@ -1877,26 +1705,26 @@
         exp: '題幹與 (B)「兒童急走追黃蝶」的「走」皆作動詞「奔跑」解。(A)散步；(C)趨向；(D)失去原有風味。'
       },
       {
-        q: '3. 下列各組「 」中的字，何者讀音完全相同？',
+        q: '3. 下列各組「 」中的字，何者詞性與字義完全「相同」？',
         options: [
           '(A) 上「行」出中渭橋 ／ 以為「行」已過',
-          '(B) 廷尉奏「當」 ／ 一人犯蹕，「當」罰金',
-          '(C) 「乘」輿馬驚 ／ 趁虛而「乘」',
-          '(D) 「屬」之廷尉 ／ 專屬「屬」地'
+          '(B) 廷尉奏「當」 ／ 廷尉「當」是也',
+          '(C) 「是」法不信於民也 ／ 廷尉當「是」也',
+          '(D) 釋之「為」廷尉 ／ 天下用法皆「為」輕重'
         ],
         answer: 1,
-        exp: '(B)兩個「當」皆讀 ㄉㄤˋ（前者為名詞「判決結果」，後者為動詞「判處」）。(A)ㄒㄧㄥˊ／ㄏㄤˊ；(C)ㄕㄥˋ／ㄔㄥˊ；(D)ㄓㄨˇ／ㄕㄨˇ。'
+        exp: '(B)兩個「當」皆作名詞「判決（結果）」解。(A)動詞「出巡」／名詞「隊伍」；(C)代詞「此、這」／形容詞「正確的」；(D)動詞「擔任」／介詞「因為」。'
       },
       {
-        q: '4. 下列各組「 」中的字義，何者兩兩「相同」？',
+        q: '4. 下列各組「 」中的字義，何者兩兩「不同」？',
         options: [
-          '(A) 釋之「為」廷尉 ／ 天下用法皆「為」輕重',
-          '(B) 「是」法不信於民也 ／ 廷尉當「是」也',
-          '(C) 於是「使」騎捕 ／ 上「使」立誅之則已（依課本主解）',
-          '(D) 廷尉奏「當」 ／ 廷尉「當」是也'
+          '(A) 有一人從橋下「走」出 ／ 見乘輿車騎，即「走」耳',
+          '(B) 從橋「下」走出 ／ 今既「下」廷尉',
+          '(C) 一人犯「蹕」，當罰金 ／ 縣人來，聞「蹕」',
+          '(D) 屬「之」廷尉 ／ 上使立誅「之」則已'
         ],
-        answer: 3,
-        exp: '(D)兩個「當」皆作名詞「判決（結果）」解。(A)擔任／因為；(B)此、這／正確的；(C)派遣／假使。'
+        answer: 1,
+        exp: '(B)前者為名詞「低處、底部」，後者為動詞「上位者交付任務給下位者」。(A)皆為「奔跑」；(C)皆指帝王出巡禁止通行的交通管制；(D)皆作代詞，指犯蹕的縣人。'
       },
       {
         q: '5. 下列文句「 」中「之」字的詞性與用法，何者與其他三者「不同」？',
