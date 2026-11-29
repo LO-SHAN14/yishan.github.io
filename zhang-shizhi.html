@@ -41,7 +41,6 @@
       top: 0;
       z-index: 100;
       background: rgba(27, 67, 50, 0.96);
-      backdrop-filter: blur(8px);
       color: #fff;
       padding: 12px 20px;
       box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
@@ -59,6 +58,7 @@
 
     .course-badge {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 10px;
     }
@@ -106,7 +106,6 @@
       border-radius: 999px;
       font-size: 0.8rem;
       cursor: pointer;
-      transition: background 0.2s;
     }
 
     .timer-btn:hover {
@@ -187,16 +186,10 @@
     /* Section Panels */
     .stage-section {
       display: none;
-      animation: fadeIn 0.25s ease;
     }
 
     .stage-section.active {
       display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .card {
@@ -229,4 +222,225 @@
 
     .hint-pill {
       font-size: 0.84rem;
-      color
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Stage 1: Author & Shiji Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .info-box {
+      background: #faf8f3;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .info-box h3 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .info-box ul {
+      padding-left: 20px;
+      font-size: 0.95rem;
+      color: #333;
+    }
+
+    .info-box li {
+      margin-bottom: 5px;
+    }
+
+    .shiji-5-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.93rem;
+    }
+
+    .shiji-5-table th, .shiji-5-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .shiji-5-table th {
+      background: var(--primary-light);
+      color: var(--primary);
+      width: 18%;
+    }
+
+    /* Stage 2: Interactive Text Reading (Per-Paragraph Gloss Box) */
+    .para-block {
+      background: #fcfbf7;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .para-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .para-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 12px;
+      border-radius: 8px;
+    }
+
+    .toggle-trans-btn {
+      background: #fff;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-trans-btn:hover, .toggle-trans-btn.open {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .classical-text {
+      font-size: 1.32rem;
+      line-height: 2.15;
+      letter-spacing: 0.5px;
+      color: #18181b;
+      padding: 6px 4px;
+    }
+
+    .gloss-word {
+      display: inline-block;
+      border-bottom: 2.5px dashed #d97706;
+      background: rgba(254, 243, 199, 0.65);
+      padding: 0 4px;
+      margin: 0 1px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .gloss-word:hover {
+      background: #fde68a;
+    }
+
+    .gloss-word.selected {
+      background: #d97706;
+      color: #fff;
+      border-bottom-color: #92400e;
+    }
+
+    /* Per-Paragraph Inline Gloss Card */
+    .inline-gloss-box {
+      margin-top: 12px;
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-left: 5px solid #d97706;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .inline-gloss-empty {
+      color: #92400e;
+      font-size: 0.92rem;
+    }
+
+    .inline-gloss-content {
+      display: none;
+    }
+
+    .inline-gloss-content.active {
+      display: block;
+    }
+
+    .gloss-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .gloss-word-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--crimson);
+    }
+
+    .gloss-zhuyin {
+      font-size: 0.95rem;
+      color: #4b5563;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      padding: 1px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .gloss-pos {
+      font-size: 0.85rem;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 1px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .gloss-meaning {
+      font-size: 1rem;
+      color: #1f2937;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .gloss-note {
+      font-size: 0.9rem;
+      color: #57534e;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+
+    /* Hidden Translation Box by Default */
+    .translation-box {
+      display: none;
+      margin-top: 12px;
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      color: #1f2937;
+      line-height: 1.8;
+    }
+
+    .translation-box.open {
+      display: block;
+    }
+
+    /* Stage 3: Tone, Reframing & Polysemy */
+    .tone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto
