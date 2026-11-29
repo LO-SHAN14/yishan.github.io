@@ -1167,8 +1167,7 @@
   </footer>
 
   <script>
-    // 請將下方網址替換為您部署 Google Apps Script 後取得的 /exec 網址
-    var GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzqRYumvNlZ6muwCvzgDcTe4Z2hyeQZBiRh5AuiOUqA5mOT5ojQ5162KjgHLkskvwvt/exec;
+    var GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzqRYumvNlZ6muwCvzgDcTe4Z2hyeQZBiRh5AuiOUqA5mOT5ojQ5162KjgHLkskvwvt/exec';
 
     var lastQuizScore = 0;
     var lastQuizDetail = '';
@@ -1898,7 +1897,7 @@
         return;
       }
 
-      if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL === 'https://script.google.com/macros/s/AKfycbzqRYumvNlZ6muwCvzgDcTe4Z2hyeQZBiRh5AuiOUqA5mOT5ojQ5162KjgHLkskvwvt/exec') {
+      if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL') {
         statusEl.style.color = '#991b1b';
         statusEl.textContent = '尚未設定 Apps Script 網址，請先填入 GAS_WEB_APP_URL。';
         return;
