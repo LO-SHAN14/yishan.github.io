@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>張釋之執法（第二節課）｜國二上 45分鐘深化探究站</title>
+  <style>
+    :root {
+      --bg-paper: #f7f4ec;
+      --bg-card: #ffffff;
+      --ink-dark: #1f2421;
+      --ink-muted: #5a635e;
+      --primary: #1b4332;
+      --primary-light: #e8f1ec;
+      --accent: #b45309;
+      --accent-light: #fef3c7;
+      --crimson: #991b1b;
+      --crimson-light: #fee2e2;
+      --indigo: #1e3a8a;
+      --indigo-light: #eff6ff;
+      --border: #dfd8c8;
+      --shadow: 0 4px 16px rgba(31, 36, 33, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+      line-height: 1.75;
+      padding-bottom: 48px;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(27, 67, 50, 0.96);
+      color: #fff;
+      padding: 12px 20px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .top-bar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .course-badge {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .course-badge .tag {
+      background: #0284c7;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    .course-badge h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+
+    .timer-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fde68a;
+      min-width: 56px;
+      text-align: center;
+    }
+
+    .timer-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .timer-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+
+    .stage-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 680px) {
+      .stage-nav {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stage-tab {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .stage-tab:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .stage-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .stage-tab .step-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      opacity: 0.85;
+      display: block;
+    }
+
+    .stage-tab .step-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 2px 0;
+      display: block;
+    }
+
+    .stage-tab .step-time {
+      font-size: 0.76rem;
+      background: rgba(0, 0, 0, 0.06);
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .stage-tab.active .step-time {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fde68a;
+    }
+
+    .stage-section {
+      display: none;
+    }
+
+    .stage-section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .card-header h2 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hint-pill {
+      font-size: 0.84rem;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* 關卡一：結構脈絡與雙層論證 */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 760px) {
+      .flow-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .flow-step {
+      background: #faf8f3;
+      border: 1.5px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px;
+      position: relative;
+    }
+
+    .flow-step .f-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--primary);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .flow-step h3 {
+      font-size: 1.05rem;
+      color: var(--ink-dark);
+      margin-bottom: 6px;
+    }
+
+    .flow-step p {
+      font-size: 0.9rem;
+      color: #374151;
+      line-height: 1.65;
+    }
+
+    .arg-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .arg-card {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .arg-card.layer2 {
+      background: var(--indigo-light);
+      border-color: #93c5fd;
+    }
+
+    .arg-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .arg-card.layer2 .arg-title {
+      color: var(--indigo);
+    }
+
+    .arg-quote {
+      background: #fff;
+      border-left: 4px solid var(--accent);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+    }
+
+    .arg-card.layer2 .arg-quote {
+      border-left-color: var(--indigo);
+    }
+
+    .arg-list {
+      padding-left: 18px;
+      font-size: 0.93rem;
+      color: #374151;
+    }
+
+    .arg-list li {
+      margin-bottom: 5px;
+    }
+
+    /* 關卡二：人物形象對比與細節剖析 */
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .char-box {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      background: #fcfbf7;
+    }
+
+    .char-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .char-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .char-role {
+      font-size: 0.82rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .char-box ul {
+      padding-left: 18px;
+      font-size: 0.94rem;
+    }
+
+    .char-box li {
+      margin-bottom: 7px;
+    }
+
+    .detail-accordion {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .detail-q {
+      width: 100%;
+      text-align: left;
+      background: #faf8f3;
+      border: none;
+      padding: 13px 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .detail-q:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .detail-a {
+      display: none;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.94rem;
+      color: #374151;
+      background: #fff;
+    }
+
+    .detail-a.open {
+      display: block;
+    }
+
+    /* 表格與計分練習 */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid var(--border);
+      padding: 11px 14px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .data-table th {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .data-table tr:nth-child(even) td {
+      background: #fcfbf7;
+    }
+
+    .badge-type {
+      display: inline-block;
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .mini-btn {
+      background: #fff;
+      border: 1px solid #16a34a;
+      color: #166534;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .poly-score-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--primary-light);
+      border: 1.5px solid #a7f3d0;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .poly-score-text {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .poly-score-num {
+      font-size: 1.25rem;
+      color: var(--crimson);
+      font-weight: 800;
+    }
+
+    .poly-item {
+      background: #fcfbf7;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .poly-sentence {
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .poly-sentence span {
+      color: var(--crimson);
+      text-decoration: underline;
+      font-weight: 800;
+    }
+
+    .poly-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .poly-opt-btn {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .poly-opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .poly-opt-btn:disabled {
+      cursor: default;
+    }
+
+    .poly-opt-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .poly-opt-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .poly-feedback {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: #374151;
+      background: #fff;
+      padding: 6px 10px;
+      border-left: 3.5px solid var(--accent);
+      border-radius: 6px;
+    }
+
+    .poly-feedback.show {
+      display: block;
+    }
+
+    /* 關卡四：測驗與傳送 */
+    .quiz-item {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+      background: #fff;
+    }
+
+    .quiz-item.answered-correct {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .quiz-item.answered-wrong {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    .quiz-q {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #111827;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 9px;
+      background: #fafafa;
+      cursor: pointer;
+      font-size: 0.96rem;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .quiz-option input {
+      margin-top: 4px;
+      accent-color: var(--primary);
+    }
+
+    .quiz-explanation {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #fff;
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #374151;
+    }
+
+    .quiz-explanation.show {
+      display: block;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #143326;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .score-banner {
+      display: none;
+      background: linear-gradient(135deg, #1b4332, #2d6a4f);
+      color: #fff;
+      padding: 20px 24px;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .score-banner.show {
+      display: block;
+    }
+
+    .score-big {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fde68a;
+      margin: 4px 0;
+    }
+
+    .submit-score-box {
+      margin-top: 24px;
+      padding: 18px 20px;
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 12px;
+    }
+
+    .submit-score-box h3 {
+      font-size: 1.05rem;
+      color: #166534;
+      margin-bottom: 10px;
+    }
+
+    .submit-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .submit-fields input {
+      padding: 9px 12px;
+      border: 1.5px solid #bbf7d0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    .submit-status {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #166534;
+    }
+
+    .site-footer {
+      max-width: 980px;
+      margin: 36px auto 0;
+      padding: 18px 16px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    .designer-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 4px 14px;
+      border: 1.5px solid var(--crimson);
+      color: var(--crimson);
+      background: #fffafa;
+      border-radius: 6px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="course-badge">
+        <span class="tag">八年級上學期（國二上）｜翰林第三冊 L7｜第二節課</span>
+        <h1>張釋之執法・45分鐘深化探究站</h1>
+      </div>
+      <div class="timer-box" title="一節課 45 分鐘進度計時">
+        <span>⏱️ 課堂計時</span>
+        <span id="timerDisplay" class="timer-display">45:00</span>
+        <button id="timerToggleBtn" class="timer-btn" onclick="toggleTimer()">暫停</button>
+        <button class="timer-btn" onclick="resetTimer()">重設</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="stage-nav" aria-label="自學關卡導覽">
+      <div class="stage-tab active" onclick="switchStage(1, this)">
+        <span class="step-num">關卡一</span>
+        <span class="step-title">文脈結構與雙層論證</span>
+        <span class="step-time">建議 8 分鐘</span>
+      </div>
+      <div class="stage-tab" onclick="switchStage(2, this)">
+        <span class="step-num">關卡二</span>
+        <span class="step-title">人物形象與寫作細節</span>
+        <span class="step-time">建議 12 分鐘</span>
+      </div>
+      <div class="stage-tab" onclick="switchStage(3, this)">
+        <span class="step-num">關卡三</span>
+        <span class="step-title">句型修辭辨析與計分</span>
+        <span class="step-time">建議 12 分鐘</span>
+      </div>
+      <div class="stage-tab" onclick="switchStage(4, this)">
+        <span class="step-num">關卡四</span>
+        <span class="step-title">10題段考統整測驗</span>
+        <span class="step-time">建議 13 分鐘</span>
+      </div>
+    </nav>
+
+    <!-- 關卡一：文脈結構與雙層論證 -->
+    <section id="stage-1" class="stage-section active">
+      <div class="card">
+        <div class="card-header">
+          <h2>🧭 全文脈絡梳理：起、承、轉、合四段結構</h2>
+          <span class="hint-pill">掌握事件因果與張釋之「以退為進」的說服藝術</span>
+        </div>
+
+        <div class="flow-grid">
+          <div class="flow-step">
+            <span class="f-badge">起｜第一段</span>
+            <h3>橋下驚馬，交付廷尉</h3>
+            <p>漢文帝出巡經過中渭橋，縣人從橋下跑出驚嚇乘輿之馬。文帝派騎兵逮捕後，選擇<strong>「屬之廷尉」</strong>（交由司法審理，而非當場處死）。</p>
+          </div>
+          <div class="flow-step">
+            <span class="f-badge">承｜第二段</span>
+            <h3>審明無心，依法判罰</h3>
+            <p>釋之審問得知縣人躲橋下許久，<strong>誤以為隊伍已過</strong>才出來，見車騎驚慌逃跑，實屬無心之過，故依漢律判處<strong>「當罰金」</strong>。</p>
+          </div>
+          <div class="flow-step" style="border-top-color: var(--crimson);">
+            <span class="f-badge" style="background: var(--crimson);">轉｜第三段</span>
+            <h3>文帝大怒，嫌判太輕</h3>
+            <p>文帝從<strong>個人安危與帝王威嚴</strong>出發，認為幸好馬性柔和才未摔傷自己，對廷尉僅判處罰金感到強烈不滿。</p>
+          </div>
+          <div class="flow-step" style="border-top-color: var(--accent);">
+            <span class="f-badge" style="background: var(--accent);">合｜第四段</span>
+            <h3>據理力爭，明君納諫</h3>
+            <p>釋之從<strong>法律公平性</strong>與<strong>司法公信力</strong>兩大層面勸諫；文帝深思「良久」後認同原判，君臣共同成就法治典範。</p>
+          </div>
+        </div>
+
+        <h3 style="font-size: 1.08rem; color: var(--primary); margin: 10px 0 6px;">⚖️ 段考核心：張釋之說服漢文帝的「雙層論證邏輯」</h3>
+        <p style="font-size: 0.94rem; color: #374151; margin-bottom: 10px;">
+          面對盛怒的皇帝，張釋之沒有硬碰硬指責君王，而是分兩層層遞說理，成功化解危機：
+        </p>
+
+        <div class="arg-cards">
+          <div class="arg-card">
+            <div class="arg-title">第一層：法律的公平性（立論根基）</div>
+            <div class="arg-quote">「法者，天子所與天下公共也。今法如此而更重之，是法不信於民也。」</div>
+            <ul class="arg-list">
+              <li><strong>核心觀點</strong>：法律是天子與天下百姓共同遵守的準則，連皇帝也不能隨個人喜怒任意改動。</li>
+              <li><strong>反面推論</strong>：若依法該罰金卻因皇帝生氣而加重刑罰，法律就會失去人民的信任（<strong>法不信於民</strong>）。</li>
+            </ul>
+          </div>
+
+          <div class="arg-card layer2">
+            <div class="arg-title">第二層：司法的公正性（以退為進）</div>
+            <div class="arg-quote">「且方其時，上使立誅之則已。今既下廷尉，廷尉，天下之平也，一傾而天下用法皆為輕重，民安所措其手足？」</div>
+            <ul class="arg-list">
+              <li><strong>先退一步</strong>：承認事發當下（方其時）天子擁有生殺大權，若當場下令處死，那屬於君王威權的範疇。</li>
+              <li><strong>再進一步</strong>：案件既已交付廷尉，廷尉就是「天下執法的標準」。一旦最高司法官帶頭偏斜，全國官吏審案都將隨權勢高低而輕重不一，最終導致百姓無所適從。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="action-row" style="justify-content: flex-end;">
+          <button class="btn-primary" onclick="goStage(2)">前往關卡二：人物形象與寫作細節 ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 關卡二：人物形象與寫作細節 -->
+    <section id="stage-2" class="stage-section">
+      <div class="card">
+        <div class="card-header">
+          <h2>🎭 人物形象對比與《史記》筆法賞析</h2>
+          <span class="hint-pill">點開下方問題卡片，檢視段考常考文意細節！</span>
+        </div>
+
+        <div class="char-grid">
+          <div class="char-box">
+            <div class="char-header">
+              <span class="char-name">廷尉・張釋之</span>
+              <span class="char-role">剛正不阿・善於進諫</span>
+            </div>
+            <ul>
+              <li><strong>審慎明察</strong>：先「治問」查明縣人犯蹕的動機與經過，確認其屬誤判時間的無心之過，而非蓄意行刺。</li>
+              <li><strong>依法量刑</strong>：不因被害者是皇帝就曲意迎合、從重量刑，堅守「一人犯蹕，當罰金」的法律底線。</li>
+              <li><strong>委婉善諫</strong>：面對文帝發怒，態度不卑不亢，先肯定君權（上使立誅之則已），再點出破壞法治的嚴重後果，以「唯陛下察之」收尾，顧全皇帝顏面。</li>
+            </ul>
+          </div>
+
+          <div class="char-box">
+            <div class="char-header">
+              <span class="char-name">皇帝・漢文帝</span>
+              <span class="char-role">理性克制・從善如流</span>
+            </div>
+            <ul>
+              <li><strong>尊重制度</strong>：案發當下雖受驚嚇，仍未直接處死犯人，而是「使騎捕，屬之廷尉」，展現尊重司法程序的態度。</li>
+              <li><strong>真情流露</strong>：聽到只判罰金時大怒，連用三個「馬」字抱怨差點摔傷，表現出皇帝也是有情緒、會在意自身安危的常人。</li>
+              <li><strong>明君雅量</strong>：聽完諫言後沉思「良久」，終能放下個人好惡與帝王面子，坦然承認「廷尉當是也」，成就「文景之治」的美談。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="font-size: 1.06rem; color: var(--primary); margin: 16px 0 10px;">🔎 寫作細節放大鏡（點擊題目看解析）</h3>
+
+        <div class="detail-accordion">
+          <button class="detail-q" onclick="toggleDetail(this)">
+            <span>1. 縣人供詞短短 26 字，司馬遷如何用「一字之差」寫出他的無辜與驚慌？</span>
+            <span>➕</span>
+          </button>
+          <div class="detail-a">
+            縣人說：「聞蹕，匿橋下。久之，以為行已過，<strong>即</strong>出，見乘輿車騎，<strong>即</strong>走耳。」<br>
+            ① 聽到清道便主動躲藏，證明他原本是<strong>守法良民</strong>；<br>
+            ② 等了「久之」，因為<strong>誤以為隊伍已過</strong>才走出來，證明犯蹕純屬無心；<br>
+            ③ 連用兩個「<strong>即</strong>」（立刻出來、立刻跑走）與句末語氣詞「<strong>耳</strong>」，句短節奏急促，生動刻畫出他看到皇家車隊時嚇得拔腿就跑的惶恐情態。
+          </div>
+        </div>
+
+        <div class="detail-accordion">
+          <button class="detail-q" onclick="toggleDetail(this)">
+            <span>2. 漢文帝發怒時連說三個「馬」字（「驚吾馬，吾馬賴柔和，令他馬」），有何修辭效果？</span>
+            <span>➕</span>
+          </button>
+          <div class="detail-a">
+            在短短一句話中連續出現三次「馬」字，屬於「<strong>類疊</strong>」修辭。文帝反覆強調自己的座騎受驚、幸好馬性溫順才沒出事，生動表現出他餘悸猶存、極度在意自己差點受傷的激動情緒，也為下文張釋之冷靜講道理形成鮮明對比。
+          </div>
+        </div>
+
+        <div class="detail-accordion">
+          <button class="detail-q" onclick="toggleDetail(this)">
+            <span>3. 文末「良久，上曰：『廷尉當是也。』」為什麼不直接寫「上悅」或「上從之」？</span>
+            <span>➕</span>
+          </button>
+          <div class="detail-a">
+            「<strong>良久</strong>」（過了很久）是極具戲劇張力的留白筆法。文帝剛剛才盛怒表態嫌判太輕，若立刻改口會顯得反覆無常、有損威嚴；但張釋之句句切中治國要害。這段「良久」的沉默，精準傳達出文帝在<strong>「帝王情緒／面子」與「國家法治大局」之間天人交戰</strong>的心理歷程，使「廷尉當是也」的結論更有說服力。
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn-secondary" onclick="goStage(1)">⬅ 回關卡一</button>
+          <button class="btn-primary" onclick="goStage(3)">前往關卡三：句型修辭辨析與計分 ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 關卡三：文言句型與修辭總整理 + 計分練習 -->
+    <section id="stage-3" class="stage-section">
+      <div class="card">
+        <div class="card-header">
+          <h2>📐 段考必考：本課核心「文言句型與修辭」總整理</h2>
+          <span class="hint-pill">先看懂句型判斷關鍵，再挑戰下方 7 題計分練習！</span>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 18%;">句型／修辭</th>
+              <th style="width: 34%;">本課例句</th>
+              <th>結構解析與判斷關鍵</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge-type">判斷句</span></td>
+              <td>① 法<strong>者</strong>，天子所與天下公共<strong>也</strong>。<br>② 廷尉，天下之平<strong>也</strong>。</td>
+              <td>文言文常見判斷句式為「……者，……也」或「……，……也」，用來解釋事物本質或下定義。</td>
+            </tr>
+            <tr>
+              <td><span class="badge-type">倒裝句</span></td>
+              <td>吾馬賴柔和</td>
+              <td>賓語／狀語提前，還原為正常語序應為「<strong>賴吾馬柔和</strong>」（幸虧我的馬性情溫和）。</td>
+            </tr>
+            <tr>
+              <td><span class="badge-type">激問句</span></td>
+              <td>① <strong>固</strong>不敗傷我<strong>乎</strong>？<br>② 民<strong>安所</strong>措其手足？</td>
+              <td>無疑而問，答案就在問題反面：① 難道不會傷害我嗎（＝一定會傷害我）；② 人民哪裡有地方安放手腳（＝人民將手足無措）。</td>
+            </tr>
+            <tr>
+              <td><span class="badge-type">借代修辭</span></td>
+              <td>① 唯「<strong>陛下</strong>」察之。<br>② 民安所措其「<strong>手足</strong>」？</td>
+              <td>①「陛下」本指宮殿臺階下的侍衛，借代為<strong>帝王</strong>（因卑達尊）；<br>②「手足」借代為<strong>舉止行為</strong>（不知如何是好）。</td>
+            </tr>
+            <tr>
+              <td><span class="badge-type">頂真修辭</span></td>
+              <td>今既下<strong>廷尉</strong>，<strong>廷尉</strong>，天下之平也。</td>
+              <td>上一句結尾的詞語（廷尉）作為下一句的開頭，使語氣緊湊連貫，強化廷尉的關鍵地位。</td>
+            </tr>
+            <tr>
+              <td><span class="badge-type">被動句</span></td>
+              <td>是法不信<strong>於</strong>民也。</td>
+              <td>介詞「於」引進動作主動者，表「被」的意思，譯為「這法律就不<strong>被</strong>人民信任了」。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>🎯 關卡三計分練習：句型與修辭辨析（共 7 題，滿分 35 分）</h2>
+          <span class="hint-pill">點選即判分，每題 5 分，可按重測重新練習</span>
+        </div>
+
+        <div class="poly-score-bar">
+          <div class="poly-score-text">
+            📊 關卡三即時得分：<span id="polyScoreNum" class="poly-score-num">0</span> / 35 分（已完成 <span id="polyDoneCount">0</span> / 7 題）
+          </div>
+          <button class="mini-btn" onclick="resetPoly()">🔄 重置關卡三計分</button>
+        </div>
+
+        <div id="polyContainer"></div>
+
+        <div class="action-row">
+          <button class="btn-secondary" onclick="goStage(2)">⬅ 回關卡二</button>
+          <button class="btn-primary" onclick="goStage(4)">前往關卡四：10題段考統整測驗 ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 關卡四：10題段考統整測驗 + 一鍵傳送成績 -->
+    <section id="stage-4" class="stage-section">
+      <div class="card">
+        <div class="card-header">
+          <h2>📝 第二節課段考統整驗收測驗（共 10 題，每題 10 分，滿分 100 分）</h2>
+          <span class="hint-pill">作答完畢請按下方「交卷並看逐題解析」</span>
+        </div>
+
+        <div id="scoreBanner" class="score-banner">
+          <div>🎉 第二節課測驗完成！你的最終得分為</div>
+          <div id="scoreNumber" class="score-big">0 分</div>
+          <div id="scoreComment" style="font-size: 0.95rem; opacity: 0.95;"></div>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div class="action-row">
+          <button class="btn-secondary" onclick="resetQuiz()">🔄 重新作答</button>
+          <button class="btn-primary" onclick="submitQuiz()">✅ 交卷並看逐題解析</button>
+        </div>
+
+        <div class="submit-score-box">
+          <h3>📤 一鍵傳送第二節課成績給老師（包含關卡三＋關卡四）</h3>
+          <div class="submit-fields">
+            <input id="seatNoInput" type="text" placeholder="座號（例如：07）" style="width: 150px;" />
+            <input id="studentNameInput" type="text" placeholder="姓名" style="width: 180px;" />
+            <button id="sendScoreBtn" type="button" class="btn-primary" onclick="sendScoresToSheet()">
+              一鍵傳送成績
+            </button>
+          </div>
+          <div id="sendStatusMsg" class="submit-status"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>國中八年級上學期國文（翰林版第三冊第七課）〈張釋之執法〉第二節課數位自學資源</div>
+    <div class="designer-seal">羅怡姍老師設計</div>
+  </footer>
+
+  <script>
+    var GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzqRYumvNlZ6muwCvzgDcTe4Z2hyeQZBiRh5AuiOUqA5mOT5ojQ5162KjgHLkskvwvt/exec';
+
+    var lastQuizScore = 0;
+    var lastQuizDetail = '';
+
+    // 45分鐘課堂倒數計時器
+    var totalSeconds = 45 * 60;
+    var timerRunning = true;
+    var timerInterval = null;
+
+    function updateTimerDisplay() {
+      var mins = Math.floor(totalSeconds / 60);
+      var secs = totalSeconds % 60;
+      var el = document.getElementById('timerDisplay');
+      if (!el) return;
+      el.textContent = String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+      el.style.color = totalSeconds <= 300 ? '#fca5a5' : '#fde68a';
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(function () {
+        if (timerRunning && totalSeconds > 0) {
+          totalSeconds--;
+          updateTimerDisplay();
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      timerRunning = !timerRunning;
+      document.getElementById('timerToggleBtn').textContent = timerRunning ? '暫停' : '繼續';
+    }
+
+    function resetTimer() {
+      totalSeconds = 45 * 60;
+      timerRunning = true;
+      document.getElementById('timerToggleBtn').textContent = '暫停';
+      updateTimerDisplay();
+    }
+
+    startTimer();
+
+    // 關卡切換
+    function switchStage(stageNum, tabEl) {
+      var tabs = document.querySelectorAll('.stage-tab');
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].classList.remove('active');
+      }
+      if (tabEl) {
+        tabEl.classList.add('active');
+      } else if (tabs[stageNum - 1]) {
+        tabs[stageNum - 1].classList.add('active');
+      }
+
+      var sections = document.querySelectorAll('.stage-section');
+      for (var j = 0; j < sections.length; j++) {
+        sections[j].classList.remove('active');
+      }
+      var target = document.getElementById('stage-' + stageNum);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goStage(stageNum) {
+      switchStage(stageNum, null);
+    }
+
+    // 關卡二：細節折疊卡片
+    function toggleDetail(btn) {
+      var answerEl = btn.nextElementSibling;
+      var iconEl = btn.querySelector('span:last-child');
+      var isOpen = answerEl.classList.toggle('open');
+      iconEl.textContent = isOpen ? '➖' : '➕';
+    }
+
+    // 關卡三：句型與修辭計分練習（共 7 題，每題 5 分，滿分 35 分）
+    var polyQuestions = [
+      {
+        sentence: '「法者，天子所與天下公共也。」屬於哪一種文言句型？',
+        options: ['判斷句', '被動句', '倒裝句'],
+        answer: 0,
+        exp: '「……者，……也」是文言文最典型的判斷句型，用來定義法律的本質。'
+      },
+      {
+        sentence: '「吾馬賴柔和」還原成正常語序應為「賴吾馬柔和」，屬於哪種句式？',
+        options: ['省略句', '倒裝句', '激問句'],
+        answer: 1,
+        exp: '「吾馬賴柔和」將主語「吾馬」提前以強調馬匹，還原後為「賴吾馬柔和」，屬於倒裝句。'
+      },
+      {
+        sentence: '「令他馬，固不敗傷我乎？」這句話運用了哪一種修辭技巧？',
+        options: ['懸問（心中真有疑惑）', '激問（答案在問題反面）', '借代（以部分代全體）'],
+        answer: 1,
+        exp: '文帝並非真的不知答案，而是藉反問強調「換成別的馬一定會摔傷我」，屬於激問修辭。'
+      },
+      {
+        sentence: '「今既下廷尉，廷尉，天下之平也。」運用了哪一種修辭？',
+        options: ['頂真（前句末字作後句首字）', '誇飾（言過其實）', '對偶（字數相等詞性相同）'],
+        answer: 0,
+        exp: '前句結尾的「廷尉」緊接著作為下一句開頭的「廷尉」，為典型的頂真修辭。'
+      },
+      {
+        sentence: '「唯陛下察之。」句中的「陛下」運用了借代修辭，其原意為何？',
+        options: ['皇帝佩戴的玉璽', '宮殿堂前的臺階（借指臺階下的侍衛轉達）', '古代最高法院的名稱'],
+        answer: 1,
+        exp: '「陛」指帝王宮殿堂前的臺階，臣子不敢直呼皇帝，請臺階下侍衛轉達，因卑達尊借代為帝王。'
+      },
+      {
+        sentence: '「是法不信於民也。」句中的「於」字在文法上具有什麼作用？',
+        options: ['表被動（等同於「被」）', '表比較（等同於「比」）', '表處所（等同於「在」）'],
+        answer: 0,
+        exp: '「不信於民」意為「不被人民信任」，介詞「於」在此引進動作主動者（民），表被動。'
+      },
+      {
+        sentence: '「民安所措其手足？」與下列哪一句的語氣「相同」（皆為激問）？',
+        options: ['學而時習之，不亦說乎？', '丞相祠堂何處尋？錦官城外柏森森。', '晚來天欲雪，能飲一杯無？'],
+        answer: 0,
+        exp: '題幹與 (A)「不亦說乎（難道不喜悅嗎）」皆為無疑而問的激問句；(B)為提問（自問自答）；(C)為懸問（詢問對方能否共飲）。'
+      }
+    ];
+
+    var polyAnswered = {};
+    var polyScore = 0;
+
+    function renderPoly() {
+      var container = document.getElementById('polyContainer');
+      var html = '';
+      for (var i = 0; i < polyQuestions.length; i++) {
+        var q = polyQuestions[i];
+        var formatted = q.sentence.replace(/「(.+?)」/, '<span>「$1」</span>');
+        var optsHtml = '';
+        for (var j = 0; j < q.options.length; j++) {
+          optsHtml += '<button class="poly-opt-btn" onclick="checkPoly(' + i + ', ' + j + ', this)">' + q.options[j] + '</button>';
+        }
+        html += '<div class="poly-item">' +
+          '<div class="poly-sentence">' + (i + 1) + '. ' + formatted + '</div>' +
+          '<div class="poly-options">' + optsHtml + '</div>' +
+          '<div class="poly-feedback" id="poly-fb-' + i + '">💡 ' + q.exp + '</div>' +
+          '</div>';
+      }
+      container.innerHTML = html;
+      updatePolyScoreBar();
+    }
+
+    function checkPoly(qIdx, oIdx, btn) {
+      if (polyAnswered[qIdx]) return;
+      polyAnswered[qIdx] = true;
+
+      var parent = btn.parentElement;
+      var buttons = parent.querySelectorAll('.poly-opt-btn');
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].disabled = true;
+      }
+
+      if (oIdx === polyQuestions[qIdx].answer) {
+        btn.classList.add('correct');
+        polyScore += 5;
+      } else {
+        btn.classList.add('wrong');
+        buttons[polyQuestions[qIdx].answer].classList.add('correct');
+      }
+
+      document.getElementById('poly-fb-' + qIdx).classList.add('show');
+      updatePolyScoreBar();
+    }
+
+    function updatePolyScoreBar() {
+      var doneCount = Object.keys(polyAnswered).length;
+      document.getElementById('polyScoreNum').textContent = polyScore;
+      document.getElementById('polyDoneCount').textContent = doneCount;
+    }
+
+    function resetPoly() {
+      polyAnswered = {};
+      polyScore = 0;
+      renderPoly();
+    }
+
+    renderPoly();
+
+    // 關卡四：10題段考統整驗收測驗（每題 10 分，滿分 100 分）
+    var quizData = [
+      {
+        q: '1. 關於〈張釋之執法〉的寫作結構與事件脈絡，下列敘述何者「正確」？',
+        options: [
+          '(A) 事件起因於縣人故意躲在橋下埋伏，蓄意驚嚇漢文帝的座騎',
+          '(B) 張釋之未經審問便直接依照漢律判處縣人罰金，引發文帝不滿',
+          '(C) 文帝在案發當下雖生氣，仍先將犯人交由廷尉審理，尊重司法程序',
+          '(D) 張釋之最後因為畏懼皇威，被迫改判重刑以平息文帝的怒火'
+        ],
+        answer: 2,
+        exp: '(A)縣人為無心之過；(B)釋之先「治問」查明案情才依法判決；(D)文帝聽諫後認同原判，並未改判重刑。'
+      },
+      {
+        q: '2. 張釋之勸諫文帝時說：「且方其時，上使立誅之則已。」這句話在論證上有何作用？',
+        options: [
+          '(A) 批評漢文帝在事發當下太過懦弱，沒有立刻處死犯人以立威',
+          '(B) 採「以退為進」策略，先肯定君王當下的生殺大權，再強調案件既入司法就須守法',
+          '(C) 暗示自己不願承擔審判責任，希望文帝把犯人帶回宮中自行處置',
+          '(D) 說明漢代法律規定犯蹕者一律死刑，只有皇帝才能網開一面'
+        ],
+        answer: 1,
+        exp: '釋之先退一步承認事發當下君主威權至上，顧全皇帝顏面，再轉入「今既下廷尉」的司法公信力論證，極具說服技巧。'
+      },
+      {
+        q: '3. 「一傾而天下用法皆為輕重，民安所措其手足？」這句話指出了執法不公會帶來什麼後果？',
+        options: [
+          '(A) 各地官員會因為害怕犯錯而拒絕審理任何案件',
+          '(B) 人民會群起反抗朝廷，導致國家立刻陷入內戰',
+          '(C) 全國執法標準失去準繩，百姓無所適從、不知如何守法',
+          '(D) 國庫的罰金收入會大幅減少，影響國家財政運作'
+        ],
+        answer: 2,
+        exp: '「天下用法皆為輕重」指執法失去統一標準、隨意輕重；「民安所措其手足」指百姓因此無所適從。'
+      },
+      {
+        q: '4. 下列文句中，何者屬於「判斷句」？',
+        options: [
+          '(A) 有一人從橋下走出，乘輿馬驚',
+          '(B) 廷尉，天下之平也',
+          '(C) 吾馬賴柔和，令他馬，固不敗傷我乎',
+          '(D) 久之，以為行已過，即出'
+        ],
+        answer: 1,
+        exp: '(B)「廷尉，天下之平也」以「……，……也」的結構解釋廷尉的職責定位，屬於判斷句。'
+      },
+      {
+        q: '5. 下列各組「 」中的詞語，何者「沒有」使用借代修辭？',
+        options: [
+          '(A) 唯「陛下」察之',
+          '(B) 民安所措其「手足」',
+          '(C) 化干戈為「玉帛」',
+          '(D) 釋之為「廷尉」'
+        ],
+        answer: 3,
+        exp: '(D)「廷尉」為漢代正式官職名稱，並非借代。(A)借代帝王；(B)借代舉止行為；(C)「干戈」借代戰爭、「玉帛」借代和平。'
+      },
+      {
+        q: '6. 課文中「今既下廷尉，廷尉，天下之平也」運用的修辭手法，與下列何者相同？',
+        options: [
+          '(A) 歸來見天子，天子坐明堂（〈木蘭詩〉）',
+          '(B) 感時花濺淚，恨別鳥驚心（杜甫〈春望〉）',
+          '(C) 學而不思則罔，思而不學則殆（《論語》）',
+          '(D) 苔痕上階綠，草色入簾青（劉禹錫〈陋室銘〉）'
+        ],
+        answer: 0,
+        exp: '題幹與 (A)「見天子，天子坐明堂」皆運用「頂真」修辭（前句末詞作後句首詞）。(B)擬人、對偶；(C)對偶、映襯；(D)對偶。'
+      },
+      {
+        q: '7. 下列「 」中的字，何者詞性「不是」動詞？',
+        options: [
+          '(A) 今法如此而更「重」之',
+          '(B) 今既「下」廷尉',
+          '(C) 廷尉奏「當」',
+          '(D) 於是「使」騎捕'
+        ],
+        answer: 2,
+        exp: '(C)「奏當」的「當」為名詞，指判決結果。(A)轉品為動詞，加重；(B)動詞，交付；(D)動詞，派遣。'
+      },
+      {
+        q: '8. 透過〈張釋之執法〉一文，我們可以歸納出司馬遷對漢文帝與張釋之抱持什麼態度？',
+        options: [
+          '(A) 批判漢文帝剛愎自用，讚揚張釋之推翻皇權',
+          '(B) 兼讚臣子剛正守法、善於進諫，與君王理性克制、從善如流',
+          '(C) 諷刺漢代法律過於寬鬆，導致平民百姓目無尊長',
+          '(D) 同情縣人遭到騎兵追捕，認為廷尉不該判處他罰金'
+        ],
+        answer: 1,
+        exp: '文中既刻畫張釋之「守法不失大理」的風骨，也藉由「屬之廷尉」與「良久，上曰：廷尉當是也」展現漢文帝納諫的明君器度。'
+      },
+      {
+        q: '9. 【跨課比較】張釋之「守法不阿」的精神，與下列哪一位歷史人物的表現最相近？',
+        options: [
+          '(A) 鄒忌以自身比美經驗諷諫齊威王廣開言路',
+          '(B) 諸葛亮在〈出師表〉中勸勉後主「陟罰臧否，不宜異同」',
+          '(C) 陶淵明不為五斗米折腰，辭去彭澤令歸隱田園',
+          '(D) 晏子出使楚國時，機智反擊楚王對齊國人的侮辱'
+        ],
+        answer: 1,
+        exp: '(B)諸葛亮主張宮中府中賞罰標準一致、不偏私，與張釋之「法者，天子所與天下公共也」的法治公平精神最契合。'
+      },
+      {
+        q: '10. 【現代法治素養】如果把〈張釋之執法〉的核心理念對應到現代民主法治原則，下列哪一項配對「最貼切」？',
+        options: [
+          '(A) 廷尉奏當：「一人犯蹕，當罰金」── 罪刑法定原則（依法量刑，不隨意加重）',
+          '(B) 縣人來，聞蹕，匿橋下 ── 無罪推定原則（檢察官須負舉證責任）',
+          '(C) 吾馬賴柔和，令他馬，固不敗傷我乎 ── 比例原則（手段須符合目的）',
+          '(D) 上使立誅之則已 ── 權力分立原則（行政與立法互相制衡）'
+        ],
+        answer: 0,
+        exp: '「一人犯蹕，當罰金」與「法者，天子所與天下公共也」強調法律明文規定多少刑罰就判多少，不得因個人喜怒恣意加重，最符合「罪刑法定原則」。'
+      }
+    ];
+
+    function renderQuiz() {
+      var container = document.getElementById('quizContainer');
+      var html = '';
+      for (var i = 0; i < quizData.length; i++) {
+        var item = quizData[i];
+        var optsHtml = '';
+        for (var j = 0; j < item.options.length; j++) {
+          optsHtml += '<label class="quiz-option"><input type="radio" name="q_' + i + '" value="' + j + '"><span>' + item.options[j] + '</span></label>';
+        }
+        html += '<div class="quiz-item" id="quiz-card-' + i + '"><div class="quiz-q">' + item.q + '</div><div class="quiz-options">' + optsHtml + '</div><div class="quiz-explanation" id="quiz-exp-' + i + '"><strong>💡 解析：</strong>' + item.exp + '</div></div>';
+      }
+      container.innerHTML = html;
+    }
+
+    function submitQuiz() {
+      var score = 0;
+      var unanswered = 0;
+      var details = [];
+
+      for (var i = 0; i < quizData.length; i++) {
+        var item = quizData[i];
+        var selected = document.querySelector('input[name="q_' + i + '"]:checked');
+        var card = document.getElementById('quiz-card-' + i);
+        var exp = document.getElementById('quiz-exp-' + i);
+
+        card.classList.remove('answered-correct', 'answered-wrong');
+        exp.classList.add('show');
+
+        if (!selected) {
+          unanswered++;
+          card.classList.add('answered-wrong');
+          details.push('Q' + (i + 1) + ':未答');
+        } else if (parseInt(selected.value, 10) === item.answer) {
+          score += 10;
+          card.classList.add('answered-correct');
+          details.push('Q' + (i + 1) + ':O');
+        } else {
+          card.classList.add('answered-wrong');
+          details.push('Q' + (i + 1) + ':X');
+        }
+      }
+
+      lastQuizScore = score;
+      lastQuizDetail = details.join(', ');
+
+      var banner = document.getElementById('scoreBanner');
+      var numEl = document.getElementById('scoreNumber');
+      var commentEl = document.getElementById('scoreComment');
+
+      banner.classList.add('show');
+      numEl.textContent = score + ' 分';
+
+      if (unanswered > 0) {
+        commentEl.textContent = '你有 ' + unanswered + ' 題尚未作答（已標示為紅框），請往下滑動檢視每題解析！';
+      } else if (score === 100) {
+        commentEl.textContent = '太強了！滿分通關，你已經完全掌握〈張釋之執法〉的文意結構與段考核心！';
+      } else if (score >= 80) {
+        commentEl.textContent = '表現非常優秀！可以針對紅框標示的題目看一下解析，段考就更穩了！';
+      } else {
+        commentEl.textContent = '不錯的練習！建議回到「關卡一」至「關卡三」複習結構與句型修辭，再挑戰一次滿分！';
+      }
+
+      banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetQuiz() {
+      lastQuizScore = 0;
+      lastQuizDetail = '';
+      document.getElementById('scoreBanner').classList.remove('show');
+      renderQuiz();
+      document.getElementById('stage-4').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function sendScoresToSheet() {
+      var seatNo = document.getElementById('seatNoInput').value.trim();
+      var studentName = document.getElementById('studentNameInput').value.trim();
+      var statusEl = document.getElementById('sendStatusMsg');
+      var btn = document.getElementById('sendScoreBtn');
+
+      if (!seatNo || !studentName) {
+        statusEl.style.color = '#991b1b';
+        statusEl.textContent = '請先填寫「座號」與「姓名」再傳送成績喔！';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '傳送中...';
+      statusEl.style.color = '#166534';
+      statusEl.textContent = '正在將第二節課成績傳送至老師的成績表，請稍候...';
+
+      fetch(GAS_WEB_APP_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          seatNo: seatNo,
+          studentName: studentName + '（第二節）',
+          polyScore: polyScore,
+          quizScore: lastQuizScore,
+          quizDetail: lastQuizDetail
+        })
+      })
+      .then(function () {
+        statusEl.style.color = '#166534';
+        statusEl.textContent = '✅ 傳送成功！' + seatNo + '號 ' + studentName + '（第二節｜關卡三：' + polyScore + '分／關卡四：' + lastQuizScore + '分）';
+        btn.textContent = '已傳送';
+        setTimeout(function () {
+          btn.disabled = false;
+          btn.textContent = '一鍵傳送成績';
+        }, 3000);
+      })
+      .catch(function () {
+        statusEl.style.color = '#991b1b';
+        statusEl.textContent = '傳送失敗，請檢查網路連線或再按一次。';
+        btn.disabled = false;
+        btn.textContent = '一鍵傳送成績';
+      });
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
