@@ -30,7 +30,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
       background-color: var(--bg-paper);
       color: var(--ink-dark);
-      line-height: 1.75;
+      line-height: 1.8;
       padding-bottom: 48px;
     }
 
@@ -224,29 +224,81 @@
       font-weight: 600;
     }
 
-    .intro-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .intro-box {
+    .shiji-banner {
       background: #fcfbf7;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
     }
 
-    .intro-box h3 {
-      font-size: 1.02rem;
+    .shiji-banner h3 {
+      font-size: 1.1rem;
       color: var(--primary);
-      margin-bottom: 6px;
+      margin-bottom: 10px;
     }
 
-    .intro-box p {
-      font-size: 0.93rem;
-      color: #374151;
+    .shiji-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .shiji-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+
+    .shiji-item strong {
+      color: var(--accent);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .text-reader-box {
+      background: #fffdf8;
+      border: 1.5px solid #e6dec8;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .text-line {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      line-height: 2;
+    }
+
+    .clickable-phrase {
+      display: inline-block;
+      padding: 0 4px;
+      margin: 0 1px;
+      border-radius: 5px;
+      background: #fef3c7;
+      border-bottom: 2px dashed #d97706;
+      color: #78350f;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .clickable-phrase:hover, .clickable-phrase.active {
+      background: #d97706;
+      color: #fff;
+      border-bottom-style: solid;
+    }
+
+    .phrase-live-box {
+      margin-top: 12px;
+      padding: 14px 16px;
+      background: var(--primary-light);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      font-size: 0.95rem;
     }
 
     .vocab-card {
@@ -643,13 +695,13 @@
     <nav class="stage-nav" aria-label="自學關卡導覽">
       <div class="stage-tab active" onclick="switchStage(1, this)">
         <span class="step-num">關卡一</span>
-        <span class="step-title">史記背景與核心詞彙</span>
-        <span class="step-time">建議 10 分鐘</span>
+        <span class="step-title">史記背景與課文詞解</span>
+        <span class="step-time">建議 12 分鐘</span>
       </div>
       <div class="stage-tab" onclick="switchStage(2, this)">
         <span class="step-num">關卡二</span>
         <span class="step-title">一字多義「當／行」</span>
-        <span class="step-time">建議 10 分鐘</span>
+        <span class="step-time">建議 8 分鐘</span>
       </div>
       <div class="stage-tab" onclick="switchStage(3, this)">
         <span class="step-num">關卡三</span>
@@ -663,22 +715,53 @@
       </div>
     </nav>
 
-    <!-- 關卡一：史記背景與核心詞彙 -->
+    <!-- 關卡一：史記背景、課文單詞翻譯與核心詞彙 -->
     <section id="stage-1" class="stage-section active">
       <div class="card">
         <div class="card-header">
-          <h2>📖 司馬遷與《史記》・核心詞彙注音與釋義</h2>
-          <span class="hint-pill">先掌握字音與詞義，閱讀文言文更順暢</span>
+          <h2>📖 司馬遷與《史記》・課文單詞翻譯與核心詞彙</h2>
+          <span class="hint-pill">點選課文中反黃詞語可即時查看注音與翻譯</span>
         </div>
 
-        <div class="intro-grid">
-          <div class="intro-box">
-            <h3>📜 《史記》與司馬遷</h3>
-            <p>《史記》是西漢司馬遷所著的第一部紀傳體通史，記載上自黃帝、下至漢武帝時期的歷史，被魯迅譽為「史家之絕唱，無韻之《離騷》」。</p>
+        <div class="shiji-banner">
+          <h3>📜 《史記》與司馬遷寫作背景</h3>
+          <p style="font-size: 0.94rem; color: #374151;">
+            《史記》由西漢史學家<strong>司馬遷</strong>所著，是我國第一部<strong>紀傳體通史</strong>，記載上自傳說中的黃帝、下至漢武帝太初年間約三千年的歷史。全書共一百三十篇，包含十二本紀、十表、八書、三十世家、七十列傳；魯迅曾高度讚譽為「<strong>史家之絕唱，無韻之《離騷》</strong>」。本篇選自《史記・張釋之馮唐列傳》，記錄張釋之擔任廷尉時堅守法治、秉公執法的經典事蹟。
+          </p>
+          <div class="shiji-grid">
+            <div class="shiji-item">
+              <strong>紀傳體體例</strong>
+              以人物傳記為中心（本紀記帝王、世家記諸侯、列傳記名臣與各類人物），生動呈現歷史人物的性格與抉擇。
+            </div>
+            <div class="shiji-item">
+              <strong>漢文帝時期</strong>
+              漢初推行與民休息、崇尚節儉與法治，文景時期國力漸強；文帝雖為君主，卻能尊重司法程序並接納直諫。
+            </div>
+            <div class="shiji-item">
+              <strong>張釋之身分</strong>
+              字季，漢代名臣，擔任<strong>廷尉</strong>（掌管刑獄司法的最高長官），以公正執法、不阿附權貴聞名。
+            </div>
           </div>
-          <div class="intro-box">
-            <h3>⚖️ 漢文帝與張釋之</h3>
-            <p>漢文帝崇尚節儉與仁政，與景帝合稱「文景之治」；張釋之為漢代名臣，擔任廷尉期間秉公執法，維護司法尊嚴與法律公信力。</p>
+        </div>
+
+        <div class="text-reader-box">
+          <h3 style="font-size: 1.05rem; color: var(--primary); margin-bottom: 10px;">🔍 課文重點詞句點讀翻譯（點擊詞語看釋義）</h3>
+          <div class="text-line">
+            上<span class="clickable-phrase" onclick="showPhrase('乘輿', 'ㄔㄥˊ ㄩˊ', '君王所搭乘的車子（亦借指皇帝本人）。', '「乘輿」讀作 ㄔㄥˊ ㄩˊ，指天子、君王所乘的車駕；「輿」本義為車身，引申為車子。', this)">乘輿</span>出，中渭橋，有一人從橋下走出，<span class="clickable-phrase" onclick="showPhrase('乘輿馬驚', 'ㄔㄥˊ ㄩˊ ㄇㄚˇ ㄐㄧㄥ', '皇帝所乘車子的馬受到驚嚇。', '「驚」作動詞，受驚、驚嚇。', this)">乘輿馬驚</span>。於是使騎捕，<span class="clickable-phrase" onclick="showPhrase('屬之廷尉', 'ㄓㄨˇ ㄓ ㄊㄧㄥˊ ㄨㄟˋ', '把這件事交託給廷尉審理。', '「屬」通「囑」，交付、託付；「廷尉」為漢代掌管刑獄司法的最高長官。', this)">屬之廷尉</span>。
+          </div>
+          <div class="text-line">
+            釋之<span class="clickable-phrase" onclick="showPhrase('治問', 'ㄓˋ ㄨㄣˋ', '審理並盤問案情。', '「治」在此指審理、查辦案件。', this)">治問</span>。曰：「縣人來，<span class="clickable-phrase" onclick="showPhrase('犯蹕', 'ㄈㄢˋ ㄅㄧˋ', '帝王出巡時清道戒嚴，行人闖入禁行路線。', '「蹕」音 ㄅㄧˋ，指帝王出門時先期清道，禁止行人通行。', this)">犯蹕</span>，匿橋下。久之，以為<span class="clickable-phrase" onclick="showPhrase('行已過', 'ㄏㄤˊ ㄧˇ ㄍㄨㄛˋ', '隊伍、行列已經過去了。', '「行」讀 ㄏㄤˊ，指行列、隊伍。', this)">行已過</span>，即出，見乘輿車騎，即<span class="clickable-phrase" onclick="showPhrase('走耳', 'ㄗㄡˇ ㄦˇ', '立刻跑開罷了。', '「走」在文言文中是「跑、逃跑」；「耳」是句末語氣詞，相當於「罷了、而已」。', this)">走耳</span>。」廷尉<span class="clickable-phrase" onclick="showPhrase('奏當', 'ㄗㄡˋ ㄉㄤ', '向皇上報告判決結果。', '「奏」：上奏報告；「當」讀 ㄉㄤ，作名詞「判決（結果）」解。', this)">奏當</span>：「一人犯蹕，<span class="clickable-phrase" onclick="showPhrase('當罰金', 'ㄉㄤ ㄈㄚˊ ㄐㄧㄣ', '判處罰金。', '「當」讀 ㄉㄤ，作動詞「判處」解，與「奏當」的「當」讀音相同、詞性不同。', this)">當罰金</span>。」
+          </div>
+          <div class="text-line">
+            上怒曰：「此人親驚吾馬，吾馬<span class="clickable-phrase" onclick="showPhrase('賴柔和', 'ㄌㄞˋ ㄖㄡˊ ㄏㄜˊ', '幸虧性情溫和。', '「賴」在此作動詞，依賴、幸虧。', this)">賴柔和</span>，令他馬，<span class="clickable-phrase" onclick="showPhrase('固不敗傷我乎', 'ㄍㄨˋ ㄅㄨˋ ㄅㄞˋ ㄕㄤ ㄨㄛˇ ㄏㄨ', '難道一定不會摔傷我嗎？', '激問句，強調若換成別的馬一定會摔傷自己；「敗」作「毀壞、損傷」解。', this)">固不敗傷我乎</span>？而廷尉乃<span class="clickable-phrase" onclick="showPhrase('當之', 'ㄉㄤ ㄓ', '判處他（犯人）。', '「當」讀 ㄉㄤ，動詞「判處」；「之」為代詞，指縣人。', this)">當之</span>罰金！」
+          </div>
+          <div class="text-line">
+            釋之曰：「法者，天子所與天下公共也。今法如此而更重之，是法<span class="clickable-phrase" onclick="showPhrase('不信於民', 'ㄅㄨˋ ㄒㄧㄣˋ ㄩˊ ㄇㄧㄣˊ', '不被人民信任。', '「信」指信任、取信；「於」表被動，譯為「被」。', this)">不信於民</span>也。且方其時，上使立誅之則已。今既下廷尉，廷尉，<span class="clickable-phrase" onclick="showPhrase('天下之平', 'ㄊㄧㄢ ㄒㄧㄚˋ ㄓ ㄆㄧㄥˊ', '天下執法公平的準則／標準。', '「平」指公平、準則。', this)">天下之平</span>也，一傾而天下用法皆為輕重，<span class="clickable-phrase" onclick="showPhrase('民安所措其手足', 'ㄇㄧㄣˊ ㄢ ㄙㄨㄛˇ ㄘㄨㄛˋ ㄑㄧˊ ㄕㄡˇ ㄗㄨˊ', '人民將手足無措，不知如何是好。', '激問句，點出執法不公將使百姓無所適從的嚴重後果。', this)">民安所措其手足</span>？唯陛下察之。」良久，上曰：「廷尉當是也。」
+          </div>
+
+          <div class="phrase-live-box" id="phraseLiveBox">
+            <strong>📌 點選上方詞語查看解析：</strong>目前顯示「<strong>乘輿</strong>」（<span style="font-weight:700;">ㄔㄥˊ ㄩˊ</span>）── 君王所搭乘的車子（亦借指皇帝本人）。<br>
+            <span style="color:#374151; font-size:0.9rem;">💡 補充：「乘輿」讀作 ㄔㄥˊ ㄩˊ，指天子、君王所乘的車駕；「輿」本義為車身，引申為車子。</span>[cite: 1]
           </div>
         </div>
 
@@ -934,6 +1017,16 @@
       switchStage(stageNum, null);
     }
 
+    function showPhrase(word, zhuyin, meaning, note, el) {
+      var all = document.querySelectorAll('.clickable-phrase');
+      for (var i = 0; i < all.length; i++) all[i].classList.remove('active');
+      if (el) el.classList.add('active');
+
+      document.getElementById('phraseLiveBox').innerHTML =
+        '<strong>📌 詞語翻譯：</strong>「<strong>' + word + '</strong>」（<span style="font-weight:700;">' + zhuyin + '</span>）── ' + meaning +
+        '<br><span style="color:#374151; font-size:0.9rem;">💡 補充：' + note + '</span>';
+    }
+
     var polyQuestions = [
       {
         q: '「乘輿」的正確注音為何？',
@@ -1027,13 +1120,13 @@
         q: '1. 《史記》的作者是哪一位歷史學家？',
         options: ['(A) 司馬光', '(B) 司馬遷', '(C) 班固', '(D) 歐陽脩'],
         answer: 1,
-        exp: '《史記》由西漢司馬遷所撰寫。'
+        exp: '《史記》由西漢司馬遷所撰寫，是中國第一部紀傳體通史。'
       },
       {
         q: '2. 「乘輿」的正確注音與意義為何？',
-        options: ['(A) ㄔㄥˊ ㄩˊ，君王所乘的車子', '(B) ㄕㄥˋ ㄩˊ，百姓耕田的農具', '(C) ㄔㄥˊ ㄩˋ，廷尉審案的公堂', '(D) ㄕㄥˋ ㄩˊ，橋樑的護欄'],
+        options: ['(A) ㄔㄥˊ ㄩˊ，君王所乘的車子', '(B) ㄕㄥˋ ㄩˊ，百姓耕田的農具', '(C) ㄔㄥˊ ㄩˊ，廷尉審案的公堂', '(D) ㄕㄥˋ ㄩˊ，橋樑的護欄'],
         answer: 0,
-        exp: '「乘輿」讀作 ㄔㄥˊ ㄩˊ，指君王所搭乘的車子。'[cite: 1]
+        exp: '「乘輿」讀作 ㄔㄥˊ ㄩˊ，指君王所搭乘的車子（亦可借指皇帝）。'[cite: 1]
       },
       {
         q: '3. 「奏當」的正確注音與意義為何？',
