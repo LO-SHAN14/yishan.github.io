@@ -1,990 +1,4 @@
-<!DOCTYPE html>
-<html lang="zh-Hant-TW">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>張釋之執法（第二節課）｜國二上 45分鐘深化探究站</title>
-  <style>
-    :root {
-      --bg-paper: #f7f4ec;
-      --bg-card: #ffffff;
-      --ink-dark: #1f2421;
-      --ink-muted: #5a635e;
-      --primary: #1b4332;
-      --primary-light: #e8f1ec;
-      --accent: #b45309;
-      --accent-light: #fef3c7;
-      --crimson: #991b1b;
-      --crimson-light: #fee2e2;
-      --indigo: #1e3a8a;
-      --indigo-light: #eff6ff;
-      --border: #dfd8c8;
-      --shadow: 0 4px 16px rgba(31, 36, 33, 0.06);
-      --radius: 14px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      background-color: var(--bg-paper);
-      color: var(--ink-dark);
-      line-height: 1.75;
-      padding-bottom: 48px;
-    }
-
-    .top-bar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(27, 67, 50, 0.96);
-      color: #fff;
-      padding: 12px 20px;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
-    }
-
-    .top-bar-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .course-badge {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .course-badge .tag {
-      background: #0284c7;
-      color: #fff;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.5px;
-    }
-
-    .course-badge h1 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-
-    .timer-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.12);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-    }
-
-    .timer-display {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #fde68a;
-      min-width: 56px;
-      text-align: center;
-    }
-
-    .timer-btn {
-      background: rgba(255, 255, 255, 0.2);
-      border: none;
-      color: #fff;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    .timer-btn:hover {
-      background: rgba(255, 255, 255, 0.35);
-    }
-
-    .container {
-      max-width: 980px;
-      margin: 24px auto 0;
-      padding: 0 16px;
-    }
-
-    .stage-nav {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    @media (max-width: 680px) {
-      .stage-nav {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .stage-tab {
-      background: var(--bg-card);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 10px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: var(--shadow);
-    }
-
-    .stage-tab:hover {
-      border-color: var(--primary);
-      transform: translateY(-2px);
-    }
-
-    .stage-tab.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .stage-tab .step-num {
-      font-size: 0.78rem;
-      font-weight: 700;
-      opacity: 0.85;
-      display: block;
-    }
-
-    .stage-tab .step-title {
-      font-size: 1rem;
-      font-weight: 700;
-      margin: 2px 0;
-      display: block;
-    }
-
-    .stage-tab .step-time {
-      font-size: 0.76rem;
-      background: rgba(0, 0, 0, 0.06);
-      padding: 2px 8px;
-      border-radius: 999px;
-      display: inline-block;
-      margin-top: 4px;
-    }
-
-    .stage-tab.active .step-time {
-      background: rgba(255, 255, 255, 0.2);
-      color: #fde68a;
-    }
-
-    .stage-section {
-      display: none;
-    }
-
-    .stage-section.active {
-      display: block;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .card-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border-bottom: 2px solid var(--primary-light);
-      padding-bottom: 12px;
-      margin-bottom: 18px;
-    }
-
-    .card-header h2 {
-      font-size: 1.3rem;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .hint-pill {
-      font-size: 0.84rem;
-      color: var(--accent);
-      background: var(--accent-light);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-
-    .flow-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    @media (max-width: 760px) {
-      .flow-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .flow-step {
-      background: #faf8f3;
-      border: 1.5px solid var(--border);
-      border-top: 5px solid var(--primary);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .flow-step .f-badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #fff;
-      background: var(--primary);
-      padding: 2px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    .flow-step h3 {
-      font-size: 1.05rem;
-      color: var(--ink-dark);
-      margin-bottom: 6px;
-    }
-
-    .flow-step p {
-      font-size: 0.9rem;
-      color: #374151;
-      line-height: 1.65;
-    }
-
-    .arg-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-      margin-top: 12px;
-    }
-
-    .arg-card {
-      background: #fffbeb;
-      border: 1.5px solid #fcd34d;
-      border-radius: 12px;
-      padding: 18px;
-    }
-
-    .arg-card.layer2 {
-      background: var(--indigo-light);
-      border-color: #93c5fd;
-    }
-
-    .arg-title {
-      font-size: 1.06rem;
-      font-weight: 800;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .arg-card.layer2 .arg-title {
-      color: var(--indigo);
-    }
-
-    .arg-quote {
-      background: #fff;
-      border-left: 4px solid var(--accent);
-      padding: 8px 12px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.96rem;
-      margin-bottom: 10px;
-    }
-
-    .arg-card.layer2 .arg-quote {
-      border-left-color: var(--indigo);
-    }
-
-    .arg-list {
-      padding-left: 18px;
-      font-size: 0.93rem;
-      color: #374151;
-    }
-
-    .arg-list li {
-      margin-bottom: 5px;
-    }
-
-    .char-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    .char-box {
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      background: #fcfbf7;
-    }
-
-    .char-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed var(--border);
-    }
-
-    .char-name {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .char-role {
-      font-size: 0.82rem;
-      background: var(--primary-light);
-      color: var(--primary);
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    .char-box ul {
-      padding-left: 18px;
-      font-size: 0.94rem;
-    }
-
-    .char-box li {
-      margin-bottom: 7px;
-    }
-
-    /* 換框表達專區 */
-    .reframe-box {
-      background: #f0f9ff;
-      border: 1.5px solid #7dd3fc;
-      border-radius: 12px;
-      padding: 18px;
-      margin: 18px 0 20px;
-    }
-
-    .reframe-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .reframe-header h3 {
-      font-size: 1.08rem;
-      color: #0369a1;
-      font-weight: 800;
-    }
-
-    .reframe-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .reframe-tab-btn {
-      background: #fff;
-      border: 1.5px solid #0284c7;
-      color: #0369a1;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .reframe-tab-btn.active, .reframe-tab-btn:hover {
-      background: #0284c7;
-      color: #fff;
-    }
-
-    .reframe-panel {
-      background: #fff;
-      border: 1px solid #bae6fd;
-      border-radius: 10px;
-      padding: 16px;
-    }
-
-    .reframe-orig {
-      font-size: 0.95rem;
-      color: #334155;
-      margin-bottom: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed #cbd5e1;
-    }
-
-    .reframe-textarea {
-      width: 100%;
-      min-height: 76px;
-      padding: 10px 12px;
-      border: 1.5px solid #94a3b8;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      margin-top: 6px;
-      resize: vertical;
-    }
-
-    .reframe-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .reframe-sample {
-      display: none;
-      margin-top: 12px;
-      padding: 12px 14px;
-      background: #fefce8;
-      border-left: 4px solid #eab308;
-      border-radius: 8px;
-      font-size: 0.93rem;
-      color: #1e293b;
-    }
-
-    .reframe-sample.show {
-      display: block;
-    }
-
-    .detail-accordion {
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 10px;
-      overflow: hidden;
-      background: #fff;
-    }
-
-    .detail-q {
-      width: 100%;
-      text-align: left;
-      background: #faf8f3;
-      border: none;
-      padding: 13px 16px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--ink-dark);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .detail-q:hover {
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-
-    .detail-a {
-      display: none;
-      padding: 14px 16px;
-      border-top: 1px solid var(--border);
-      font-size: 0.94rem;
-      color: #374151;
-      background: #fff;
-    }
-
-    .detail-a.open {
-      display: block;
-    }
-
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 0.95rem;
-    }
-
-    .data-table th, .data-table td {
-      border: 1px solid var(--border);
-      padding: 11px 14px;
-      text-align: left;
-      vertical-align: middle;
-    }
-
-    .data-table th {
-      background: var(--primary-light);
-      color: var(--primary);
-      font-weight: 700;
-    }
-
-    .data-table tr:nth-child(even) td {
-      background: #fcfbf7;
-    }
-
-    .badge-type {
-      display: inline-block;
-      background: #fffbeb;
-      border: 1px solid #f59e0b;
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 0.86rem;
-      padding: 2px 10px;
-      border-radius: 999px;
-    }
-
-    .mini-btn {
-      background: #fff;
-      border: 1px solid #16a34a;
-      color: #166534;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .mini-btn:hover {
-      background: #16a34a;
-      color: #fff;
-    }
-
-    .poly-score-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--primary-light);
-      border: 1.5px solid #a7f3d0;
-      padding: 12px 16px;
-      border-radius: 10px;
-      margin-bottom: 16px;
-    }
-
-    .poly-score-text {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .poly-score-num {
-      font-size: 1.25rem;
-      color: var(--crimson);
-      font-weight: 800;
-    }
-
-    .poly-item {
-      background: #fcfbf7;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-    }
-
-    .poly-sentence {
-      font-size: 1.04rem;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .poly-sentence span {
-      color: var(--crimson);
-      text-decoration: underline;
-      font-weight: 800;
-    }
-
-    .poly-options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .poly-opt-btn {
-      background: #fff;
-      border: 1.5px solid #cbd5e1;
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-
-    .poly-opt-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: var(--primary-light);
-    }
-
-    .poly-opt-btn:disabled {
-      cursor: default;
-    }
-
-    .poly-opt-btn.correct {
-      background: #dcfce7;
-      border-color: #16a34a;
-      color: #14532d;
-      font-weight: 700;
-    }
-
-    .poly-opt-btn.wrong {
-      background: #fee2e2;
-      border-color: #dc2626;
-      color: #7f1d1d;
-    }
-
-    .poly-feedback {
-      display: none;
-      margin-top: 8px;
-      font-size: 0.88rem;
-      color: #374151;
-      background: #fff;
-      padding: 6px 10px;
-      border-left: 3.5px solid var(--accent);
-      border-radius: 6px;
-    }
-
-    .poly-feedback.show {
-      display: block;
-    }
-
-    .quiz-item {
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 16px;
-      background: #fff;
-    }
-
-    .quiz-item.answered-correct {
-      border-color: #16a34a;
-      background: #f0fdf4;
-    }
-
-    .quiz-item.answered-wrong {
-      border-color: #dc2626;
-      background: #fef2f2;
-    }
-
-    .quiz-q {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: #111827;
-    }
-
-    .quiz-options {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    .quiz-option {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 14px;
-      border: 1.5px solid #e5e7eb;
-      border-radius: 9px;
-      background: #fafafa;
-      cursor: pointer;
-      font-size: 0.96rem;
-    }
-
-    .quiz-option:hover {
-      border-color: var(--primary);
-      background: var(--primary-light);
-    }
-
-    .quiz-option input {
-      margin-top: 4px;
-      accent-color: var(--primary);
-    }
-
-    .quiz-explanation {
-      display: none;
-      margin-top: 12px;
-      padding: 10px 14px;
-      background: #fff;
-      border-left: 4px solid var(--accent);
-      border-radius: 6px;
-      font-size: 0.92rem;
-      color: #374151;
-    }
-
-    .quiz-explanation.show {
-      display: block;
-    }
-
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 12px 26px;
-      border-radius: 999px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-primary:hover {
-      background: #143326;
-    }
-
-    .btn-secondary {
-      background: #fff;
-      color: var(--primary);
-      border: 2px solid var(--primary);
-      padding: 10px 22px;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .score-banner {
-      display: none;
-      background: linear-gradient(135deg, #1b4332, #2d6a4f);
-      color: #fff;
-      padding: 20px 24px;
-      border-radius: var(--radius);
-      margin-bottom: 20px;
-      text-align: center;
-    }
-
-    .score-banner.show {
-      display: block;
-    }
-
-    .score-big {
-      font-size: 2.2rem;
-      font-weight: 800;
-      color: #fde68a;
-      margin: 4px 0;
-    }
-
-    .submit-score-box {
-      margin-top: 24px;
-      padding: 18px 20px;
-      background: #f0fdf4;
-      border: 1.5px solid #86efac;
-      border-radius: 12px;
-    }
-
-    .submit-score-box h3 {
-      font-size: 1.05rem;
-      color: #166534;
-      margin-bottom: 10px;
-    }
-
-    .submit-fields {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .submit-fields input {
-      padding: 9px 12px;
-      border: 1.5px solid #bbf7d0;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      background: #fff;
-    }
-
-    .submit-status {
-      margin-top: 10px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #166534;
-    }
-
-    .site-footer {
-      max-width: 980px;
-      margin: 36px auto 0;
-      padding: 18px 16px 0;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      color: var(--ink-muted);
-      font-size: 0.88rem;
-    }
-
-    .designer-seal {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 8px;
-      padding: 4px 14px;
-      border: 1.5px solid var(--crimson);
-      color: var(--crimson);
-      background: #fffafa;
-      border-radius: 6px;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-  </style>
-</head>
-<body>
-
-  <header class="top-bar">
-    <div class="top-bar-inner">
-      <div class="course-badge">
-        <span class="tag">八年級上學期（國二上）｜翰林第三冊 L7｜第二節課</span>
-        <h1>張釋之執法・45分鐘深化探究站</h1>
-      </div>
-      <div class="timer-box" title="一節課 45 分鐘進度計時">
-        <span>⏱️ 課堂計時</span>
-        <span id="timerDisplay" class="timer-display">45:00</span>
-        <button id="timerToggleBtn" class="timer-btn" onclick="toggleTimer()">暫停</button>
-        <button class="timer-btn" onclick="resetTimer()">重設</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <nav class="stage-nav" aria-label="自學關卡導覽">
-      <div class="stage-tab active" onclick="switchStage(1, this)">
-        <span class="step-num">關卡一</span>
-        <span class="step-title">文脈結構與雙層論證</span>
-        <span class="step-time">建議 8 分鐘</span>
-      </div>
-      <div class="stage-tab" onclick="switchStage(2, this)">
-        <span class="step-num">關卡二</span>
-        <span class="step-title">人物形象與換框表達</span>
-        <span class="step-time">建議 12 分鐘</span>
-      </div>
-      <div class="stage-tab" onclick="switchStage(3, this)">
-        <span class="step-num">關卡三</span>
-        <span class="step-title">句型修辭辨析與計分</span>
-        <span class="step-time">建議 12 分鐘</span>
-      </div>
-      <div class="stage-tab" onclick="switchStage(4, this)">
-        <span class="step-num">關卡四</span>
-        <span class="step-title">10題段考統整測驗</span>
-        <span class="step-time">建議 13 分鐘</span>
-      </div>
-    </nav>
-
-    <!-- 關卡一：文脈結構與雙層論證 -->
-    <section id="stage-1" class="stage-section active">
-      <div class="card">
-        <div class="card-header">
-          <h2>🧭 全文脈絡梳理：起、承、轉、合四段結構</h2>
-          <span class="hint-pill">掌握事件因果與張釋之「以退為進」的說服藝術</span>
-        </div>
-
-        <div class="flow-grid">
-          <div class="flow-step">
-            <span class="f-badge">起｜第一段</span>
-            <h3>橋下驚馬，交付廷尉</h3>
-            <p>漢文帝出巡經過中渭橋，縣人從橋下跑出驚嚇乘輿之馬。文帝派騎兵逮捕後，選擇<strong>「屬之廷尉」</strong>（交由司法審理，而非當場處死）。</p>
-          </div>
-          <div class="flow-step">
-            <span class="f-badge">承｜第二段</span>
-            <h3>審明無心，依法判罰</h3>
-            <p>釋之審問得知縣人躲橋下許久，<strong>誤以為隊伍已過</strong>才出來，見車騎驚慌逃跑，實屬無心之過，故依漢律判處<strong>「當罰金」</strong>。</p>
-          </div>
-          <div class="flow-step" style="border-top-color: var(--crimson);">
-            <span class="f-badge" style="background: var(--crimson);">轉｜第三段</span>
-            <h3>文帝大怒，嫌判太輕</h3>
-            <p>文帝從<strong>個人安危與帝王威嚴</strong>出發，認為幸好馬性柔和才未摔傷自己，對廷尉僅判處罰金感到強烈不滿。</p>
-          </div>
-          <div class="flow-step" style="border-top-color: var(--accent);">
-            <span class="f-badge" style="background: var(--accent);">合｜第四段</span>
-            <h3>據理力爭，明君納諫</h3>
-            <p>釋之從<strong>法律公平性</strong>與<strong>司法公信力</strong>兩大層面勸諫；文帝深思「良久」後認同原判，君臣共同成就法治典範。</p>
-          </div>
-        </div>
-
-        <h3 style="font-size: 1.08rem; color: var(--primary); margin: 10px 0 6px;">⚖️ 段考核心：張釋之說服漢文帝的「雙層論證邏輯」</h3>
-        <p style="font-size: 0.94rem; color: #374151; margin-bottom: 10px;">
-          面對盛怒的皇帝，張釋之沒有硬碰硬指責君王，而是分兩層層遞說理，成功化解危機：
-        </p>
-
-        <div class="arg-cards">
-          <div class="arg-card">
-            <div class="arg-title">第一層：法律的公平性（立論根基）</div>
-            <div class="arg-quote">「法者，天子所與天下公共也。今法如此而更重之，是法不信於民也。」</div>
-            <ul class="arg-list">
-              <li><strong>核心觀點</strong>：法律是天子與天下百姓共同遵守的準則，連皇帝也不能隨個人喜怒任意改動。</li>
-              <li><strong>反面推論</strong>：若依法該罰金卻因皇帝生氣而加重刑罰，法律就會失去人民的信任（<strong>法不信於民</strong>）。</li>
-            </ul>
-          </div>
-
-          <div class="arg-card layer2">
-            <div class="arg-title">第二層：司法的公正性（以退為進）</div>
-            <div class="arg-quote">「且方其時，上使立誅之則已。今既下廷尉，廷尉，天下之平也，一傾而天下用法皆為輕重，民安所措其手足？」</div>
-            <ul class="arg-list">
-              <li><strong>先退一步</strong>：承認事發當下（方其時）天子擁有生殺大權，若當場下令處死，那屬於君王威權的範疇。</li>
-              <li><strong>再進一步</strong>：案件既已交付廷尉，廷尉就是「天下執法的標準」。一旦最高司法官帶頭偏斜，全國官吏審案都將隨權勢高低而輕重不一，最終導致百姓無所適從。</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="action-row" style="justify-content: flex-end;">
-          <button class="btn-primary" onclick="goStage(2)">前往關卡二：人物形象與換框表達 ➔</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 關卡二：人物形象、換框表達與寫作細節 -->
-    <section id="stage-2" class="stage-section">
-      <div class="card">
-        <div class="card-header">
-          <h2>🎭 人物形象對比、換框表達與寫作細節</h2>
-          <span class="hint-pill">換個框框看問題：練習視角轉換與理性表達！</span>
-        </div>
-
-        <div class="char-grid">
-          <div class="char-box">
-            <div class="char-header">
-              <span class="char-name">廷尉・張釋之</span>
-              <span class="char-role">剛正不阿・善於進諫</span>
-            </div>
-            <ul>
-              <li><strong>審慎明察</strong>：先「治問」查明縣人犯蹕的動機與經過，確認其屬誤判時間的無心之過，而非蓄意行刺。</li>
-              <li><strong>依法量刑</strong>：不因被害者是皇帝就曲意迎合、從重量刑，堅守「一人犯蹕，當罰金」的法律底線。</li>
-              <li><strong>委婉善諫</strong>：面對文帝發怒，態度不卑不亢，先肯定君權（上使立誅之則已），再點出破壞法治的嚴重後果，以「唯陛下察之」收尾，顧全皇帝顏面。</li>
-            </ul>
-          </div>
-
-          <div class="char-box">
-            <div class="char-header">
-              <span class="char-name">皇帝・漢文帝</span>
-              <span class="char-role">理性克制・從善如流</span>
-            </div>
-            <ul>
-              <li><strong>尊重制度</strong>：案發當下雖受驚嚇，仍未直接處死犯人，而是「使騎捕，屬之廷尉」，展現尊重司法程序的態度。</li>
-              <li><strong>真情流露</strong>：聽到只判罰金時大怒，連用三個「馬」字抱怨差點摔傷，表現出皇帝也是有情緒、會在意自身安危的常人。</li>
-              <li><strong>明君雅量</strong>：聽完諫言後沉思「良久」，終能放下個人好惡與帝王面子，坦然承認「廷尉當是也」，成就「文景之治」的美談。</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 換框表達練習區 -->
-        <div class="reframe-box">
-          <div class="reframe-header">
-            <h3>🔄 換框表達練習站（Reframing）</h3>
-            <span class="hint-pill">同一件事，換個立場或角度說，感受與結果會差多少？</span>
+" alt="換框表達對比圖卡" />
           </div>
 
           <div class="reframe-tabs">
@@ -995,11 +9,13 @@
 
           <div class="reframe-panel" id="reframePanel">
             <div class="reframe-orig" id="reframeOrig"></div>
-            <label for="reframeInput" style="font-size: 0.92rem; font-weight: 700; color: #0369a1;">✍️ 試著寫出你的「換框表達」（可搭配課堂討論或自己練習）：</label>
+            <label for="reframeInput" style="font-size: 0.92rem; font-weight: 700; color: #0369a1;">✍️ 試著寫出你的「換框表達」：</label>
             <textarea id="reframeInput" class="reframe-textarea" placeholder="在這裡輸入你想換框表達的句子..."></textarea>
             <div class="reframe-actions">
+              <button type="button" class="mini-btn" onclick="saveReframeReply()">💾 暫存本題回覆</button>
               <button type="button" class="mini-btn" onclick="toggleReframeSample()">💡 查看換框示範與思考重點</button>
               <button type="button" class="mini-btn" style="border-color: #64748b; color: #475569;" onclick="clearReframeInput()">清空輸入</button>
+              <span id="reframeSavedMsg" class="reframe-saved-tag"></span>
             </div>
             <div class="reframe-sample" id="reframeSample"></div>
           </div>
@@ -1142,7 +158,7 @@
         </div>
 
         <div class="submit-score-box">
-          <h3>📤 一鍵傳送第二節課成績給老師（包含關卡三＋關卡四）</h3>
+          <h3>📤 一鍵傳送第二節課成績與關卡二回覆給老師</h3>
           <div class="submit-fields">
             <input id="seatNoInput" type="text" placeholder="座號（例如：07）" style="width: 150px;" />
             <input id="studentNameInput" type="text" placeholder="姓名" style="width: 180px;" />
@@ -1230,40 +246,53 @@
       switchStage(stageNum, null);
     }
 
-    // 換框表達互動資料
+    // 換框表達互動資料與關卡二回覆收集
     var reframeItems = [
       {
-        orig: '<strong>原句框（盛怒斥責）：</strong>「此人親驚吾馬，吾馬賴柔和，令他馬，固不敗傷我乎？而廷尉乃當之罰金！」',
-        sample: '<strong>換框示範（轉為理性對話／法治視角）：</strong>「剛才馬匹突然受驚，我確實嚇了一跳，也擔心萬一出事怎麼辦。不過既然已經交給廷尉審理，我就聽聽看依法量刑的道理是什麼。」<br><strong>💡 換框關鍵：</strong>把「指責＋威嚇」換成「說出自己的不安＋回到規則本身」，更容易進入溝通。'
+        label: '情境一',
+        orig: '<strong>原本的框（情緒／指責視角）：</strong>「此人親驚吾馬，吾馬賴柔和，令他馬，固不敗傷我乎？而廷尉乃當之罰金！」',
+        sample: '<strong>換框示範（理性／法治與同理視角）：</strong>「剛才馬匹突然受驚，我確實嚇了一跳，也擔心萬一出事怎麼辦。不過既然已經交給廷尉審理，我就聽聽看依法量刑的道理是什麼。」<br><strong>💡 換框關鍵：</strong>把「指責＋威嚇」換成「說出自己的不安＋回到規則本身」，更容易進入溝通。'
       },
       {
-        orig: '<strong>原句框（慌張逃跑）：</strong>「縣人來，聞蹕，匿橋下。久之，以為行已過，即出，見乘輿車騎，即走耳。」',
+        label: '情境二',
+        orig: '<strong>原本的框（慌張逃跑）：</strong>「縣人來，聞蹕，匿橋下。久之，以為行已過，即出，見乘輿車騎，即走耳。」',
         sample: '<strong>換框示範（冷靜說明經過）：</strong>「我原本聽到清道就躲在橋下不敢出來，等了很久以為隊伍已經離開，一走出來卻突然看到車隊，一時慌了才跑開，並不是故意衝撞。」<br><strong>💡 換框關鍵：</strong>把「慌亂逃跑的動作」換成「清楚交代動機與誤判經過」，有助於釐清事實。'
       },
       {
-        orig: '<strong>原句框（日常衝突）：</strong>「你根本沒聽我說完就亂下定論，每次都這樣！」',
+        label: '情境三',
+        orig: '<strong>原本的框（日常衝突）：</strong>「你根本沒聽我說完就亂下定論，每次都這樣！」',
         sample: '<strong>換框示範（換框表達需求）：</strong>「我剛剛還沒把想法說完，希望你能先聽我把重點講完，我們再一起討論怎麼做比較好。」<br><strong>💡 換框關鍵：</strong>少用「你總是／你根本」等標籤，多用「我希望／我需要」表達真實想法。'
       }
     ];
 
+    var reframeReplies = ['', '', ''];
     var currentReframeIdx = 0;
 
     function renderReframe() {
       var item = reframeItems[currentReframeIdx];
       document.getElementById('reframeOrig').innerHTML = item.orig;
+      document.getElementById('reframeInput').value = reframeReplies[currentReframeIdx] || '';
       document.getElementById('reframeSample').innerHTML = item.sample;
       document.getElementById('reframeSample').classList.remove('show');
+      document.getElementById('reframeSavedMsg').textContent = reframeReplies[currentReframeIdx] ? '已暫存本題回覆' : '';
     }
 
     function selectReframe(idx, btn) {
+      reframeReplies[currentReframeIdx] = document.getElementById('reframeInput').value.trim();
       currentReframeIdx = idx;
       var btns = document.querySelectorAll('.reframe-tab-btn');
       for (var i = 0; i < btns.length; i++) {
         btns[i].classList.remove('active');
       }
       if (btn) btn.classList.add('active');
-      document.getElementById('reframeInput').value = '';
       renderReframe();
+    }
+
+    function saveReframeReply() {
+      reframeReplies[currentReframeIdx] = document.getElementById('reframeInput').value.trim();
+      document.getElementById('reframeSavedMsg').textContent = reframeReplies[currentReframeIdx]
+        ? '✅ 已暫存「' + reframeItems[currentReframeIdx].label + '」回覆'
+        : '請先輸入內容再暫存';
     }
 
     function toggleReframeSample() {
@@ -1272,6 +301,19 @@
 
     function clearReframeInput() {
       document.getElementById('reframeInput').value = '';
+      reframeReplies[currentReframeIdx] = '';
+      document.getElementById('reframeSavedMsg').textContent = '';
+    }
+
+    function getStage2ReframeSummary() {
+      reframeReplies[currentReframeIdx] = document.getElementById('reframeInput').value.trim();
+      var parts = [];
+      for (var i = 0; i < reframeItems.length; i++) {
+        if (reframeReplies[i]) {
+          parts.push(reframeItems[i].label + '：' + reframeReplies[i]);
+        }
+      }
+      return parts.join(' ／ ') || '（未填寫關卡二換框表達）';
     }
 
     renderReframe();
@@ -1581,6 +623,7 @@
       var studentName = document.getElementById('studentNameInput').value.trim();
       var statusEl = document.getElementById('sendStatusMsg');
       var btn = document.getElementById('sendScoreBtn');
+      var stage2Reframe = getStage2ReframeSummary();
 
       if (!seatNo || !studentName) {
         statusEl.style.color = '#991b1b';
@@ -1591,7 +634,7 @@
       btn.disabled = true;
       btn.textContent = '傳送中...';
       statusEl.style.color = '#166534';
-      statusEl.textContent = '正在將第二節課成績傳送至老師的成績表，請稍候...';
+      statusEl.textContent = '正在將第二節課成績與關卡二回覆傳送至老師的成績表，請稍候...';
 
       fetch(GAS_WEB_APP_URL, {
         method: 'POST',
@@ -1600,6 +643,7 @@
         body: JSON.stringify({
           seatNo: seatNo,
           studentName: studentName + '（第二節）',
+          stage2Reframe: stage2Reframe,
           polyScore: polyScore,
           quizScore: lastQuizScore,
           quizDetail: lastQuizDetail
