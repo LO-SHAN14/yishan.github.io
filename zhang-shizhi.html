@@ -68,6 +68,7 @@
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 999px;
+      letter-spacing: 0.5px;
     }
 
     .course-badge h1 {
@@ -105,6 +106,10 @@
       cursor: pointer;
     }
 
+    .timer-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
     .container {
       max-width: 980px;
       margin: 24px auto 0;
@@ -133,6 +138,11 @@
       cursor: pointer;
       transition: all 0.2s ease;
       box-shadow: var(--shadow);
+    }
+
+    .stage-tab:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
     }
 
     .stage-tab.active {
@@ -200,6 +210,9 @@
     .card-header h2 {
       font-size: 1.3rem;
       color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .hint-pill {
@@ -209,6 +222,31 @@
       padding: 4px 12px;
       border-radius: 999px;
       font-weight: 600;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .intro-box {
+      background: #fcfbf7;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .intro-box h3 {
+      font-size: 1.02rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .intro-box p {
+      font-size: 0.93rem;
+      color: #374151;
     }
 
     .vocab-card {
@@ -273,12 +311,17 @@
       border: 1px solid var(--border);
       padding: 11px 14px;
       text-align: left;
+      vertical-align: middle;
     }
 
     .data-table th {
       background: var(--primary-light);
       color: var(--primary);
       font-weight: 700;
+    }
+
+    .data-table tr:nth-child(even) td {
+      background: #fcfbf7;
     }
 
     .poly-score-bar {
@@ -294,10 +337,32 @@
       margin-bottom: 16px;
     }
 
+    .poly-score-text {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
     .poly-score-num {
       font-size: 1.25rem;
       color: var(--crimson);
       font-weight: 800;
+    }
+
+    .mini-btn {
+      background: #fff;
+      border: 1px solid #16a34a;
+      color: #166534;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: #16a34a;
+      color: #fff;
     }
 
     .poly-item {
@@ -308,11 +373,22 @@
       margin-bottom: 12px;
     }
 
+    .poly-sentence {
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .poly-sentence span {
+      color: var(--crimson);
+      text-decoration: underline;
+      font-weight: 800;
+    }
+
     .poly-options {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 8px;
     }
 
     .poly-opt-btn {
@@ -322,6 +398,15 @@
       border-radius: 8px;
       font-size: 0.92rem;
       cursor: pointer;
+    }
+
+    .poly-opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .poly-opt-btn:disabled {
+      cursor: default;
     }
 
     .poly-opt-btn.correct {
@@ -341,6 +426,7 @@
       display: none;
       margin-top: 8px;
       font-size: 0.88rem;
+      color: #374151;
       background: #fff;
       padding: 6px 10px;
       border-left: 3.5px solid var(--accent);
@@ -355,7 +441,7 @@
       border: 1.5px solid var(--border);
       border-radius: 12px;
       padding: 18px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       background: #fff;
     }
 
@@ -369,30 +455,50 @@
       background: #fef2f2;
     }
 
+    .quiz-q {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #111827;
+    }
+
     .quiz-options {
       display: grid;
+      grid-template-columns: 1fr;
       gap: 8px;
-      margin-top: 10px;
     }
 
     .quiz-option {
       display: flex;
+      align-items: flex-start;
       gap: 10px;
       padding: 10px 14px;
       border: 1.5px solid #e5e7eb;
       border-radius: 9px;
       background: #fafafa;
       cursor: pointer;
+      font-size: 0.96rem;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .quiz-option input {
+      margin-top: 4px;
+      accent-color: var(--primary);
     }
 
     .quiz-explanation {
       display: none;
-      margin-top: 10px;
+      margin-top: 12px;
       padding: 10px 14px;
       background: #fff;
       border-left: 4px solid var(--accent);
       border-radius: 6px;
       font-size: 0.92rem;
+      color: #374151;
     }
 
     .quiz-explanation.show {
@@ -412,32 +518,25 @@
       background: var(--primary);
       color: #fff;
       border: none;
-      padding: 11px 24px;
+      padding: 12px 26px;
       border-radius: 999px;
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #143326;
     }
 
     .btn-secondary {
       background: #fff;
       color: var(--primary);
       border: 2px solid var(--primary);
-      padding: 9px 20px;
+      padding: 10px 22px;
       border-radius: 999px;
       font-size: 0.95rem;
       font-weight: 700;
-      cursor: pointer;
-    }
-
-    .mini-btn {
-      background: #fff;
-      border: 1px solid #16a34a;
-      color: #166534;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
       cursor: pointer;
     }
 
@@ -447,7 +546,7 @@
       color: #fff;
       padding: 20px 24px;
       border-radius: var(--radius);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       text-align: center;
     }
 
@@ -456,9 +555,10 @@
     }
 
     .score-big {
-      font-size: 2.1rem;
+      font-size: 2.2rem;
       font-weight: 800;
       color: #fde68a;
+      margin: 4px 0;
     }
 
     .submit-score-box {
@@ -469,11 +569,17 @@
       border-radius: 12px;
     }
 
+    .submit-score-box h3 {
+      font-size: 1.05rem;
+      color: #166534;
+      margin-bottom: 10px;
+    }
+
     .submit-fields {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 10px;
+      align-items: center;
     }
 
     .submit-fields input {
@@ -503,6 +609,8 @@
 
     .designer-seal {
       display: inline-flex;
+      align-items: center;
+      gap: 6px;
       margin-top: 8px;
       padding: 4px 14px;
       border: 1.5px solid var(--crimson);
@@ -522,7 +630,7 @@
         <span class="tag">八年級上學期（國二上）｜翰林第三冊 L7｜第一節課</span>
         <h1>張釋之執法・45分鐘自學探究站</h1>
       </div>
-      <div class="timer-box">
+      <div class="timer-box" title="一節課 45 分鐘進度計時">
         <span>⏱️ 課堂計時</span>
         <span id="timerDisplay" class="timer-display">45:00</span>
         <button id="timerToggleBtn" class="timer-btn" onclick="toggleTimer()">暫停</button>
@@ -563,6 +671,17 @@
           <span class="hint-pill">先掌握字音與詞義，閱讀文言文更順暢</span>
         </div>
 
+        <div class="intro-grid">
+          <div class="intro-box">
+            <h3>📜 《史記》與司馬遷</h3>
+            <p>《史記》是西漢司馬遷所著的第一部紀傳體通史，記載上自黃帝、下至漢武帝時期的歷史，被魯迅譽為「史家之絕唱，無韻之《離騷》」。</p>
+          </div>
+          <div class="intro-box">
+            <h3>⚖️ 漢文帝與張釋之</h3>
+            <p>漢文帝崇尚節儉與仁政，與景帝合稱「文景之治」；張釋之為漢代名臣，擔任廷尉期間秉公執法，維護司法尊嚴與法律公信力。</p>
+          </div>
+        </div>
+
         <div class="vocab-card">
           <div class="vocab-top">
             <span class="vocab-word">乘輿</span>
@@ -570,7 +689,7 @@
             <span class="vocab-pos">名詞</span>
           </div>
           <div><strong>【解釋】</strong>君王所搭乘的車子（亦借指皇帝本人）。</div>
-          <div class="vocab-note">💡 教師補充：「乘輿」讀作 ㄔㄥˊ ㄩˊ，指天子、君王所乘的車駕；「輿」本義為車身，引申為車子。</div>
+          <div class="vocab-note">💡 教師補充：「乘輿」讀作 ㄔㄥˊ ㄩˊ，指天子、君王所乘的車駕；「輿」本義為車身，引申為車子。[cite: 1]</div>
         </div>
 
         <div class="vocab-card">
@@ -598,8 +717,8 @@
             <span class="vocab-zhuyin">ㄗㄡˋ ㄉㄤ</span>
             <span class="vocab-pos">動詞＋名詞</span>
           </div>
-          <div><strong>【解釋】</strong>向皇上報告判決結果。「奏」：上奏報告；「當」：判決（名詞）。</div>
-          <div class="vocab-note">💡 教師補充：「當」字在此讀 ㄉㄤ，作名詞「判決（結果）」解；與「當罰金」的「當」同讀 ㄉㄤ，但「當罰金」的「當」是動詞「判處」，詞性不同！</div>
+          <div><strong>【解釋】</strong>向皇上報告判決結果。「奏」：上奏報告；「當」：判決（名詞）。[cite: 2]</div>
+          <div class="vocab-note">💡 教師補充：「當」字在此讀 ㄉㄤ，作名詞「判決（結果）」解；與「當罰金」的「當」同讀 ㄉㄤ，但「當罰金」的「當」是動詞「判處」，詞性不同！[cite: 2, 3]</div>
         </div>
 
         <div class="vocab-card">
@@ -608,8 +727,8 @@
             <span class="vocab-zhuyin">ㄉㄤ ㄈㄚˊ ㄐㄧㄣ</span>
             <span class="vocab-pos">動詞＋名詞</span>
           </div>
-          <div><strong>【解釋】</strong>判處罰金。「當」：判處（動詞）；「罰金」：依法繳納的罰金。</div>
-          <div class="vocab-note">💡 教師補充：「當罰金」的「當」讀作 ㄉㄤ，作動詞「判處」解，與「奏當」的「當」讀音相同、詞性不同。</div>
+          <div><strong>【解釋】</strong>判處罰金。「當」：判處（動詞）；「罰金」：依法繳納的罰金。[cite: 3]</div>
+          <div class="vocab-note">💡 教師補充：「當罰金」的「當」讀作 ㄉㄤ，作動詞「判處」解，與「奏當」的「當」讀音相同、詞性不同。[cite: 2, 3]</div>
         </div>
 
         <div class="vocab-card">
@@ -618,8 +737,8 @@
             <span class="vocab-zhuyin">ㄉㄤ ㄓ</span>
             <span class="vocab-pos">動詞＋代詞</span>
           </div>
-          <div><strong>【解釋】</strong>判處他（犯人）。「當」：判處（ㄉㄤ）；「之」：代詞，指縣人。</div>
-          <div class="vocab-note">💡 教師補充：「而廷尉乃當之罰金！」中的「當之」讀作 ㄉㄤ ㄓ，文帝認為這是犯上大不敬之罪，應判重刑，認為廷尉判決不當。</div>
+          <div><strong>【解釋】</strong>判處他（犯人）。「當」：判處（ㄉㄤ）；「之」：代詞，指縣人。[cite: 4]</div>
+          <div class="vocab-note">💡 教師補充：「而廷尉乃當之罰金！」中的「當之」讀作 ㄉㄤ ㄓ，文帝認為這是犯上大不敬之罪，應判重刑，認為廷尉判決不當。[cite: 4]</div>
         </div>
 
         <div class="vocab-card">
@@ -628,8 +747,8 @@
             <span class="vocab-zhuyin">ㄇㄧㄣˊ ㄢ ㄙㄨㄛˇ ㄘㄨㄛˋ ㄑㄧˊ ㄕㄡˇ ㄗㄨˊ</span>
             <span class="vocab-pos">激問句</span>
           </div>
-          <div><strong>【解釋】</strong>人民將手足無措，不知如何是好。「安所」：何處、哪裡；「措（課文作錯）」：安放。</div>
-          <div class="vocab-note">💡 教師補充：運用「激問」修辭，點出執法不公將使百姓無所適從的嚴重後果。</div>
+          <div><strong>【解釋】</strong>人民將手足無措，不知如何是好。「安所」：何處、哪裡；「措（課文作錯）」：安放。[cite: 5]</div>
+          <div class="vocab-note">💡 教師補充：運用「激問」修辭，點出執法不公將使百姓無所適從的嚴重後果。[cite: 5]</div>
         </div>
 
         <div class="action-row" style="justify-content: flex-end;">
@@ -660,19 +779,19 @@
               <td><strong>當</strong></td>
               <td>ㄉㄤ</td>
               <td>一人犯蹕，<strong>當</strong>罰金。</td>
-              <td>動詞，判處、應判（某種刑罰）。</td>
+              <td>動詞，判處、應判（某種刑罰）。[cite: 3]</td>
             </tr>
             <tr>
               <td><strong>當</strong></td>
               <td>ㄉㄤ</td>
               <td>廷尉奏<strong>當</strong></td>
-              <td>名詞，判決的結果、定罪。</td>
+              <td>名詞，判決的結果、定罪。[cite: 2]</td>
             </tr>
             <tr>
               <td><strong>當</strong></td>
               <td>ㄉㄤ ㄓ</td>
               <td>而廷尉乃<strong>當之</strong>罰金！</td>
-              <td>「當」讀 ㄉㄤ，動詞，判處；「之」指縣人。</td>
+              <td>「當」讀 ㄉㄤ，動詞，判處；「之」指縣人。[cite: 4]</td>
             </tr>
             <tr>
               <td><strong>當</strong></td>
@@ -711,7 +830,9 @@
         </div>
 
         <div class="poly-score-bar">
-          <div>📊 關卡三即時得分：<span id="polyScoreNum" class="poly-score-num">0</span> / 35 分（已完成 <span id="polyDoneCount">0</span> / 7 題）</div>
+          <div class="poly-score-text">
+            📊 關卡三即時得分：<span id="polyScoreNum" class="poly-score-num">0</span> / 35 分（已完成 <span id="polyDoneCount">0</span> / 7 題）
+          </div>
           <button class="mini-btn" onclick="resetPoly()">🔄 重置計分</button>
         </div>
 
@@ -764,7 +885,7 @@
   </footer>
 
   <script>
-    var GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyHCnnAOUA9RUZhfHRI1gZ3g2-Cj7sBNssdvnj4RFfTPbVfO4FwYRNJ-CICRsIlcpoJ/exec';
+    var GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxYhySBjP801EBjGNBzInydzA-ymmfKdMHBoWsQLdBgfS9ieCsFcpE02qvXGDY_hTzq/exec';
     var lastQuizScore = 0;
     var lastQuizDetail = '';
 
@@ -775,8 +896,11 @@
         totalSeconds--;
         var mins = Math.floor(totalSeconds / 60);
         var secs = totalSeconds % 60;
-        document.getElementById('timerDisplay').textContent =
-          String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+        var el = document.getElementById('timerDisplay');
+        if (el) {
+          el.textContent = String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+          el.style.color = totalSeconds <= 300 ? '#fca5a5' : '#fde68a';
+        }
       }
     }, 1000);
 
@@ -790,6 +914,7 @@
       timerRunning = true;
       document.getElementById('timerToggleBtn').textContent = '暫停';
       document.getElementById('timerDisplay').textContent = '45:00';
+      document.getElementById('timerDisplay').style.color = '#fde68a';
     }
 
     function switchStage(stageNum, tabEl) {
@@ -810,13 +935,48 @@
     }
 
     var polyQuestions = [
-      { q: '「乘輿」的正確注音為何？', options: ['ㄔㄥˊ ㄩˊ', 'ㄕㄥˋ ㄩˊ', 'ㄔㄥˊ ㄩˋ'], answer: 0, exp: '「乘輿」讀作 ㄔㄥˊ ㄩˊ，指君王所乘的車子。' },
-      { q: '「奏當」的正確注音與詞義為何？', options: ['ㄗㄡˋ ㄉㄤ，上奏判決結果', 'ㄗㄡˋ ㄉㄤˋ，上奏判處', 'ㄗㄡˋ ㄉㄤˇ，上奏擋住'], answer: 0, exp: '「奏當」讀作 ㄗㄡˋ ㄉㄤ，指上奏判決的結果，「當」在此為名詞。' },
-      { q: '「而廷尉乃當之罰金！」中的「當之」正確注音與詞義為何？', options: ['ㄉㄤ ㄓ，判處他（指縣人）', 'ㄉㄤˋ ㄓ，抵擋他', 'ㄉㄤ ㄓ，判決結果'], answer: 0, exp: '「當之」讀作 ㄉㄤ ㄓ，「當」作動詞「判處」解，「之」為代詞指縣人。' },
-      { q: '「廷尉當是也。」的「當」字音義為何？', options: ['ㄉㄤˋ，合宜、恰當', 'ㄉㄤ，判決', 'ㄉㄤˋ，阻擋'], answer: 0, exp: '此處指廷尉這樣判決是恰當的，「當」讀 ㄉㄤˋ。' },
-      { q: '「久之，以為行已過」的「行」字音義為何？', options: ['ㄏㄤˊ，隊伍、行列', 'ㄒㄧㄥˊ，走路', 'ㄏㄤˊ，品行'], answer: 0, exp: '此處「行」讀 ㄏㄤˊ，指隊伍、行列。' },
-      { q: '「文帝行出中渭橋」的「行」字音義為何？', options: ['ㄏㄤˊ，行列', 'ㄒㄧㄥˊ，行走、出巡', 'ㄏㄤˊ，商行'], answer: 1, exp: '此處「行」讀 ㄒㄧㄥˊ，指行走、出巡。' },
-      { q: '「民安所措其手足？」運用了哪一種修辭手法？', options: ['激問修辭', '借代修辭', '誇飾修辭'], answer: 0, exp: '「民安所措其手足？」是無疑而問的激問句，強調執法不公將使百姓無所適從。' }
+      {
+        q: '「乘輿」的正確注音為何？',
+        options: ['ㄔㄥˊ ㄩˊ', 'ㄕㄥˋ ㄩˊ', 'ㄔㄥˊ ㄩˋ'],
+        answer: 0,
+        exp: '「乘輿」讀作 ㄔㄥˊ ㄩˊ，指君王所乘的車子。'[cite: 1]
+      },
+      {
+        q: '「奏當」的正確注音與詞義為何？',
+        options: ['ㄗㄡˋ ㄉㄤ，上奏判決結果', 'ㄗㄡˋ ㄉㄤˋ，上奏判處', 'ㄗㄡˋ ㄉㄤˇ，上奏擋住'],
+        answer: 0,
+        exp: '「奏當」讀作 ㄗㄡˋ ㄉㄤ，指上奏判決的結果，「當」在此為名詞。'[cite: 2]
+      },
+      {
+        q: '「而廷尉乃當之罰金！」中的「當之」正確注音與詞義為何？',
+        options: ['ㄉㄤ ㄓ，判處他（指縣人）', 'ㄉㄤˋ ㄓ，抵擋他', 'ㄉㄤ ㄓ，判決結果'],
+        answer: 0,
+        exp: '「當之」讀作 ㄉㄤ ㄓ，「當」作動詞「判處」解，「之」為代詞指縣人。'[cite: 4]
+      },
+      {
+        q: '「廷尉當是也。」的「當」字音義為何？',
+        options: ['ㄉㄤˋ，合宜、恰當', 'ㄉㄤ，判決', 'ㄉㄤˋ，阻擋'],
+        answer: 0,
+        exp: '此處指廷尉這樣判決是恰當的，「當」讀 ㄉㄤˋ。'
+      },
+      {
+        q: '「久之，以為行已過」的「行」字音義為何？',
+        options: ['ㄏㄤˊ，隊伍、行列', 'ㄒㄧㄥˊ，走路', 'ㄏㄤˊ，品行'],
+        answer: 0,
+        exp: '此處「行」讀 ㄏㄤˊ，指隊伍、行列。'
+      },
+      {
+        q: '「文帝行出中渭橋」的「行」字音義為何？',
+        options: ['ㄏㄤˊ，行列', 'ㄒㄧㄥˊ，行走、出巡', 'ㄏㄤˊ，商行'],
+        answer: 1,
+        exp: '此處「行」讀 ㄒㄧㄥˊ，指行走、出巡。'
+      },
+      {
+        q: '「民安所措其手足？」運用了哪一種修辭手法？',
+        options: ['激問修辭', '借代修辭', '誇飾修辭'],
+        answer: 0,
+        exp: '「民安所措其手足？」是無疑而問的激問句，強調執法不公將使百姓無所適從。'[cite: 5]
+      }
     ];
 
     var polyAnswered = {};
@@ -830,7 +990,7 @@
         for (var j = 0; j < q.options.length; j++) {
           opts += '<button class="poly-opt-btn" onclick="checkPoly(' + i + ',' + j + ',this)">' + q.options[j] + '</button>';
         }
-        html += '<div class="poly-item"><div><strong>' + (i + 1) + '. ' + q.q + '</strong></div>' +
+        html += '<div class="poly-item"><div class="poly-sentence">' + (i + 1) + '. ' + q.q + '</div>' +
           '<div class="poly-options">' + opts + '</div>' +
           '<div class="poly-feedback" id="poly-fb-' + i + '">💡 ' + q.exp + '</div></div>';
       }
@@ -863,16 +1023,66 @@
     }
 
     var quizData = [
-      { q: '1. 《史記》的作者是哪一位歷史學家？', options: ['(A) 司馬光', '(B) 司馬遷', '(C) 班固', '(D) 歐陽脩'], answer: 1, exp: '《史記》由西漢司馬遷所撰寫。' },
-      { q: '2. 「乘輿」的正確注音與意義為何？', options: ['(A) ㄔㄥˊ ㄩˊ，君王所乘的車子', '(B) ㄕㄥˋ ㄩˊ，百姓耕田的農具', '(C) ㄔㄥˊ ㄩˋ，廷尉審案的公堂', '(D) ㄕㄥˋ ㄩˊ，橋樑的護欄'], answer: 0, exp: '「乘輿」讀作 ㄔㄥˊ ㄩˊ，指君王所搭乘的車子。' },
-      { q: '3. 「奏當」的正確注音與意義為何？', options: ['(A) ㄗㄡˋ ㄉㄤˋ，判處罰金的法條', '(B) ㄗㄡˋ ㄉㄤ，向皇上報告判決結果', '(C) ㄗㄡˋ ㄉㄤˇ，擋住皇帝的去路', '(D) ㄗㄡˋ ㄉㄤ，廷尉的官印'], answer: 1, exp: '「奏當」讀作 ㄗㄡˋ ㄉㄤ，指上奏判決的結果。' },
-      { q: '4. 縣人為什麼會從橋下跑出來？', options: ['(A) 故意衝撞皇帝車隊', '(B) 以為隊伍已經過去', '(C) 奉命送信給廷尉', '(D) 追趕走失的馬匹'], answer: 1, exp: '縣人等了很久，以為隊伍已過才走出來。' },
-      { q: '5. 漢文帝得知縣人犯蹕後，一開始如何處理？', options: ['(A) 當場下令斬首', '(B) 派騎兵逮捕並交給廷尉審理', '(C) 放走縣人不再追究', '(D) 罰縣人終身服勞役'], answer: 1, exp: '文帝「使騎捕，屬之廷尉」。' },
-      { q: '6. 「屬之廷尉」的「屬」字意義為何？', options: ['(A) 屬於', '(B) 交付、託付', '(C) 親屬', '(D) 連續'], answer: 1, exp: '「屬」通「囑」，意為交付、託付。' },
-      { q: '7. 縣人「走」出來的「走」在文言文中是什麼意思？', options: ['(A) 行走', '(B) 跑、逃跑', '(C) 停留', '(D) 拜訪'], answer: 1, exp: '文言文中「走」常指跑、逃跑。' },
-      { q: '8. 「當罰金」與「當之」中的「當」讀音為何？', options: ['(A) ㄉㄤ', '(B) ㄉㄤˋ', '(C) ㄉㄤˇ', '(D) ㄉㄤˊ'], answer: 0, exp: '「當罰金」與「當之」的「當」皆讀作 ㄉㄤ，作動詞解，意思是判處。' },
-      { q: '9. 「民安所措其手足？」的意思與句型為何？', options: ['(A) 人民將手足無措，屬激問句', '(B) 人民手腳靈活，屬借代句', '(C) 人民安居樂業，屬敘事句', '(D) 人民不知去向，屬被動句'], answer: 0, exp: '「民安所措其手足？」為激問句，意指執法不公將使百姓手足無措、不知如何是好。' },
-      { q: '10. 這則故事主要凸顯哪一項核心價值？', options: ['(A) 尊崇法治與司法公正', '(B) 軍事武力的重要性', '(C) 隱居山林的樂趣', '(D) 經商致富的智慧'], answer: 0, exp: '全文圍繞依法審判與維護法治公信力展開。' }
+      {
+        q: '1. 《史記》的作者是哪一位歷史學家？',
+        options: ['(A) 司馬光', '(B) 司馬遷', '(C) 班固', '(D) 歐陽脩'],
+        answer: 1,
+        exp: '《史記》由西漢司馬遷所撰寫。'
+      },
+      {
+        q: '2. 「乘輿」的正確注音與意義為何？',
+        options: ['(A) ㄔㄥˊ ㄩˊ，君王所乘的車子', '(B) ㄕㄥˋ ㄩˊ，百姓耕田的農具', '(C) ㄔㄥˊ ㄩˋ，廷尉審案的公堂', '(D) ㄕㄥˋ ㄩˊ，橋樑的護欄'],
+        answer: 0,
+        exp: '「乘輿」讀作 ㄔㄥˊ ㄩˊ，指君王所搭乘的車子。'[cite: 1]
+      },
+      {
+        q: '3. 「奏當」的正確注音與意義為何？',
+        options: ['(A) ㄗㄡˋ ㄉㄤˋ，判處罰金的法條', '(B) ㄗㄡˋ ㄉㄤ，向皇上報告判決結果', '(C) ㄗㄡˋ ㄉㄤˇ，擋住皇帝的去路', '(D) ㄗㄡˋ ㄉㄤ，廷尉的官印'],
+        answer: 1,
+        exp: '「奏當」讀作 ㄗㄡˋ ㄉㄤ，指上奏判決的結果。'[cite: 2]
+      },
+      {
+        q: '4. 縣人為什麼會從橋下跑出來？',
+        options: ['(A) 故意衝撞皇帝車隊', '(B) 以為隊伍已經過去', '(C) 奉命送信給廷尉', '(D) 追趕走失的馬匹'],
+        answer: 1,
+        exp: '縣人等了很久，以為隊伍已過才走出來。'
+      },
+      {
+        q: '5. 漢文帝得知縣人犯蹕後，一開始如何處理？',
+        options: ['(A) 當場下令斬首', '(B) 派騎兵逮捕並交給廷尉審理', '(C) 放走縣人不再追究', '(D) 罰縣人終身服勞役'],
+        answer: 1,
+        exp: '文帝「使騎捕，屬之廷尉」。'
+      },
+      {
+        q: '6. 「屬之廷尉」的「屬」字意義為何？',
+        options: ['(A) 屬於', '(B) 交付、託付', '(C) 親屬', '(D) 連續'],
+        answer: 1,
+        exp: '「屬」通「囑」，意為交付、託付。'
+      },
+      {
+        q: '7. 縣人「走」出來的「走」在文言文中是什麼意思？',
+        options: ['(A) 行走', '(B) 跑、逃跑', '(C) 停留', '(D) 拜訪'],
+        answer: 1,
+        exp: '文言文中「走」常指跑、逃跑。'
+      },
+      {
+        q: '8. 「當罰金」與「當之」中的「當」讀音為何？',
+        options: ['(A) ㄉㄤ', '(B) ㄉㄤˋ', '(C) ㄉㄤˇ', '(D) ㄉㄤˊ'],
+        answer: 0,
+        exp: '「當罰金」與「當之」的「當」皆讀作 ㄉㄤ，作動詞解，意思是判處。'[cite: 3, 4]
+      },
+      {
+        q: '9. 「民安所措其手足？」的意思與句型為何？',
+        options: ['(A) 人民將手足無措，屬激問句', '(B) 人民手腳靈活，屬借代句', '(C) 人民安居樂業，屬敘事句', '(D) 人民不知去向，屬被動句'],
+        answer: 0,
+        exp: '「民安所措其手足？」為激問句，意指執法不公將使百姓手足無措、不知如何是好。'[cite: 5]
+      },
+      {
+        q: '10. 這則故事主要凸顯哪一項核心價值？',
+        options: ['(A) 尊崇法治與司法公正', '(B) 軍事武力的重要性', '(C) 隱居山林的樂趣', '(D) 經商致富的智慧'],
+        answer: 0,
+        exp: '全文圍繞依法審判與維護法治公信力展開。'
+      }
     ];
 
     function renderQuiz() {
@@ -883,7 +1093,7 @@
         for (var j = 0; j < item.options.length; j++) {
           opts += '<label class="quiz-option"><input type="radio" name="q_' + i + '" value="' + j + '"><span>' + item.options[j] + '</span></label>';
         }
-        html += '<div class="quiz-item" id="quiz-card-' + i + '"><div><strong>' + item.q + '</strong></div>' +
+        html += '<div class="quiz-item" id="quiz-card-' + i + '"><div class="quiz-q">' + item.q + '</div>' +
           '<div class="quiz-options">' + opts + '</div>' +
           '<div class="quiz-explanation" id="quiz-exp-' + i + '"><strong>💡 解析：</strong>' + item.exp + '</div></div>';
       }
@@ -917,6 +1127,7 @@
       document.getElementById('scoreNumber').textContent = score + ' 分';
       document.getElementById('scoreComment').textContent = '已完成第一節課基礎理解測驗，可填寫座號與姓名傳送成績。';
       document.getElementById('scoreBanner').classList.add('show');
+      document.getElementById('scoreBanner').scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     function resetQuiz() {
