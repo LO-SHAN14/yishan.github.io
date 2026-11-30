@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>張釋之執法（第一節課）｜國二上 45分鐘課堂自學網站</title>
+  <title>張釋之執法（第二節課）｜國二上 45分鐘深化探究站</title>
   <style>
     :root {
       --bg-paper: #f7f4ec;
@@ -16,6 +16,8 @@
       --accent-light: #fef3c7;
       --crimson: #991b1b;
       --crimson-light: #fee2e2;
+      --indigo: #1e3a8a;
+      --indigo-light: #eff6ff;
       --border: #dfd8c8;
       --shadow: 0 4px 16px rgba(31, 36, 33, 0.06);
       --radius: 14px;
@@ -63,7 +65,7 @@
     }
 
     .course-badge .tag {
-      background: #d97706;
+      background: #0284c7;
       color: #fff;
       font-size: 0.78rem;
       font-weight: 700;
@@ -225,41 +227,363 @@
       font-weight: 600;
     }
 
-    .info-grid {
+    .flow-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
     }
 
-    .info-box {
+    @media (max-width: 760px) {
+      .flow-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .flow-step {
       background: #faf8f3;
-      border-left: 4px solid var(--primary);
+      border: 1.5px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .flow-step .f-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--primary);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .flow-step h3 {
+      font-size: 1.05rem;
+      color: var(--ink-dark);
+      margin-bottom: 6px;
+    }
+
+    .flow-step p {
+      font-size: 0.9rem;
+      color: #374151;
+      line-height: 1.65;
+    }
+
+    .arg-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .arg-card {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .arg-card.layer2 {
+      background: var(--indigo-light);
+      border-color: #93c5fd;
+    }
+
+    .arg-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .arg-card.layer2 .arg-title {
+      color: var(--indigo);
+    }
+
+    .arg-quote {
+      background: #fff;
+      border-left: 4px solid var(--accent);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+    }
+
+    .arg-card.layer2 .arg-quote {
+      border-left-color: var(--indigo);
+    }
+
+    .arg-list {
+      padding-left: 18px;
+      font-size: 0.93rem;
+      color: #374151;
+    }
+
+    .arg-list li {
+      margin-bottom: 5px;
+    }
+
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .char-box {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      background: #fcfbf7;
+    }
+
+    .char-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .char-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .char-role {
+      font-size: 0.82rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .char-box ul {
+      padding-left: 18px;
+      font-size: 0.94rem;
+    }
+
+    .char-box li {
+      margin-bottom: 7px;
+    }
+
+    .reframe-box {
+      background: #f0f9ff;
+      border: 1.5px solid #7dd3fc;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 18px 0 20px;
+    }
+
+    .reframe-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .reframe-header h3 {
+      font-size: 1.08rem;
+      color: #0369a1;
+      font-weight: 800;
+    }
+
+    .reframe-visual-card {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: stretch;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .reframe-visual-card {
+        grid-template-columns: 1fr;
+      }
+      .reframe-arrow-badge {
+        text-align: center;
+        padding: 4px 0 !important;
+      }
+    }
+
+    .frame-col {
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px;
+      border: 2px solid #fca5a5;
+    }
+
+    .frame-col.new-frame {
+      border-color: #34d399;
+    }
+
+    .frame-col-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .frame-col.new-frame .frame-col-title {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .frame-col-body {
+      font-size: 0.92rem;
+      color: #334155;
+      line-height: 1.65;
+    }
+
+    .reframe-arrow-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #0369a1;
+      background: #e0f2fe;
+      border: 1.5px dashed #0284c7;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .reframe-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .reframe-tab-btn {
+      background: #fff;
+      border: 1.5px solid #0284c7;
+      color: #0369a1;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reframe-tab-btn.active, .reframe-tab-btn:hover {
+      background: #0284c7;
+      color: #fff;
+    }
+
+    .reframe-panel {
+      background: #fff;
+      border: 1px solid #bae6fd;
       border-radius: 10px;
       padding: 16px;
     }
 
-    .info-box h3 {
-      font-size: 1.05rem;
-      color: var(--primary);
-      margin-bottom: 8px;
-    }
-
-    .info-box ul {
-      padding-left: 20px;
+    .reframe-orig {
       font-size: 0.95rem;
-      color: #333;
+      color: #334155;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #cbd5e1;
     }
 
-    .info-box li {
-      margin-bottom: 5px;
+    .reframe-textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px 12px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin-top: 6px;
+      resize: vertical;
+    }
+
+    .reframe-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .reframe-saved-tag {
+      font-size: 0.85rem;
+      color: #15803d;
+      font-weight: 700;
+    }
+
+    .reframe-sample {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: #fefce8;
+      border-left: 4px solid #eab308;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      color: #1e293b;
+    }
+
+    .reframe-sample.show {
+      display: block;
+    }
+
+    .detail-accordion {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .detail-q {
+      width: 100%;
+      text-align: left;
+      background: #faf8f3;
+      border: none;
+      padding: 13px 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .detail-q:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .detail-a {
+      display: none;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.94rem;
+      color: #374151;
+      background: #fff;
+    }
+
+    .detail-a.open {
+      display: block;
     }
 
     .data-table {
       width: 100%;
       border-collapse: collapse;
       margin-top: 10px;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
     .data-table th, .data-table td {
@@ -279,188 +603,24 @@
       background: #fcfbf7;
     }
 
-    .word-group-cell {
-      background: #fffbeb !important;
-      color: var(--crimson);
-      font-size: 1.2rem;
-      font-weight: 800;
-      text-align: center !important;
-      vertical-align: middle !important;
-      width: 80px;
-    }
-
-    .sub-note {
-      display: block;
-      font-size: 0.84rem;
-      color: var(--ink-muted);
-      margin-top: 3px;
-    }
-
-    .para-block {
-      background: #fcfbf7;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 22px;
-    }
-
-    .para-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .para-label {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--primary-light);
-      padding: 4px 12px;
-      border-radius: 8px;
-    }
-
-    .toggle-trans-btn {
-      background: #fff;
-      border: 1.5px solid var(--primary);
-      color: var(--primary);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .toggle-trans-btn:hover, .toggle-trans-btn.open {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .classical-text {
-      font-size: 1.32rem;
-      line-height: 2.15;
-      letter-spacing: 0.5px;
-      color: #18181b;
-      padding: 6px 4px;
-    }
-
-    .gloss-word {
+    .badge-type {
       display: inline-block;
-      border-bottom: 2.5px dashed #d97706;
-      background: rgba(254, 243, 199, 0.65);
-      padding: 0 4px;
-      margin: 0 1px;
-      border-radius: 5px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .gloss-word:hover {
-      background: #fde68a;
-    }
-
-    .gloss-word.selected {
-      background: #d97706;
-      color: #fff;
-      border-bottom-color: #92400e;
-    }
-
-    .inline-gloss-box {
-      margin-top: 12px;
       background: #fffbeb;
-      border: 1.5px solid #f59e0b;
-      border-left: 5px solid #d97706;
-      border-radius: 10px;
-      padding: 14px 16px;
-    }
-
-    .inline-gloss-empty {
-      color: #92400e;
-      font-size: 0.92rem;
-    }
-
-    .inline-gloss-content {
-      display: none;
-    }
-
-    .inline-gloss-content.active {
-      display: block;
-    }
-
-    .gloss-header-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-
-    .gloss-word-title {
-      font-size: 1.35rem;
+      border: 1px solid #f59e0b;
+      color: var(--accent);
       font-weight: 800;
-      color: var(--crimson);
-    }
-
-    .gloss-zhuyin {
-      font-size: 0.95rem;
-      color: #4b5563;
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      padding: 1px 10px;
+      font-size: 0.86rem;
+      padding: 2px 10px;
       border-radius: 999px;
-      font-weight: 600;
-    }
-
-    .gloss-pos {
-      font-size: 0.85rem;
-      color: var(--primary);
-      background: var(--primary-light);
-      padding: 1px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    .gloss-meaning {
-      font-size: 1rem;
-      color: #1f2937;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .gloss-note {
-      font-size: 0.9rem;
-      color: #57534e;
-      background: rgba(255, 255, 255, 0.8);
-      padding: 6px 10px;
-      border-radius: 6px;
-      margin-top: 6px;
-    }
-
-    .translation-box {
-      display: none;
-      margin-top: 12px;
-      background: var(--primary-light);
-      border-left: 4px solid var(--primary);
-      padding: 14px 16px;
-      border-radius: 8px;
-      font-size: 0.98rem;
-      color: #1f2937;
-      line-height: 1.8;
-    }
-
-    .translation-box.open {
-      display: block;
     }
 
     .mini-btn {
       background: #fff;
       border: 1px solid #16a34a;
       color: #166534;
-      padding: 4px 12px;
+      padding: 5px 13px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -504,7 +664,7 @@
     }
 
     .poly-sentence {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 600;
       margin-bottom: 10px;
     }
@@ -757,8 +917,8 @@
   <header class="top-bar">
     <div class="top-bar-inner">
       <div class="course-badge">
-        <span class="tag">八年級上學期（國二上）｜翰林第三冊 L7｜第一節課</span>
-        <h1>張釋之執法・45分鐘自主學習站</h1>
+        <span class="tag">八年級上學期（國二上）｜翰林第三冊 L7｜第二節課</span>
+        <h1>張釋之執法・45分鐘深化探究站</h1>
       </div>
       <div class="timer-box" title="一節課 45 分鐘進度計時">
         <span>⏱️ 課堂計時</span>
@@ -773,331 +933,249 @@
     <nav class="stage-nav" aria-label="自學關卡導覽">
       <div class="stage-tab active" onclick="switchStage(1, this)">
         <span class="step-num">關卡一</span>
-        <span class="step-title">作者與《史記》體例</span>
-        <span class="step-time">建議 6 分鐘</span>
+        <span class="step-title">文脈結構與雙層論證</span>
+        <span class="step-time">建議 8 分鐘</span>
       </div>
       <div class="stage-tab" onclick="switchStage(2, this)">
         <span class="step-num">關卡二</span>
-        <span class="step-title">課文逐字點擊精讀</span>
-        <span class="step-time">建議 16 分鐘</span>
+        <span class="step-title">人物形象與換框表達</span>
+        <span class="step-time">建議 12 分鐘</span>
       </div>
       <div class="stage-tab" onclick="switchStage(3, this)">
         <span class="step-num">關卡三</span>
-        <span class="step-title">多義字比較與計分</span>
-        <span class="step-time">建議 10 分鐘</span>
+        <span class="step-title">句型修辭辨析與計分</span>
+        <span class="step-time">建議 12 分鐘</span>
       </div>
       <div class="stage-tab" onclick="switchStage(4, this)">
         <span class="step-num">關卡四</span>
-        <span class="step-title">10題驗收測驗</span>
+        <span class="step-title">10題段考統整測驗</span>
         <span class="step-time">建議 13 分鐘</span>
       </div>
     </nav>
 
-    <!-- 關卡一：作者與《史記》體例 -->
+    <!-- 關卡一：文脈結構與雙層論證 -->
     <section id="stage-1" class="stage-section active">
       <div class="card">
         <div class="card-header">
-          <h2>📜 課前暖身：認識司馬遷與《史記》五大體例</h2>
-          <span class="hint-pill">段考必考國學常識：紀傳體、通史、五大體例</span>
+          <h2>🧭 全文脈絡梳理：起、承、轉、合四段結構</h2>
+          <span class="hint-pill">掌握事件因果與張釋之「以退為進」的說服藝術</span>
         </div>
 
-        <div class="info-grid">
-          <div class="info-box">
-            <h3>🖋️ 作者：西漢 司馬遷</h3>
-            <ul>
-              <li><strong>出身世家</strong>：字子長，西漢夏陽人，父司馬談任<strong>太史令</strong>（掌天文曆法兼記朝廷大事）。司馬遷自幼飽讀典籍，二十歲後壯遊大江南北蒐集史料。</li>
-              <li><strong>李陵事件</strong>：因替戰敗投降匈奴的將領李陵辯護，觸怒漢武帝而下獄受<strong>宮刑</strong>（腐刑）。</li>
-              <li><strong>忍辱著書</strong>：出獄後任中書令，秉持「究天人之際，通古今之變，成一家之言」的宏願，完成《史記》。</li>
-            </ul>
+        <div class="flow-grid">
+          <div class="flow-step">
+            <span class="f-badge">起｜第一段</span>
+            <h3>橋下驚馬，交付廷尉</h3>
+            <p>漢文帝出巡經過中渭橋，縣人從橋下跑出驚嚇乘輿之馬。文帝派騎兵逮捕後，選擇<strong>「屬之廷尉」</strong>（交由司法審理，而非當場處死）。</p>
           </div>
-
-          <div class="info-box">
-            <h3>🏛️ 《史記》的史學地位與題解</h3>
-            <ul>
-              <li><strong>四大第一</strong>：中國第一部<strong>紀傳體</strong>通史（以人物為中心寫史），也是<strong>通史之祖</strong>、<strong>正史之祖</strong>、「四史」之首（史、漢、後漢、三國）。</li>
-              <li><strong>斷代範圍</strong>：記載從傳說中的<strong>黃帝</strong>到<strong>漢武帝</strong>約三千年的歷史，全書共 <strong>130 篇</strong>（五十二萬餘字）。</li>
-              <li><strong>本課出處</strong>：節選自《史記・<strong>張釋之馮唐列傳</strong>》，讚揚張釋之「守法不失大理」的執法風骨。</li>
-            </ul>
+          <div class="flow-step">
+            <span class="f-badge">承｜第二段</span>
+            <h3>審明無心，依法判罰</h3>
+            <p>釋之審問得知縣人躲橋下許久，<strong>誤以為隊伍已過</strong>才出來，見車騎驚慌逃跑，實屬無心之過，故依漢律判處<strong>「當罰金」</strong>。</p>
+          </div>
+          <div class="flow-step" style="border-top-color: var(--crimson);">
+            <span class="f-badge" style="background: var(--crimson);">轉｜第三段</span>
+            <h3>文帝大怒，嫌判太輕</h3>
+            <p>文帝從<strong>個人安危與帝王威嚴</strong>出發，認為幸好馬性柔和才未摔傷自己，對廷尉僅判處罰金感到強烈不滿。</p>
+          </div>
+          <div class="flow-step" style="border-top-color: var(--accent);">
+            <span class="f-badge" style="background: var(--accent);">合｜第四段</span>
+            <h3>據理力爭，明君納諫</h3>
+            <p>釋之從<strong>法律公平性</strong>與<strong>司法公信力</strong>兩大層面勸諫；文帝深思「良久」後認同原判，君臣共同成就法治典範。</p>
           </div>
         </div>
 
-        <h3 style="font-size: 1.08rem; color: var(--primary); margin: 14px 0 6px;">📚 《史記》五大體例全解析（共 130 篇）</h3>
-        <p style="font-size: 0.94rem; color: #374151; margin-bottom: 8px;">
-          司馬遷首創以「本紀、表、書、世家、列傳」五種體例編寫歷史，後代二十五史皆沿用此體制：
+        <h3 style="font-size: 1.08rem; color: var(--primary); margin: 10px 0 6px;">⚖️ 段考核心：張釋之說服漢文帝的「雙層論證邏輯」</h3>
+        <p style="font-size: 0.94rem; color: #374151; margin-bottom: 10px;">
+          面對盛怒的皇帝，張釋之沒有硬碰硬指責君王，而是分兩層層遞說理，成功化解危機：
         </p>
 
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th style="width: 14%;">體例</th>
-              <th style="width: 12%;">篇數</th>
-              <th style="width: 38%;">記載內容</th>
-              <th style="width: 36%;">段考必考「破例」與本課連結</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>本紀</strong></td>
-              <td>12 篇</td>
-              <td>歷代帝王的政績與大事記（全書提綱）。</td>
-              <td>破例將<strong>項羽、呂后</strong>列入本紀（雖無帝號，但曾實際掌握天下政局）。</td>
-            </tr>
-            <tr>
-              <td><strong>表</strong></td>
-              <td>10 篇</td>
-              <td>以表格譜列各時期大事年表與侯王世系。</td>
-              <td>源於周譜，讓錯綜複雜的歷史時間軸一目了然。</td>
-            </tr>
-            <tr>
-              <td><strong>書</strong></td>
-              <td>8 篇</td>
-              <td>記載禮樂、天文、曆法、水利、經濟等典章制度。</td>
-              <td>專記國家典章制度的沿革（如〈平準書〉、〈河渠書〉）。</td>
-            </tr>
-            <tr>
-              <td><strong>世家</strong></td>
-              <td>30 篇</td>
-              <td>諸侯王國的興衰存亡與世襲事蹟。</td>
-              <td>破例將<strong>孔子</strong>（尊為至聖）、<strong>陳涉</strong>（首位起義推翻暴秦的平民）列入世家。</td>
-            </tr>
-            <tr>
-              <td><strong>列傳</strong></td>
-              <td>70 篇</td>
-              <td>記錄將相、名臣、刺客、游俠至平民百姓的事蹟。</td>
-              <td><strong>本課〈張釋之馮唐列傳〉即屬「列傳」</strong>；末篇〈太史公自序〉為司馬遷自傳。</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="arg-cards">
+          <div class="arg-card">
+            <div class="arg-title">第一層：法律的公平性（立論根基）</div>
+            <div class="arg-quote">「法者，天子所與天下公共也。今法如此而更重之，是法不信於民也。」</div>
+            <ul class="arg-list">
+              <li><strong>核心觀點</strong>：法律是天子與天下百姓共同遵守的準則，連皇帝也不能隨個人喜怒任意改動。</li>
+              <li><strong>反面推論</strong>：若依法該罰金卻因皇帝生氣而加重刑罰，法律就會失去人民的信任（<strong>法不信於民</strong>）。</li>
+            </ul>
+          </div>
+
+          <div class="arg-card layer2">
+            <div class="arg-title">第二層：司法的公正性（以退為進）</div>
+            <div class="arg-quote">「且方其時，上使立誅之則已。今既下廷尉，廷尉，天下之平也，一傾而天下用法皆為輕重，民安所措其手足？」</div>
+            <ul class="arg-list">
+              <li><strong>先退一步</strong>：承認事發當下（方其時）天子擁有生殺大權，若當場下令處死，那屬於君王威權的範疇。</li>
+              <li><strong>再進一步</strong>：案件既已交付廷尉，廷尉就是「天下執法的標準」。一旦最高司法官帶頭偏斜，全國官吏審案都將隨權勢高低而輕重不一，最終導致百姓無所適從。</li>
+            </ul>
+          </div>
+        </div>
 
         <div class="action-row" style="justify-content: flex-end;">
-          <button class="btn-primary" onclick="goStage(2)">前往關卡二：課文逐字點擊精讀 ➔</button>
+          <button class="btn-primary" onclick="goStage(2)">前往關卡二：人物形象與換框表達 ➔</button>
         </div>
       </div>
     </section>
 
-    <!-- 關卡二：逐字點擊精讀 -->
+    <!-- 關卡二：人物形象、換框表達與寫作細節 -->
     <section id="stage-2" class="stage-section">
       <div class="card">
         <div class="card-header">
-          <h2>🔍 逐字點擊精讀：點選段落中的重點詞才顯示解釋</h2>
-          <span class="hint-pill">預設隱藏解釋，點擊畫底線字詞才會出現！</span>
+          <h2>🎭 人物形象對比、換框表達與寫作細節</h2>
+          <span class="hint-pill">換個框框看問題：練習視角轉換與理性表達！</span>
         </div>
 
-        <div class="para-block" id="para-block-1">
-          <div class="para-meta">
-            <span class="para-label">第一段（課本 p.108）｜案發經過：橋下驚馬</span>
-            <button class="toggle-trans-btn" onclick="toggleTrans(1, this)">👀 顯示白話語譯</button>
-          </div>
-          <div class="classical-text">
-            釋之<span class="gloss-word" data-para="1" data-key="為">為</span><span class="gloss-word" data-para="1" data-key="廷尉">廷尉</span>。<span class="gloss-word" data-para="1" data-key="上">上</span><span class="gloss-word" data-para="1" data-key="行1">行</span>，出<span class="gloss-word" data-para="1" data-key="中渭橋">中渭橋</span>，有一人從橋下<span class="gloss-word" data-para="1" data-key="走1">走</span>出，<span class="gloss-word" data-para="1" data-key="乘輿">乘輿</span>馬驚。於是<span class="gloss-word" data-para="1" data-key="使1">使</span><span class="gloss-word" data-para="1" data-key="騎">騎</span>捕，<span class="gloss-word" data-para="1" data-key="屬之廷尉">屬之廷尉</span>。
-          </div>
-          <div class="inline-gloss-box" id="gloss-box-1">
-            <div class="inline-gloss-empty" id="gloss-empty-1">👆 點擊上方第一段畫底線的字詞，注音、詞性與解釋會顯示在這裡。</div>
-            <div class="inline-gloss-content" id="gloss-content-1">
-              <div class="gloss-header-row">
-                <span class="gloss-word-title" id="g-word-1"></span>
-                <span class="gloss-zhuyin" id="g-zhuyin-1"></span>
-                <span class="gloss-pos" id="g-pos-1"></span>
-              </div>
-              <div class="gloss-meaning" id="g-meaning-1"></div>
-              <div class="gloss-note" id="g-note-1"></div>
+        <div class="char-grid">
+          <div class="char-box">
+            <div class="char-header">
+              <span class="char-name">廷尉・張釋之</span>
+              <span class="char-role">剛正不阿・善於進諫</span>
             </div>
+            <ul>
+              <li><strong>審慎明察</strong>：先「治問」查明縣人犯蹕的動機與經過，確認其屬誤判時間的無心之過，而非蓄意行刺。</li>
+              <li><strong>依法量刑</strong>：不因被害者是皇帝就曲意迎合、從重量刑，堅守「一人犯蹕，當罰金」的法律底線。</li>
+              <li><strong>委婉善諫</strong>：面對文帝發怒，態度不卑不亢，先肯定君權（上使立誅之則已），再點出破壞法治的嚴重後果，以「唯陛下察之」收尾，顧全皇帝顏面。</li>
+            </ul>
           </div>
-          <div class="translation-box" id="trans-1">
-            <strong>【第一段語譯】</strong>張釋之擔任廷尉。有一次，皇上出巡經過中渭橋，有一個人從橋下跑出來，驚嚇到天子座車的馬。於是皇上派騎兵去追捕，把他交給廷尉治罪。
-          </div>
-        </div>
 
-        <div class="para-block" id="para-block-2">
-          <div class="para-meta">
-            <span class="para-label">第二段（課本 p.109）｜審訊與判決：無心犯蹕</span>
-            <button class="toggle-trans-btn" onclick="toggleTrans(2, this)">👀 顯示白話語譯</button>
-          </div>
-          <div class="classical-text">
-            釋之<span class="gloss-word" data-para="2" data-key="治問">治問</span>。曰：「<span class="gloss-word" data-para="2" data-key="縣人">縣人</span>來，聞<span class="gloss-word" data-para="2" data-key="蹕">蹕</span>，<span class="gloss-word" data-para="2" data-key="匿">匿</span>橋下。久<span class="gloss-word" data-para="2" data-key="之_助">之</span>，以為<span class="gloss-word" data-para="2" data-key="行2">行</span>已過，<span class="gloss-word" data-para="2" data-key="即">即</span>出，見乘輿車騎，即<span class="gloss-word" data-para="2" data-key="走2">走</span><span class="gloss-word" data-para="2" data-key="耳">耳</span>。」廷尉<span class="gloss-word" data-para="2" data-key="奏當">奏當</span>：「一人犯蹕，<span class="gloss-word" data-para="2" data-key="當_判">當</span>罰金。」
-          </div>
-          <div class="inline-gloss-box" id="gloss-box-2">
-            <div class="inline-gloss-empty" id="gloss-empty-2">👆 點擊上方第二段畫底線的字詞，解釋會顯示在這裡（留意「行」與「當」的詞性變化）。</div>
-            <div class="inline-gloss-content" id="gloss-content-2">
-              <div class="gloss-header-row">
-                <span class="gloss-word-title" id="g-word-2"></span>
-                <span class="gloss-zhuyin" id="g-zhuyin-2"></span>
-                <span class="gloss-pos" id="g-pos-2"></span>
-              </div>
-              <div class="gloss-meaning" id="g-meaning-2"></div>
-              <div class="gloss-note" id="g-note-2"></div>
+          <div class="char-box">
+            <div class="char-header">
+              <span class="char-name">皇帝・漢文帝</span>
+              <span class="char-role">理性克制・從善如流</span>
             </div>
-          </div>
-          <div class="translation-box" id="trans-2">
-            <strong>【第二段語譯】</strong>張釋之審問那個人，那人說：「我是縣裡的人，來到這裡，聽說皇上出巡，禁止通行，便躲在橋下。過了很久，以為出巡的隊伍已經通過了，就出來。結果一看到皇上的車駕，我便立刻跑走了。」廷尉向皇上報告他的判決：「這個人觸犯禁止通行的命令，判處他罰金。」
+            <ul>
+              <li><strong>尊重制度</strong>：案發當下雖受驚嚇，仍未直接處死犯人，而是「使騎捕，屬之廷尉」，展現尊重司法程序的態度。</li>
+              <li><strong>真情流露</strong>：聽到只判罰金時大怒，連用三個「馬」字抱怨差點摔傷，表現出皇帝也是有情緒、會在意自身安危的常人。</li>
+              <li><strong>明君雅量</strong>：聽完諫言後沉思「良久」，終能放下個人好惡與帝王面子，坦然承認「廷尉當是也」，成就「文景之治」的美談。</li>
+            </ul>
           </div>
         </div>
 
-        <div class="para-block" id="para-block-3">
-          <div class="para-meta">
-            <span class="para-label">第三段（課本 p.109）｜全文轉折：文帝大怒</span>
-            <button class="toggle-trans-btn" onclick="toggleTrans(3, this)">👀 顯示白話語譯</button>
+        <!-- 換框表達圖卡與互動練習區 -->
+        <div class="reframe-box">
+          <div class="reframe-header">
+            <h3>🔄 換框表達圖卡與練習站（Reframing）</h3>
+            <span class="hint-pill">填寫後按「暫存本題回覆」，送出成績時會一併傳給老師！</span>
           </div>
-          <div class="classical-text">
-            文帝怒曰：「此人<span class="gloss-word" data-para="3" data-key="親">親</span>驚吾馬，吾馬<span class="gloss-word" data-para="3" data-key="賴">賴</span>柔和，<span class="gloss-word" data-para="3" data-key="令">令</span>他馬，<span class="gloss-word" data-para="3" data-key="固">固</span>不<span class="gloss-word" data-para="3" data-key="敗傷">敗傷</span>我乎？<span class="gloss-word" data-para="3" data-key="而">而</span>廷尉<span class="gloss-word" data-para="3" data-key="乃">乃</span><span class="gloss-word" data-para="3" data-key="當之">當之</span>罰金！」
-          </div>
-          <div class="inline-gloss-box" id="gloss-box-3">
-            <div class="inline-gloss-empty" id="gloss-empty-3">👆 點擊上方第三段畫底線的字詞，解釋會顯示在這裡。</div>
-            <div class="inline-gloss-content" id="gloss-content-3">
-              <div class="gloss-header-row">
-                <span class="gloss-word-title" id="g-word-3"></span>
-                <span class="gloss-zhuyin" id="g-zhuyin-3"></span>
-                <span class="gloss-pos" id="g-pos-3"></span>
-              </div>
-              <div class="gloss-meaning" id="g-meaning-3"></div>
-              <div class="gloss-note" id="g-note-3"></div>
+
+          <div class="reframe-visual-card">
+            <div class="frame-col">
+              <div class="frame-col-title">💢 原本的框（單一視角／情緒指責）</div>
+              <div class="frame-col-body">只看見眼前受驚、不滿或對方的錯誤，容易用責怪、怒氣或「非黑即白」的態度回應，造成對立。</div>
+            </div>
+            <div class="reframe-arrow-badge">換框轉化 ➔</div>
+            <div class="frame-col new-frame">
+              <div class="frame-col-title">⚖️ 換框表達（多重視角／法治與同理）</div>
+              <div class="frame-col-body">把焦點轉向「事情原委、規則公平、長遠影響與彼此需求」，用理性、清楚且有溫度的話說出來。</div>
             </div>
           </div>
-          <div class="translation-box" id="trans-3">
-            <strong>【第三段語譯】</strong>文帝很生氣地說：「這個人親自驚嚇到我的馬兒，幸虧我的馬兒性情柔順溫和，假使換成別的馬，難道不會傷害到我嗎？但是廷尉居然只判處他罰金！」
+
+          <div class="reframe-tabs">
+            <button class="reframe-tab-btn active" onclick="selectReframe(0, this)">情境一：漢文帝的怒氣 ➔ 換框說法</button>
+            <button class="reframe-tab-btn" onclick="selectReframe(1, this)">情境二：縣人的慌張逃跑 ➔ 換框說法</button>
+            <button class="reframe-tab-btn" onclick="selectReframe(2, this)">情境三：生活衝突中的「換框表達」</button>
+          </div>
+
+          <div class="reframe-panel" id="reframePanel">
+            <div class="reframe-orig" id="reframeOrig"></div>
+            <label for="reframeInput" style="font-size: 0.92rem; font-weight: 700; color: #0369a1;">✍️ 試著寫出你的「換框表達」：</label>
+            <textarea id="reframeInput" class="reframe-textarea" placeholder="在這裡輸入你想換框表達的句子..."></textarea>
+            <div class="reframe-actions">
+              <button type="button" class="mini-btn" onclick="saveReframeReply()">💾 暫存本題回覆</button>
+              <button type="button" class="mini-btn" onclick="toggleReframeSample()">💡 查看換框示範與思考重點</button>
+              <button type="button" class="mini-btn" style="border-color: #64748b; color: #475569;" onclick="clearReframeInput()">清空輸入</button>
+              <span id="reframeSavedMsg" class="reframe-saved-tag"></span>
+            </div>
+            <div class="reframe-sample" id="reframeSample"></div>
           </div>
         </div>
 
-        <div class="para-block" id="para-block-4">
-          <div class="para-meta">
-            <span class="para-label">第四段（課本 p.110）｜據理力爭與明君納諫</span>
-            <button class="toggle-trans-btn" onclick="toggleTrans(4, this)">👀 顯示白話語譯</button>
+        <h3 style="font-size: 1.06rem; color: var(--primary); margin: 16px 0 10px;">🔎 寫作細節放大鏡（點擊題目看解析）</h3>
+
+        <div class="detail-accordion">
+          <button class="detail-q" onclick="toggleDetail(this)">
+            <span>1. 縣人供詞短短 26 字，司馬遷如何用「一字之差」寫出他的無辜與驚慌？</span>
+            <span>➕</span>
+          </button>
+          <div class="detail-a">
+            縣人說：「聞蹕，匿橋下。久之，以為行已過，<strong>即</strong>出，見乘輿車騎，<strong>即</strong>走耳。」<br>
+            ① 聽到清道便主動躲藏，證明他原本是<strong>守法良民</strong>；<br>
+            ② 等了「久之」，因為<strong>誤以為隊伍已過</strong>才走出來，證明犯蹕純屬無心；<br>
+            ③ 連用兩個「<strong>即</strong>」（立刻出來、立刻跑走）與句末語氣詞「<strong>耳</strong>」，句短節奏急促，生動刻畫出他看到皇家車隊時嚇得拔腿就跑的惶恐情態。
           </div>
-          <div class="classical-text">
-            釋之曰：「法<span class="gloss-word" data-para="4" data-key="者">者</span>，<span class="gloss-word" data-para="4" data-key="天子所與天下公共也">天子所與天下公共也</span>。今法如此而更<span class="gloss-word" data-para="4" data-key="重之">重之</span>，<span class="gloss-word" data-para="4" data-key="是">是</span>法不信<span class="gloss-word" data-para="4" data-key="於">於</span>民也。且<span class="gloss-word" data-para="4" data-key="方其時">方其時</span>，上<span class="gloss-word" data-para="4" data-key="使2">使</span><span class="gloss-word" data-para="4" data-key="立誅之">立誅之</span>則已。今既<span class="gloss-word" data-para="4" data-key="下">下</span>廷尉，廷尉，<span class="gloss-word" data-para="4" data-key="天下之平">天下之平</span>也，一<span class="gloss-word" data-para="4" data-key="傾">傾</span>而天下用法皆<span class="gloss-word" data-para="4" data-key="為_介">為</span>輕重，<span class="gloss-word" data-para="4" data-key="民安所措其手足">民安所措其手足</span>？<span class="gloss-word" data-para="4" data-key="唯">唯</span><span class="gloss-word" data-para="4" data-key="陛下">陛下</span>察之。」<span class="gloss-word" data-para="4" data-key="良久">良久</span>，上曰：「廷尉當<span class="gloss-word" data-para="4" data-key="是_對">是</span>也。」
+        </div>
+
+        <div class="detail-accordion">
+          <button class="detail-q" onclick="toggleDetail(this)">
+            <span>2. 漢文帝發怒時連說三個「馬」字（「驚吾馬，吾馬賴柔和，令他馬」），有何修辭效果？</span>
+            <span>➕</span>
+          </button>
+          <div class="detail-a">
+            在短短一句話中連續出現三次「馬」字，屬於「<strong>類疊</strong>」修辭。文帝反覆強調自己的座騎受驚、幸好馬性溫順才沒出事，生動表現出他餘悸猶存、極度在意自己差點受傷的激動情緒，也為下文張釋之冷靜講道理形成鮮明對比。
           </div>
-          <div class="inline-gloss-box" id="gloss-box-4">
-            <div class="inline-gloss-empty" id="gloss-empty-4">👆 點擊上方第四段畫底線的字詞，解釋會顯示在這裡（包含兩個核心判斷句！）。</div>
-            <div class="inline-gloss-content" id="gloss-content-4">
-              <div class="gloss-header-row">
-                <span class="gloss-word-title" id="g-word-4"></span>
-                <span class="gloss-zhuyin" id="g-zhuyin-4"></span>
-                <span class="gloss-pos" id="g-pos-4"></span>
-              </div>
-              <div class="gloss-meaning" id="g-meaning-4"></div>
-              <div class="gloss-note" id="g-note-4"></div>
-            </div>
-          </div>
-          <div class="translation-box" id="trans-4">
-            <strong>【第四段語譯】</strong>釋之說：「法律是天子要跟天下人共同遵守的，現在法律的規定是這樣，卻加重他的罪，這法律就不被人民信任了。況且當時，皇上假使立刻殺了他，也就算了，但是現在既然交付給廷尉來治罪，而廷尉是天下執法的標準，一旦偏斜不正，那麼國家執行法律時都將因此而有或輕或重的差別。這樣的話，人民豈不是要手足無措嗎？希望陛下明察。」過了很久，皇上才說：「廷尉的判決是正確的。」
+        </div>
+
+        <div class="detail-accordion">
+          <button class="detail-q" onclick="toggleDetail(this)">
+            <span>3. 文末「良久，上曰：『廷尉當是也。』」為什麼不直接寫「上悅」或「上從之」？</span>
+            <span>➕</span>
+          </button>
+          <div class="detail-a">
+            「<strong>良久</strong>」（過了很久）是極具戲劇張力的留白筆法。文帝剛剛才盛怒表態嫌判太輕，若立刻改口會顯得反覆無常、有損威嚴；但張釋之句句切中治國要害。這段「良久」的沉默，精準傳達出文帝在<strong>「帝王情緒／面子」與「國家法治大局」之間天人交戰</strong>的心理歷程，使「廷尉當是也」的結論更有說服力。
           </div>
         </div>
 
         <div class="action-row">
           <button class="btn-secondary" onclick="goStage(1)">⬅ 回關卡一</button>
-          <button class="btn-primary" onclick="goStage(3)">前往關卡三：多義字比較與計分 ➔</button>
+          <button class="btn-primary" onclick="goStage(3)">前往關卡三：句型修辭辨析與計分 ➔</button>
         </div>
       </div>
     </section>
 
-    <!-- 關卡三：本課一字多義比較表 + 計分測驗 -->
+    <!-- 關卡三：文言句型與修辭總整理 + 計分練習 -->
     <section id="stage-3" class="stage-section">
       <div class="card">
         <div class="card-header">
-          <h2>📊 段考必考：本課重要「一字多義」比較表</h2>
-          <span class="hint-pill">先比較詞性與字義，再挑戰下方計分測驗！</span>
+          <h2>📐 段考必考：本課核心「文言句型與修辭」總整理</h2>
+          <span class="hint-pill">先看懂句型判斷關鍵，再挑戰下方 7 題計分練習！</span>
         </div>
 
         <table class="data-table">
           <thead>
             <tr>
-              <th style="width: 80px; text-align: center;">字</th>
-              <th style="width: 18%;">詞性</th>
-              <th style="width: 34%;">字義</th>
-              <th>本課例句</th>
+              <th style="width: 18%;">句型／修辭</th>
+              <th style="width: 34%;">本課例句</th>
+              <th>結構解析與判斷關鍵</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="word-group-cell" rowspan="2">當</td>
-              <td>名詞</td>
-              <td>判決（判決結果）</td>
-              <td>① 廷尉奏「當」<br>② 廷尉「當」是也</td>
+              <td><span class="badge-type">判斷句</span></td>
+              <td>① 法<strong>者</strong>，天子所與天下公共<strong>也</strong>。<br>② 廷尉，天下之平<strong>也</strong>。</td>
+              <td>文言文常見判斷句式為「……者，……也」或「……，……也」，用來解釋事物本質或下定義。</td>
             </tr>
             <tr>
-              <td>動詞</td>
-              <td>
-                判處
-                <span class="sub-note">※ 另一說：「當罰金」的「當」解作副詞「應當」</span>
-              </td>
-              <td>① 一人犯蹕，「當」罰金<br>② 而廷尉乃「當」之罰金</td>
+              <td><span class="badge-type">倒裝句</span></td>
+              <td>吾馬賴柔和</td>
+              <td>賓語／狀語提前，還原為正常語序應為「<strong>賴吾馬柔和</strong>」（幸虧我的馬性情溫和）。</td>
             </tr>
             <tr>
-              <td class="word-group-cell" rowspan="2">行</td>
-              <td>動詞</td>
-              <td>出巡</td>
-              <td>上「行」，出中渭橋</td>
+              <td><span class="badge-type">激問句</span></td>
+              <td>① <strong>固</strong>不敗傷我<strong>乎</strong>？<br>② 民<strong>安所</strong>措其手足？</td>
+              <td>無疑而問，答案就在問題反面：① 難道不會傷害我嗎（＝一定會傷害我）；② 人民哪裡有地方安放手腳（＝人民將手足無措、不知如何是好）。</td>
             </tr>
             <tr>
-              <td>名詞</td>
-              <td>隊伍</td>
-              <td>以為「行」已過</td>
+              <td><span class="badge-type">借代修辭</span></td>
+              <td>唯「<strong>陛下</strong>」察之。</td>
+              <td>「陛下」本指宮殿堂前的臺階，臣子不敢直呼皇帝，請臺階下侍衛轉達，因卑達尊借代為<strong>帝王</strong>。</td>
             </tr>
             <tr>
-              <td class="word-group-cell" rowspan="2">為</td>
-              <td>動詞</td>
-              <td>當、擔任</td>
-              <td>釋之「為」廷尉</td>
+              <td><span class="badge-type">頂真修辭</span></td>
+              <td>今既下<strong>廷尉</strong>，<strong>廷尉</strong>，天下之平也。</td>
+              <td>上一句結尾的詞語（廷尉）作為下一句的開頭，使語氣緊湊連貫，強化廷尉的關鍵地位。</td>
             </tr>
             <tr>
-              <td>介詞</td>
-              <td>因為</td>
-              <td>一傾而天下用法皆「為」輕重</td>
-            </tr>
-            <tr>
-              <td class="word-group-cell" rowspan="2">是</td>
-              <td>代詞</td>
-              <td>
-                此、這（這樣一來）
-                <span class="sub-note">※ 另一說作指示形容詞，形容「法」</span>
-              </td>
-              <td>「是」法不信於民也</td>
-            </tr>
-            <tr>
-              <td>形容詞</td>
-              <td>正確的</td>
-              <td>廷尉當「是」也</td>
-            </tr>
-            <tr>
-              <td class="word-group-cell" rowspan="2">使</td>
-              <td>動詞</td>
-              <td>派遣</td>
-              <td>於是「使」騎捕</td>
-            </tr>
-            <tr>
-              <td>連詞</td>
-              <td>
-                假使
-                <span class="sub-note">※ 另一說作動詞「派人」解</span>
-              </td>
-              <td>上「使」立誅之則已</td>
-            </tr>
-            <tr>
-              <td class="word-group-cell" rowspan="2">下</td>
-              <td>名詞</td>
-              <td>低處、底部</td>
-              <td>① 從橋「下」走出<br>② 匿橋「下」</td>
-            </tr>
-            <tr>
-              <td>動詞</td>
-              <td>上位者交付任務給下位者</td>
-              <td>今既「下」廷尉</td>
-            </tr>
-            <tr>
-              <td class="word-group-cell" rowspan="3">之</td>
-              <td>代詞</td>
-              <td>他、它（指縣人、罪或犯罪的事）</td>
-              <td>① 屬「之」廷尉 ② 而廷尉乃當「之」罰金<br>③ 今法如此而更重「之」 ④ 上使立誅「之」則已<br>⑤ 唯陛下察「之」</td>
-            </tr>
-            <tr>
-              <td>助詞</td>
-              <td>的</td>
-              <td>廷尉，天下「之」平也</td>
-            </tr>
-            <tr>
-              <td>助詞</td>
-              <td>置於時間詞後，補足音節、無義</td>
-              <td>久「之」，以為行已過</td>
+              <td><span class="badge-type">被動句</span></td>
+              <td>是法不信<strong>於</strong>民也。</td>
+              <td>介詞「於」引進動作主動者，表「被」的意思，譯為「這法律就不<strong>被</strong>人民信任了」。</td>
             </tr>
           </tbody>
         </table>
@@ -1105,7 +1183,7 @@
 
       <div class="card">
         <div class="card-header">
-          <h2>🎯 關卡三計分練習：一字多義辨析（共 7 題，滿分 35 分）</h2>
+          <h2>🎯 關卡三計分練習：句型與修辭辨析（共 7 題，滿分 35 分）</h2>
           <span class="hint-pill">點選即判分，每題 5 分，可按重測重新練習</span>
         </div>
 
@@ -1120,21 +1198,21 @@
 
         <div class="action-row">
           <button class="btn-secondary" onclick="goStage(2)">⬅ 回關卡二</button>
-          <button class="btn-primary" onclick="goStage(4)">前往關卡四：10題驗收測驗 ➔</button>
+          <button class="btn-primary" onclick="goStage(4)">前往關卡四：10題段考統整測驗 ➔</button>
         </div>
       </div>
     </section>
 
-    <!-- 關卡四：10題驗收測驗（一題10分） + 一鍵傳送成績 -->
+    <!-- 關卡四：10題段考統整測驗 + 一鍵傳送成績 -->
     <section id="stage-4" class="stage-section">
       <div class="card">
         <div class="card-header">
-          <h2>📝 第一節課學習驗收測驗（共 10 題，每題 10 分，滿分 100 分）</h2>
+          <h2>📝 第二節課段考統整驗收測驗（共 10 題，每題 10 分，滿分 100 分）</h2>
           <span class="hint-pill">作答完畢請按下方「交卷並看逐題解析」</span>
         </div>
 
         <div id="scoreBanner" class="score-banner">
-          <div>🎉 測驗完成！你的最終得分為</div>
+          <div>🎉 第二節課測驗完成！你的最終得分為</div>
           <div id="scoreNumber" class="score-big">0 分</div>
           <div id="scoreComment" style="font-size: 0.95rem; opacity: 0.95;"></div>
         </div>
@@ -1147,7 +1225,7 @@
         </div>
 
         <div class="submit-score-box">
-          <h3>📤 一鍵傳送成績給老師（包含關卡三＋關卡四）</h3>
+          <h3>📤 一鍵傳送第二節課成績與關卡二回覆給老師</h3>
           <div class="submit-fields">
             <input id="seatNoInput" type="text" placeholder="座號（例如：07）" style="width: 150px;" />
             <input id="studentNameInput" type="text" placeholder="姓名" style="width: 180px;" />
@@ -1162,12 +1240,12 @@
   </main>
 
   <footer class="site-footer">
-    <div>國中八年級上學期國文（翰林版第三冊第七課）〈張釋之執法〉第一節課數位自學資源</div>
+    <div>國中八年級上學期國文（翰林版第三冊第七課）〈張釋之執法〉第二節課數位自學資源</div>
     <div class="designer-seal">羅怡姍老師設計</div>
   </footer>
 
   <script>
-    var GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzqRYumvNlZ6muwCvzgDcTe4Z2hyeQZBiRh5AuiOUqA5mOT5ojQ5162KjgHLkskvwvt/exec';
+    var GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxYhySBjP801EBjGNBzInydzA-ymmfKdMHBoWsQLdBgfS9ieCsFcpE02qvXGDY_hTzq/exec';
 
     var lastQuizScore = 0;
     var lastQuizDetail = '';
@@ -1235,407 +1313,129 @@
       switchStage(stageNum, null);
     }
 
-    // 關卡二：逐字點擊解釋資料（預設隱藏，點擊才顯示）
-    var glossData = {
-      '為': {
-        word: '為',
-        zhuyin: 'ㄨㄟˊ',
-        pos: '動詞',
-        meaning: '當、擔任。',
-        note: '對照第四段「皆為輕重」的「為」，後者作介詞「因為」解，詞性與字義皆不同！'
+    // 換框表達互動資料與關卡二回覆收集
+    var reframeItems = [
+      {
+        label: '情境一',
+        orig: '<strong>原本的框（情緒／指責視角）：</strong>「此人親驚吾馬，吾馬賴柔和，令他馬，固不敗傷我乎？而廷尉乃當之罰金！」',
+        sample: '<strong>換框示範（理性／法治與同理視角）：</strong>「剛才馬匹突然受驚，我確實嚇了一跳，也擔心萬一出事怎麼辦。不過既然已經交給廷尉審理，我就聽聽看依法量刑的道理是什麼。」<br><strong>💡 換框關鍵：</strong>把「指責＋威嚇」換成「說出自己的不安＋回到規則本身」，更容易進入溝通。'
       },
-      '廷尉': {
-        word: '廷尉',
-        zhuyin: 'ㄊㄧㄥˊ ㄨㄟˋ',
-        pos: '名詞（官職）',
-        meaning: '漢代主管司法的最高官吏。',
-        note: '文末「廷尉，天下之平也」運用了頂真與判斷句修辭。'
+      {
+        label: '情境二',
+        orig: '<strong>原本的框（慌張逃跑）：</strong>「縣人來，聞蹕，匿橋下。久之，以為行已過，即出，見乘輿車騎，即走耳。」',
+        sample: '<strong>換框示範（冷靜說明經過）：</strong>「我原本聽到清道就躲在橋下不敢出來，等了很久以為隊伍已經離開，一走出來卻突然看到車隊，一時慌了才跑開，並不是故意衝撞。」<br><strong>💡 換框關鍵：</strong>把「慌亂逃跑的動作」換成「清楚交代動機與誤判經過」，有助於釐清事實。'
       },
-      '上': {
-        word: '上',
-        zhuyin: 'ㄕㄤˋ',
-        pos: '名詞',
-        meaning: '皇上，此指漢文帝。',
-        note: '古代臣民對皇帝的尊稱，文中亦稱「天子」、「陛下」。'
-      },
-      '行1': {
-        word: '行',
-        zhuyin: 'ㄒㄧㄥˊ',
-        pos: '動詞',
-        meaning: '出巡。',
-        note: '★重要一字多義！此處作動詞「出巡」解；第二段「以為行已過」的「行」作名詞「隊伍」解。'
-      },
-      '中渭橋': {
-        word: '中渭橋',
-        zhuyin: 'ㄓㄨㄥ ㄨㄟˋ ㄑㄧㄠˊ',
-        pos: '名詞（地名）',
-        meaning: '古橋名，在今陝西省咸陽市東南。',
-        note: '成語「涇渭分明」的渭水即指此河。'
-      },
-      '走1': {
-        word: '走',
-        zhuyin: 'ㄗㄡˇ',
-        pos: '動詞',
-        meaning: '奔跑。',
-        note: '古今義不同！文言文中的「走」多指「奔跑」（如：兒童急走追黃蝶）。'
-      },
-      '乘輿': {
-        word: '乘輿',
-        zhuyin: 'ㄕㄥˋ ㄩˊ',
-        pos: '名詞',
-        meaning: '君王坐的車子。',
-        note: '注意「乘」在此處讀 ㄕㄥˋ（四聲），作名詞「車子」解；動詞「搭乘」才讀 ㄔㄥˊ。'
-      },
-      '使1': {
-        word: '使',
-        zhuyin: 'ㄕˇ',
-        pos: '動詞',
-        meaning: '派遣。',
-        note: '對照第四段「上使立誅之則已」的「使」，課本主解作連詞「假使」。'
-      },
-      '騎': {
-        word: '騎',
-        zhuyin: 'ㄑㄧˊ',
-        pos: '名詞',
-        meaning: '騎兵。',
-        note: '依教育部國語一字多音審訂表，「騎」字統一讀作 ㄑㄧˊ。'
-      },
-      '屬之廷尉': {
-        word: '屬之廷尉',
-        zhuyin: 'ㄓㄨˇ ㄓ ㄊㄧㄥˊ ㄨㄟˋ',
-        pos: '動賓結構',
-        meaning: '把他交給廷尉。',
-        note: '「屬」音 ㄓㄨˇ，通「囑」，交付。「之」為代詞，指人犯。'
-      },
-      '治問': {
-        word: '治問',
-        zhuyin: 'ㄓˋ ㄨㄣˋ',
-        pos: '動詞',
-        meaning: '審問。',
-        note: '「治」在此處有審理、懲處之意（如：治罪）。'
-      },
-      '縣人': {
-        word: '縣人',
-        zhuyin: 'ㄒㄧㄢˋ ㄖㄣˊ',
-        pos: '名詞',
-        meaning: '縣民，此為人犯自稱。',
-        note: '說明他是外地來的平民百姓，暗示其犯蹕實屬無心之過。'
-      },
-      '蹕': {
-        word: '蹕',
-        zhuyin: 'ㄅㄧˋ',
-        pos: '名詞',
-        meaning: '古代帝王出巡時，禁止人車通行的交通管制。',
-        note: '常合稱「警蹕」（出巡前驅趕行人稱「警」，清道禁止通行稱「蹕」）。'
-      },
-      '匿': {
-        word: '匿',
-        zhuyin: 'ㄋㄧˋ',
-        pos: '動詞',
-        meaning: '隱藏（句中省略介詞「於」，即「匿於橋下」）。',
-        note: '形近字辨析：匿（ㄋㄧˋ，躲藏）、暱（ㄋㄧˋ，親近）、偌（ㄖㄨㄛˋ，如此）、諾（ㄋㄨㄛˋ，答應）。'
-      },
-      '之_助': {
-        word: '之',
-        zhuyin: 'ㄓ',
-        pos: '助詞',
-        meaning: '置於時間詞「久」之後，補足音節，無義。',
-        note: '類似用法如「頃之」、「久之」，翻譯時不需譯出。'
-      },
-      '行2': {
-        word: '行',
-        zhuyin: 'ㄏㄤˊ',
-        pos: '名詞',
-        meaning: '隊伍。',
-        note: '★重要一字多義！此處作名詞「隊伍」解；第一段「上行」的「行」作動詞「出巡」解。'
-      },
-      '即': {
-        word: '即',
-        zhuyin: 'ㄐㄧˊ',
-        pos: '副詞',
-        meaning: '便、就。',
-        note: '句中連續兩次使用「即」（即出、即走），表現縣人驚慌逃跑、無心衝撞的反應。'
-      },
-      '走2': {
-        word: '走',
-        zhuyin: 'ㄗㄡˇ',
-        pos: '動詞',
-        meaning: '奔跑。',
-        note: '一看到皇上車騎就嚇得立刻跑走，可見並非故意驚駕。'
-      },
-      '耳': {
-        word: '耳',
-        zhuyin: 'ㄦˇ',
-        pos: '助詞',
-        meaning: '矣、了（一解：罷了、而已，句末語氣詞）。',
-        note: '句短辭促，將縣人惶恐、緊張、害怕的心理表露無遺。'
-      },
-      '奏當': {
-        word: '奏當',
-        zhuyin: 'ㄗㄡˋ ㄉㄤˋ',
-        pos: '動詞＋名詞',
-        meaning: '向皇上報告判決結果。「奏」：上奏報告；「當」：判決（名詞）。',
-        note: '★「當」字在此作名詞「判決（結果）」解，與下一句「當罰金」的動詞「當（判處）」詞性不同！'
-      },
-      '當_判': {
-        word: '當',
-        zhuyin: 'ㄉㄤˋ',
-        pos: '動詞',
-        meaning: '判處（另有一說解作副詞「應當」）。',
-        note: '據王念孫考證：「漢代律法：一人犯蹕，罰金四兩，二人以上，罪當加等」，可見張釋之完全依法斷案！'
-      },
-      '親': {
-        word: '親',
-        zhuyin: 'ㄑㄧㄣ',
-        pos: '副詞',
-        meaning: '親自。',
-        note: '文帝強調犯人驚嚇到的是「皇帝本人的馬」，情緒相當激動。'
-      },
-      '賴': {
-        word: '賴',
-        zhuyin: 'ㄌㄞˋ',
-        pos: '副詞',
-        meaning: '憑藉、依靠，引申有「幸虧」的意思。',
-        note: '「吾馬賴柔和」為倒裝句，還原為「賴吾馬柔和」。'
-      },
-      '令': {
-        word: '令',
-        zhuyin: 'ㄌㄧㄥˋ',
-        pos: '連詞',
-        meaning: '假使（近義：如、若、使、倘）。',
-        note: '常考一字多義：「令他馬」的「令（假使）」與「令名（美好）」、命令（動詞）辨析。'
-      },
-      '固': {
-        word: '固',
-        zhuyin: 'ㄍㄨˋ',
-        pos: '副詞',
-        meaning: '豈、難道。',
-        note: '與句末「乎」字呼應，構成激問句：「難道不會傷害到我嗎？」（連用三個「馬」字凸顯文帝非常在意此事）。'
-      },
-      '敗傷': {
-        word: '敗傷',
-        zhuyin: 'ㄅㄞˋ ㄕㄤ',
-        pos: '動詞',
-        meaning: '毀傷、摔傷。',
-        note: '指馬匹受驚狂奔導致車翻人傷。'
-      },
-      '而': {
-        word: '而',
-        zhuyin: 'ㄦˊ',
-        pos: '連詞',
-        meaning: '卻、但是（表轉折語氣）。',
-        note: '對比前文「差點摔傷我」與「只判罰金」，凸顯文帝強烈的不滿。'
-      },
-      '乃': {
-        word: '乃',
-        zhuyin: 'ㄋㄞˇ',
-        pos: '副詞',
-        meaning: '竟、居然。',
-        note: '常考一字多義：「廷尉乃當之罰金（竟然）」vs「失敗乃成功之母（是）」vs「家祭無忘告乃翁（你的）」。'
-      },
-      '當之': {
-        word: '當之',
-        zhuyin: 'ㄉㄤˋ ㄓ',
-        pos: '動詞＋代詞',
-        meaning: '判處他（犯人）。「當」：判處；「之」：代詞，指縣人。',
-        note: '文帝認為這是犯上大不敬之罪，應判重刑，認為廷尉判決不當。'
-      },
-      '者': {
-        word: '者',
-        zhuyin: 'ㄓㄜˇ',
-        pos: '助詞',
-        meaning: '用在句中「法」之後，表示停頓，引出下文的解釋。',
-        note: '「……者，……也」是文言文最典型的判斷句型。'
-      },
-      '天子所與天下公共也': {
-        word: '天子所與天下公共也',
-        zhuyin: 'ㄊㄧㄢ ㄗˇ ㄙㄨㄛˇ ㄩˇ ㄊㄧㄢ ㄒㄧㄚˋ ㄍㄨㄥˋ ㄍㄨㄥˋ ㄧㄝˇ',
-        pos: '判斷句（全文主旨）',
-        meaning: '天子要跟天下人共同遵守的。',
-        note: '★本課核心文眼！強調法律的公平性，執法須名正言順才能取信於民。'
-      },
-      '重之': {
-        word: '重之',
-        zhuyin: 'ㄓㄨㄥˋ ㄓ',
-        pos: '動詞＋代詞',
-        meaning: '加重他的罪。「重」：形容詞轉品為動詞（加重）；「之」：代詞，指罪。',
-        note: '「今法如此而更重之」的「而」，可解作「卻」或「假如」。'
-      },
-      '是': {
-        word: '是',
-        zhuyin: 'ㄕˋ',
-        pos: '代詞',
-        meaning: '此、這（這樣一來）。',
-        note: '對照文末「廷尉當是也」的「是」（形容詞，正確的），兩者詞性與字義皆不同！'
-      },
-      '於': {
-        word: '於',
-        zhuyin: 'ㄩˊ',
-        pos: '介詞',
-        meaning: '被（表被動，即「這法律就不被人民信任了」）。',
-        note: '「不信於民」＝無法取信於民、不被百姓信任。'
-      },
-      '方其時': {
-        word: '方其時',
-        zhuyin: 'ㄈㄤ ㄑㄧˊ ㄕˊ',
-        pos: '時間副詞片語',
-        meaning: '當那個時候。「方」：正當。',
-        note: '張釋之先退一步承認皇帝在事發當下擁有生殺大權。'
-      },
-      '使2': {
-        word: '使',
-        zhuyin: 'ㄕˇ',
-        pos: '連詞（另一說作動詞）',
-        meaning: '假使（另一說解為「派人」亦可通）。',
-        note: '翰林版課本採用第一解「假使」，與「則已」呼應。'
-      },
-      '立誅之': {
-        word: '立誅之',
-        zhuyin: 'ㄌㄧˋ ㄓㄨ ㄓ',
-        pos: '副詞＋動詞＋代詞',
-        meaning: '立刻殺了他。「立」：立刻；「誅」：殺有罪之人；「之」：代詞，指縣人。',
-        note: '形近字辨析：誅（ㄓㄨ，殺）、銖（ㄓㄨ，重量單位）、殊（ㄕㄨ，特別／不同）、株（ㄓㄨ，樹根）、侏（ㄓㄨ，侏儒）。'
-      },
-      '下': {
-        word: '下',
-        zhuyin: 'ㄒㄧㄚˋ',
-        pos: '動詞',
-        meaning: '上位者交付任務給下位者。',
-        note: '對照第一段「從橋下走出」的「下（名詞，低處）」，此處「下廷尉」為動詞。'
-      },
-      '天下之平': {
-        word: '天下之平',
-        zhuyin: 'ㄊㄧㄢ ㄒㄧㄚˋ ㄓ ㄆㄧㄥˊ',
-        pos: '判斷句',
-        meaning: '天下執法的標準。「之」：的（助詞）；「平」：標準（名詞）。',
-        note: '本課第二句核心金句，強調司法獨立、不受外力干擾，執法者須公正無私。'
-      },
-      '傾': {
-        word: '傾',
-        zhuyin: 'ㄑㄧㄥ',
-        pos: '動詞',
-        meaning: '偏斜不正。',
-        note: '與前文「平（標準）」形成強烈對比。'
-      },
-      '為_介': {
-        word: '為',
-        zhuyin: 'ㄨㄟˋ',
-        pos: '介詞',
-        meaning: '因為（原句省略代詞「之」，即「用法皆為之輕重」）。',
-        note: '對照第一段「釋之為廷尉」的「為（動詞，擔任）」，此處作介詞「因為」解。'
-      },
-      '民安所措其手足': {
-        word: '民安所措其手足',
-        zhuyin: 'ㄇㄧㄣˊ ㄢ ㄙㄨㄛˇ ㄘㄨㄛˋ ㄑㄧˊ ㄕㄡˇ ㄗㄨˊ',
-        pos: '激問句',
-        meaning: '人民將手足無措，不知如何是好。「安所」：何處、哪裡；「措（課文作錯）」：安放。',
-        note: '運用「借代」與「激問」修辭，點出執法不公將使百姓無所適從的嚴重後果。'
-      },
-      '唯': {
-        word: '唯',
-        zhuyin: 'ㄨㄟˊ',
-        pos: '助詞',
-        meaning: '表示希望的語氣（希望、請）。',
-        note: '以期望語氣希望文帝能接受自己的判決，態度不卑不亢。'
-      },
-      '陛下': {
-        word: '陛下',
-        zhuyin: 'ㄅㄧˋ ㄒㄧㄚˋ',
-        pos: '名詞（借代）',
-        meaning: '古代臣民對帝王的敬稱。「陛」原指帝王宮殿堂前的臺階。',
-        note: '借代修辭！臣子不敢直呼皇帝，只能請臺階下的侍衛轉達，因卑達尊。'
-      },
-      '良久': {
-        word: '良久',
-        zhuyin: 'ㄌㄧㄤˊ ㄐㄧㄡˇ',
-        pos: '時間副詞',
-        meaning: '過了很久。「良」：很、甚、極。',
-        note: '用字精準！寫出文帝深思與內心掙扎後，從反對轉為認同、接納的心理過程。'
-      },
-      '是_對': {
-        word: '是',
-        zhuyin: 'ㄕˋ',
-        pos: '形容詞',
-        meaning: '正確的。',
-        note: '呼應前面「是法不信於民也」的「是（代詞，此、這）」。'
+      {
+        label: '情境三',
+        orig: '<strong>原本的框（日常衝突）：</strong>「你根本沒聽我說完就亂下定論，每次都這樣！」',
+        sample: '<strong>換框示範（換框表達需求）：</strong>「我剛剛還沒把想法說完，希望你能先聽我把重點講完，我們再一起討論怎麼做比較好。」<br><strong>💡 換框關鍵：</strong>少用「你總是／你根本」等標籤，多用「我希望／我需要」表達真實想法。'
       }
-    };
+    ];
 
-    var glossWords = document.querySelectorAll('.gloss-word');
-    for (var i = 0; i < glossWords.length; i++) {
-      glossWords[i].addEventListener('click', function () {
-        var paraNum = this.getAttribute('data-para');
-        var key = this.getAttribute('data-key');
-        var item = glossData[key];
-        if (!item) return;
+    var reframeReplies = ['', '', ''];
+    var currentReframeIdx = 0;
 
-        for (var j = 0; j < glossWords.length; j++) {
-          glossWords[j].classList.remove('selected');
+    function renderReframe() {
+      var item = reframeItems[currentReframeIdx];
+      document.getElementById('reframeOrig').innerHTML = item.orig;
+      document.getElementById('reframeInput').value = reframeReplies[currentReframeIdx] || '';
+      document.getElementById('reframeSample').innerHTML = item.sample;
+      document.getElementById('reframeSample').classList.remove('show');
+      document.getElementById('reframeSavedMsg').textContent = reframeReplies[currentReframeIdx] ? '已暫存本題回覆' : '';
+    }
+
+    function selectReframe(idx, btn) {
+      reframeReplies[currentReframeIdx] = document.getElementById('reframeInput').value.trim();
+      currentReframeIdx = idx;
+      var btns = document.querySelectorAll('.reframe-tab-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove('active');
+      }
+      if (btn) btn.classList.add('active');
+      renderReframe();
+    }
+
+    function saveReframeReply() {
+      reframeReplies[currentReframeIdx] = document.getElementById('reframeInput').value.trim();
+      document.getElementById('reframeSavedMsg').textContent = reframeReplies[currentReframeIdx]
+        ? '✅ 已暫存「' + reframeItems[currentReframeIdx].label + '」回覆'
+        : '請先輸入內容再暫存';
+    }
+
+    function toggleReframeSample() {
+      document.getElementById('reframeSample').classList.toggle('show');
+    }
+
+    function clearReframeInput() {
+      document.getElementById('reframeInput').value = '';
+      reframeReplies[currentReframeIdx] = '';
+      document.getElementById('reframeSavedMsg').textContent = '';
+    }
+
+    function getStage2ReframeSummary() {
+      reframeReplies[currentReframeIdx] = document.getElementById('reframeInput').value.trim();
+      var parts = [];
+      for (var i = 0; i < reframeItems.length; i++) {
+        if (reframeReplies[i]) {
+          parts.push(reframeItems[i].label + '：' + reframeReplies[i]);
         }
-        this.classList.add('selected');
-
-        document.getElementById('gloss-empty-' + paraNum).style.display = 'none';
-        var contentEl = document.getElementById('gloss-content-' + paraNum);
-        contentEl.classList.add('active');
-
-        document.getElementById('g-word-' + paraNum).textContent = item.word;
-        document.getElementById('g-zhuyin-' + paraNum).textContent = item.zhuyin;
-        document.getElementById('g-pos-' + paraNum).textContent = item.pos;
-        document.getElementById('g-meaning-' + paraNum).textContent = '【解釋】' + item.meaning;
-        document.getElementById('g-note-' + paraNum).textContent = '💡 教師補充：' + item.note;
-      });
+      }
+      return parts.join(' ／ ') || '（未填寫關卡二換框表達）';
     }
 
-    function toggleTrans(num, btn) {
-      var box = document.getElementById('trans-' + num);
-      var isOpen = box.classList.toggle('open');
-      btn.classList.toggle('open', isOpen);
-      btn.textContent = isOpen ? '🙈 隱藏白話語譯' : '👀 顯示白話語譯';
+    renderReframe();
+
+    // 關卡二：細節折疊卡片
+    function toggleDetail(btn) {
+      var answerEl = btn.nextElementSibling;
+      var iconEl = btn.querySelector('span:last-child');
+      var isOpen = answerEl.classList.toggle('open');
+      iconEl.textContent = isOpen ? '➖' : '➕';
     }
 
-    // 關卡三：一字多義計分練習（共 7 題，每題 5 分，滿分 35 分）
+    // 關卡三：句型與修辭計分練習（共 7 題，每題 5 分，滿分 35 分）
     var polyQuestions = [
       {
-        sentence: '廷尉奏「當」：「一人犯蹕，當罰金。」',
-        options: ['判決（判決結果，名詞）', '判處（動詞）', '擔任（動詞）'],
+        sentence: '「法者，天子所與天下公共也。」屬於哪一種文言句型？',
+        options: ['判斷句', '被動句', '倒裝句'],
         answer: 0,
-        exp: '「奏當」是「向皇上報告判決結果」，故「當」為名詞；後面「當罰金」的「當」才是動詞「判處」。'
+        exp: '「……者，……也」是文言文最典型的判斷句型，用來定義法律的本質。'
       },
       {
-        sentence: '而廷尉乃「當」之罰金！',
-        options: ['判決結果（名詞）', '判處（動詞）', '應當（副詞）'],
+        sentence: '「吾馬賴柔和」還原成正常語序應為「賴吾馬柔和」，屬於哪種句式？',
+        options: ['省略句', '倒裝句', '激問句'],
         answer: 1,
-        exp: '「當之罰金」意為「判處他罰金」，「當」作動詞「判處」解，後接代詞「之（指縣人）」。'
+        exp: '「吾馬賴柔和」將主語「吾馬」提前以強調馬匹，還原後為「賴吾馬柔和」，屬於倒裝句。'
       },
       {
-        sentence: '久之，以為「行」已過，即出。',
-        options: ['出巡（動詞）', '隊伍（名詞）', '走路（動詞）'],
+        sentence: '「令他馬，固不敗傷我乎？」這句話運用了哪一種修辭技巧？',
+        options: ['懸問（心中真有疑惑）', '激問（答案在問題反面）', '借代（以部分代全體）'],
         answer: 1,
-        exp: '此處指皇上出巡的儀仗「隊伍」，作名詞解；第一段「上行」的「行」才作動詞「出巡」解。'
+        exp: '文帝並非真的不知答案，而是藉反問強調「換成別的馬一定會摔傷我」，屬於激問修辭。'
       },
       {
-        sentence: '一傾而天下用法皆「為」輕重。',
-        options: ['當、擔任（動詞）', '因為（介詞）', '被（介詞）'],
-        answer: 1,
-        exp: '原句省略代詞「之」，即「皆為之輕重」，意為「都因為（廷尉偏斜）而有輕重之別」，「為」作介詞「因為」解。'
-      },
-      {
-        sentence: '「是」法不信於民也。',
-        options: ['代詞，此、這（這樣一來）', '形容詞，正確的', '動詞，表判斷'],
+        sentence: '「今既下廷尉，廷尉，天下之平也。」運用了哪一種修辭？',
+        options: ['頂真（前句末字作後句首字）', '誇飾（言過其實）', '對偶（字數相等詞性相同）'],
         answer: 0,
-        exp: '此處「是」作代詞「此、這（這樣一來）」解；文末「廷尉當是也」的「是」才作形容詞「正確的」解。'
+        exp: '前句結尾的「廷尉」緊接著作為下一句開頭的「廷尉」，為典型的頂真修辭。'
       },
       {
-        sentence: '廷尉當「是」也。',
-        options: ['代詞，此、這', '形容詞，正確的', '副詞，的確'],
+        sentence: '「唯陛下察之。」句中的「陛下」運用了借代修辭，其原意為何？',
+        options: ['皇帝佩戴的玉璽', '宮殿堂前的臺階（借指臺階下的侍衛轉達）', '古代最高法院的名稱'],
         answer: 1,
-        exp: '意為「廷尉的判決是正確的」，「是」作形容詞「正確的」解。'
+        exp: '「陛」指帝王宮殿堂前的臺階，臣子不敢直呼皇帝，請臺階下侍衛轉達，因卑達尊借代為帝王。'
       },
       {
-        sentence: '今既「下」廷尉。',
-        options: ['低處、底部（名詞）', '上位者交付任務給下位者（動詞）', '攻克、佔領（動詞）'],
-        answer: 1,
-        exp: '此處「下」作動詞「上位者交付任務給下位者」解；第一段「從橋下走出」的「下」才是名詞「低處」。'
+        sentence: '「是法不信於民也。」句中的「於」字在文法上具有什麼作用？',
+        options: ['表被動（等同於「被」）', '表比較（等同於「比」）', '表處所（等同於「在」）'],
+        answer: 0,
+        exp: '「不信於民」意為「不被人民信任」，介詞「於」在此引進動作主動者（民），表被動。'
+      },
+      {
+        sentence: '「民安所措其手足？」與下列哪一句的語氣「相同」（皆為激問）？',
+        options: ['學而時習之，不亦說乎？', '丞相祠堂何處尋？錦官城外柏森森。', '晚來天欲雪，能飲一杯無？'],
+        answer: 0,
+        exp: '題幹與 (A)「不亦說乎（難道不喜悅嗎）」皆為無疑而問的激問句；(B)為提問（自問自答）；(C)為懸問（詢問對方能否共飲）。'
       }
     ];
 
@@ -1647,7 +1447,7 @@
       var html = '';
       for (var i = 0; i < polyQuestions.length; i++) {
         var q = polyQuestions[i];
-        var formatted = q.sentence.replace(/「(.+?)」/, '<span>$1</span>');
+        var formatted = q.sentence.replace(/「(.+?)」/, '<span>「$1」</span>');
         var optsHtml = '';
         for (var j = 0; j < q.options.length; j++) {
           optsHtml += '<button class="poly-opt-btn" onclick="checkPoly(' + i + ', ' + j + ', this)">' + q.options[j] + '</button>';
@@ -1698,117 +1498,117 @@
 
     renderPoly();
 
-    // 關卡四：10題驗收測驗（每題 10 分，滿分 100 分）
+    // 關卡四：10題段考統整驗收測驗（每題 10 分，滿分 100 分）
     var quizData = [
       {
-        q: '1. 關於《史記》的體例與成就，下列敘述何者「正確」？',
+        q: '1. 關於〈張釋之執法〉的寫作結構與事件脈絡，下列敘述何者「正確」？',
         options: [
-          '(A) 《史記》是我國第一部編年體通史，記載黃帝至漢武帝的歷史',
-          '(B) 全書分為本紀、表、書、世家、列傳五類，其中「列傳」專記帝王政績',
-          '(C) 司馬遷破例將項羽列入「本紀」，將孔子、陳涉列入「世家」',
-          '(D) 〈張釋之執法〉節選自《史記》中的「世家」，讚揚張釋之的風骨'
+          '(A) 事件起因於縣人故意躲在橋下埋伏，蓄意驚嚇漢文帝的座騎',
+          '(B) 張釋之未經審問便直接依照漢律判處縣人罰金，引發文帝不滿',
+          '(C) 文帝在案發當下雖生氣，仍先將犯人交由廷尉審理，尊重司法程序',
+          '(D) 張釋之最後因為畏懼皇威，被迫改判重刑以平息文帝的怒火'
         ],
         answer: 2,
-        exp: '(A)《史記》為「紀傳體」通史；(B)「本紀」專記帝王政績，「列傳」記載將相名臣至平民百姓；(D)節選自《史記・張釋之馮唐列傳》。'
+        exp: '(A)縣人為無心之過；(B)釋之先「治問」查明案情才依法判決；(D)文帝聽諫後認同原判，並未改判重刑。'
       },
       {
-        q: '2. 課文中「有一人從橋下走出，乘輿馬驚」的「走」字，與下列何者意義相同？',
+        q: '2. 張釋之勸諫文帝時說：「且方其時，上使立誅之則已。」這句話在論證上有何作用？',
         options: [
-          '(A) 飯後百步「走」，活到九十九',
-          '(B) 兒童急「走」追黃蝶，飛入菜花無處尋',
-          '(C) 這位明星在演藝圈「走」紅多年',
-          '(D) 這道菜放涼之後已經「走」味了'
+          '(A) 批評漢文帝在事發當下太過懦弱，沒有立刻處死犯人以立威',
+          '(B) 採「以退為進」策略，先肯定君王當下的生殺大權，再強調案件既入司法就須守法',
+          '(C) 暗示自己不願承擔審判責任，希望文帝把犯人帶回宮中自行處置',
+          '(D) 說明漢代法律規定犯蹕者一律死刑，只有皇帝才能網開一面'
         ],
         answer: 1,
-        exp: '題幹與 (B)「兒童急走追黃蝶」的「走」皆作動詞「奔跑」解。(A)散步；(C)趨向；(D)失去原有風味。'
+        exp: '釋之先退一步承認事發當下君主威權至上，顧全皇帝顏面，再轉入「今既下廷尉」的司法公信力論證，極具說服技巧。'
       },
       {
-        q: '3. 下列各組「 」中的字，何者詞性與字義完全「相同」？',
+        q: '3. 「一傾而天下用法皆為輕重，民安所措其手足？」這句話指出了執法不公會帶來什麼後果？',
         options: [
-          '(A) 上「行」出中渭橋 ／ 以為「行」已過',
-          '(B) 廷尉奏「當」 ／ 廷尉「當」是也',
-          '(C) 「是」法不信於民也 ／ 廷尉當「是」也',
-          '(D) 釋之「為」廷尉 ／ 天下用法皆「為」輕重'
+          '(A) 各地官員會因為害怕犯錯而拒絕審理任何案件',
+          '(B) 人民會群起反抗朝廷，導致國家立刻陷入內戰',
+          '(C) 全國執法標準失去準繩，百姓無所適從、不知如何守法',
+          '(D) 國庫的罰金收入會大幅減少，影響國家財政運作'
+        ],
+        answer: 2,
+        exp: '「天下用法皆為輕重」指執法失去統一標準、隨意輕重；「民安所措其手足」指百姓因此無所適從。'
+      },
+      {
+        q: '4. 下列文句中，何者屬於「判斷句」？',
+        options: [
+          '(A) 有一人從橋下走出，乘輿馬驚',
+          '(B) 廷尉，天下之平也',
+          '(C) 吾馬賴柔和，令他馬，固不敗傷我乎',
+          '(D) 久之，以為行已過，即出'
         ],
         answer: 1,
-        exp: '(B)兩個「當」皆作名詞「判決（結果）」解。(A)動詞「出巡」／名詞「隊伍」；(C)代詞「此、這」／形容詞「正確的」；(D)動詞「擔任」／介詞「因為」。'
+        exp: '(B)「廷尉，天下之平也」以「……，……也」的結構解釋廷尉的職責定位，屬於判斷句。'
       },
       {
-        q: '4. 下列各組「 」中的字義，何者兩兩「不同」？',
+        q: '5. 下列各組「 」中的詞語，何者「沒有」使用借代修辭？',
         options: [
-          '(A) 有一人從橋下「走」出 ／ 見乘輿車騎，即「走」耳',
-          '(B) 從橋「下」走出 ／ 今既「下」廷尉',
-          '(C) 一人犯「蹕」，當罰金 ／ 縣人來，聞「蹕」',
-          '(D) 屬「之」廷尉 ／ 上使立誅「之」則已'
+          '(A) 唯「陛下」察之',
+          '(B) 化干戈為「玉帛」',
+          '(C) 釋之為「廷尉」',
+          '(D) 垂「簾」聽政'
         ],
-        answer: 1,
-        exp: '(B)前者為名詞「低處、底部」，後者為動詞「上位者交付任務給下位者」。(A)皆為「奔跑」；(C)皆指帝王出巡禁止通行的交通管制；(D)皆作代詞，指犯蹕的縣人。'
+        answer: 2,
+        exp: '(C)「廷尉」為漢代正式官職名稱，並非借代。(A)「陛下」借代帝王；(B)「玉帛」借代和平；(D)「簾」借代皇太后或皇帝。'
       },
       {
-        q: '5. 下列文句「 」中「之」字的詞性與用法，何者與其他三者「不同」？',
+        q: '6. 課文中「今既下廷尉，廷尉，天下之平也」運用的修辭手法，與下列何者相同？',
         options: [
-          '(A) 屬「之」廷尉',
-          '(B) 久「之」，以為行已過',
-          '(C) 今法如此而更重「之」',
-          '(D) 上使立誅「之」則已'
-        ],
-        answer: 1,
-        exp: '(B)「久之」的「之」為助詞，置於時間詞後補足音節，無實義。(A)(D)代詞，指犯蹕的縣人；(C)代詞，指罪罰。'
-      },
-      {
-        q: '6. 從縣人的供詞中，哪一句話最能看出他驚動皇帝座車純屬「無心之過」？',
-        options: [
-          '(A) 縣人來，聞蹕，匿橋下',
-          '(B) 久之，以為行已過，即出',
-          '(C) 見乘輿車騎，即走耳',
-          '(D) 有一人從橋下走出，乘輿馬驚'
-        ],
-        answer: 1,
-        exp: '縣人聽到清道就躲在橋下，等了很久「以為車隊已經過去了才出來」，可見他是誤判時間而無心觸法。'
-      },
-      {
-        q: '7. 漢文帝怒曰：「此人親驚吾馬，吾馬賴柔和，令他馬，固不敗傷我乎？而廷尉乃當之罰金！」下列關於這段話的文意分析，何者「不正確」？',
-        options: [
-          '(A) 「吾馬賴柔和」為倒裝句，還原為「賴吾馬柔和」',
-          '(B) 「令他馬，固不敗傷我乎」運用設問中的「激問」修辭',
-          '(C) 連用三個「馬」字，凸顯文帝非常在意馬車被驚動的事',
-          '(D) 文帝說這段話的主要目的是稱讚自己的愛馬性情溫順'
-        ],
-        answer: 3,
-        exp: '文帝強調自己差點因馬受驚而受傷，言外之意是認為犯人犯下大不敬之罪，只判罰金太輕、應判重刑，並非單純稱讚馬匹，故 (D) 錯誤。'
-      },
-      {
-        q: '8. 張釋之在第四段說：「法者，天子所與天下公共也……廷尉，天下之平也……」這兩句話共同揭示了什麼執法原則？',
-        options: [
-          '(A) 法律之前人人平等，且司法審判應保持公正獨立、不受外力干擾',
-          '(B) 皇帝擁有至高無上的生殺大權，執法者應該完全順從君王心意',
-          '(C) 法律條文應該隨時代與犯人身分彈性調整，才能彰顯皇恩浩蕩',
-          '(D) 只要犯人態度誠懇認錯，執法者就可以視情況免除其法定刑罰'
+          '(A) 歸來見天子，天子坐明堂（〈木蘭詩〉）',
+          '(B) 感時花濺淚，恨別鳥驚心（杜甫〈春望〉）',
+          '(C) 學而不思則罔，思而不學則殆（《論語》）',
+          '(D) 苔痕上階綠，草色入簾青（劉禹錫〈陋室銘〉）'
         ],
         answer: 0,
-        exp: '「天子所與天下公共也」強調法律的公平性（天子與百姓皆須守法）；「天下之平也」強調司法的尊嚴性與公正獨立。'
+        exp: '題幹與 (A)「見天子，天子坐明堂」皆運用「頂真」修辭（前句末詞作後句首詞）。(B)擬人、對偶；(C)對偶、映襯；(D)對偶。'
       },
       {
-        q: '9. 文末「良久，上曰：『廷尉當是也。』」中，「良久」二字在寫作上有何作用？',
+        q: '7. 下列「 」中的字，何者詞性「不是」動詞？',
         options: [
-          '(A) 說明漢文帝年邁反應遲鈍，過了很久才聽懂張釋之的話',
-          '(B) 傳神寫出文帝經過一番內心掙扎與深思，終於從善如流、認同原判',
-          '(C) 暗示張釋之的辯詞漏洞百出，讓文帝不知該如何回應',
-          '(D) 表現朝廷大臣在旁議論紛紛，拖延了皇帝裁決的時間'
+          '(A) 今法如此而更「重」之',
+          '(B) 今既「下」廷尉',
+          '(C) 廷尉奏「當」',
+          '(D) 於是「使」騎捕'
+        ],
+        answer: 2,
+        exp: '(C)「奏當」的「當」為名詞，指判決結果。(A)轉品為動詞，加重；(B)動詞，交付；(D)動詞，派遣。'
+      },
+      {
+        q: '8. 透過〈張釋之執法〉一文，我們可以歸納出司馬遷對漢文帝與張釋之抱持什麼態度？',
+        options: [
+          '(A) 批判漢文帝剛愎自用，讚揚張釋之推翻皇權',
+          '(B) 兼讚臣子剛正守法、善於進諫，與君王理性克制、從善如流',
+          '(C) 諷刺漢代法律過於寬鬆，導致平民百姓目無尊長',
+          '(D) 同情縣人遭到騎兵追捕，認為廷尉不該判處他罰金'
         ],
         answer: 1,
-        exp: '文帝先前已說出要加重刑罰的話，收回成命恐損威嚴，但釋之言之有理，「良久」精準傳達文帝經過內心掙扎後，最終理性接納忠言的明君雅量。'
+        exp: '文中既刻畫張釋之「守法不失大理」的風骨，也藉由「屬之廷尉」與「良久，上曰：廷尉當是也」展現漢文帝納諫的明君器度。'
       },
       {
-        q: '10. 【素養遷移題】下列哪一句名言的內涵，與〈張釋之執法〉所強調的核心精神「最相近」？',
+        q: '9. 【跨課比較】張釋之「守法不阿」的精神，與下列哪一位歷史人物的表現最相近？',
         options: [
-          '(A) 刑過不避大臣，賞善不遺匹夫（《韓非子》）',
-          '(B) 治將亂之國，當用重典；治久亂之國，宜予生路（曾國藩）',
-          '(C) 忠言逆耳利於行，良藥苦口利於病（《史記》）',
-          '(D) 智者千慮，必有一失；愚者千慮，必有一得（《史記》）'
+          '(A) 鄒忌以自身比美經驗諷諫齊威王廣開言路',
+          '(B) 諸葛亮在〈出師表〉中勸勉後主「陟罰臧否，不宜異同」',
+          '(C) 陶淵明不為五斗米折腰，辭去彭澤令歸隱田園',
+          '(D) 晏子出使楚國時，機智反擊楚王對齊國人的侮辱'
+        ],
+        answer: 1,
+        exp: '(B)諸葛亮主張宮中府中賞罰標準一致、不偏私，與張釋之「法者，天子所與天下公共也」的法治公平精神最契合。'
+      },
+      {
+        q: '10. 【現代法治素養】如果把〈張釋之執法〉的核心理念對應到現代民主法治原則，下列哪一項配對「最貼切」？',
+        options: [
+          '(A) 廷尉奏當：「一人犯蹕，當罰金」── 罪刑法定原則（依法量刑，不隨意加重）',
+          '(B) 縣人來，聞蹕，匿橋下 ── 無罪推定原則（檢察官須負舉證責任）',
+          '(C) 吾馬賴柔和，令他馬，固不敗傷我乎 ── 比例原則（手段須符合目的）',
+          '(D) 上使立誅之則已 ── 權力分立原則（行政與立法互相制衡）'
         ],
         answer: 0,
-        exp: '(A)意為「懲罰罪過不迴避權貴大臣，獎賞善行不遺漏平民百姓」，與張釋之「法者，天子所與天下公共也」的法律平等精神最相近。'
+        exp: '「一人犯蹕，當罰金」與「法者，天子所與天下公共也」強調法律明文規定多少刑罰就判多少，不得因個人喜怒恣意加重，最符合「罪刑法定原則」。'
       }
     ];
 
@@ -1867,11 +1667,11 @@
       if (unanswered > 0) {
         commentEl.textContent = '你有 ' + unanswered + ' 題尚未作答（已標示為紅框），請往下滑動檢視每題解析！';
       } else if (score === 100) {
-        commentEl.textContent = '太強了！滿分通關，你已經完全掌握〈張釋之執法〉第一節課的核心重點！';
+        commentEl.textContent = '太強了！滿分通關，你已經完全掌握〈張釋之執法〉的文意結構與段考核心！';
       } else if (score >= 80) {
         commentEl.textContent = '表現非常優秀！可以針對紅框標示的題目看一下解析，段考就更穩了！';
       } else {
-        commentEl.textContent = '不錯的練習！建議回到「關卡二」與「關卡三」複習字詞與多義字，再挑戰一次滿分！';
+        commentEl.textContent = '不錯的練習！建議回到「關卡一」至「關卡三」複習結構與句型修辭，再挑戰一次滿分！';
       }
 
       banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1890,6 +1690,7 @@
       var studentName = document.getElementById('studentNameInput').value.trim();
       var statusEl = document.getElementById('sendStatusMsg');
       var btn = document.getElementById('sendScoreBtn');
+      var stage2Reframe = getStage2ReframeSummary();
 
       if (!seatNo || !studentName) {
         statusEl.style.color = '#991b1b';
@@ -1897,16 +1698,10 @@
         return;
       }
 
-      if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL') {
-        statusEl.style.color = '#991b1b';
-        statusEl.textContent = '尚未設定 Apps Script 網址，請先填入 GAS_WEB_APP_URL。';
-        return;
-      }
-
       btn.disabled = true;
       btn.textContent = '傳送中...';
       statusEl.style.color = '#166534';
-      statusEl.textContent = '正在將成績傳送至老師的成績表，請稍候...';
+      statusEl.textContent = '正在將第二節課成績與關卡二回覆傳送至老師的成績表，請稍候...';
 
       fetch(GAS_WEB_APP_URL, {
         method: 'POST',
@@ -1914,7 +1709,8 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           seatNo: seatNo,
-          studentName: studentName,
+          studentName: studentName + '（第二節）',
+          stage2Reframe: stage2Reframe,
           polyScore: polyScore,
           quizScore: lastQuizScore,
           quizDetail: lastQuizDetail
@@ -1922,7 +1718,7 @@
       })
       .then(function () {
         statusEl.style.color = '#166534';
-        statusEl.textContent = '✅ 傳送成功！' + seatNo + '號 ' + studentName + '（關卡三：' + polyScore + '分／關卡四：' + lastQuizScore + '分）';
+        statusEl.textContent = '✅ 傳送成功！' + seatNo + '號 ' + studentName + '（第二節｜關卡三：' + polyScore + '分／關卡四：' + lastQuizScore + '分）';
         btn.textContent = '已傳送';
         setTimeout(function () {
           btn.disabled = false;
