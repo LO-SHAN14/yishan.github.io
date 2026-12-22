@@ -1,456 +1,75 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>八上國文自學選文一：《世說新語》選</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="怡姍的星球共備收藏庫，收藏每一個用心打造的教學網站。">
+<title>怡姍的共備收藏庫</title>
 <style>
-  body {
-    background-color: #FAF9F5;
-    color: #222222;
-    margin: 0;
-    padding: 0;
-    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-    line-height: 1.8;
-  }
-  .top-box {
-    background-color: #1E5641;
-    color: #FFFFFF;
-    padding: 18px 14px 14px;
-    text-align: center;
-  }
-  .top-box h1 {
-    margin: 0 0 4px 0;
-    font-size: 1.35rem;
-  }
-  .top-box p {
-    margin: 0 0 12px 0;
-    font-size: 0.9rem;
-  }
-  .tab-row {
-    display: flex;
-    gap: 8px;
-    max-width: 860px;
-    margin: 0 auto;
-  }
-  .tab-btn {
-    flex: 1;
-    padding: 11px 8px;
-    font-size: 0.95rem;
-    font-weight: bold;
-    border-radius: 8px;
-    border: 2px solid #FFFFFF;
-    background-color: #2E7258;
-    color: #FFFFFF;
-    cursor: pointer;
-  }
-  .tab-btn.active {
-    background-color: #F6EED6;
-    color: #1E5641;
-  }
-  .container {
-    max-width: 860px;
-    margin: 20px auto 50px;
-    padding: 0 14px;
-  }
-  .panel {
-    display: none;
-  }
-  .panel.active {
-    display: block;
-  }
-  .card {
-    background-color: #FFFFFF;
-    border: 1px solid #DDD9CE;
-    border-radius: 10px;
-    padding: 20px;
-    margin-bottom: 20px;
-  }
-  .title-lg {
-    font-size: 1.55rem;
-    font-weight: bold;
-    margin: 0 0 6px 0;
-  }
-  .sub-txt {
-    font-size: 0.92rem;
-    color: #444444;
-    margin: 0 0 6px 0;
-  }
-  .hint-txt {
-    font-size: 0.88rem;
-    color: #666666;
-    margin: 0 0 14px 0;
-  }
-  .poem-area {
-    background-color: #F1F6F3;
-    border-left: 4px solid #1E5641;
-    padding: 16px;
-    font-size: 1.25rem;
-    line-height: 2.3;
-    margin-bottom: 12px;
-  }
-  .poem-area p {
-    margin: 0 0 8px 0;
-  }
-  .poem-area p:last-child {
-    margin-bottom: 0;
-  }
-  .kw {
-    display: inline-block;
-    border: 1.5px solid #3B7A61;
-    background-color: #FFFFFF;
-    color: #1E5641;
-    border-radius: 6px;
-    padding: 0 6px;
-    margin: 0 2px;
-    line-height: 1.5;
-    font-size: 1.15rem;
-    cursor: pointer;
-  }
-  .kw.on {
-    background-color: #1E5641;
-    color: #FFFFFF;
-  }
-  .gloss-box {
-    background-color: #F6EED6;
-    color: #4A3B18;
-    border-radius: 8px;
-    padding: 12px 14px;
-    margin-bottom: 12px;
-    font-size: 1rem;
-  }
-  .action-btn {
-    background-color: #1E5641;
-    color: #FFFFFF;
-    border: none;
-    border-radius: 7px;
-    padding: 9px 14px;
-    font-size: 0.95rem;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 6px;
-  }
-  .trans-box {
-    display: none;
-    background-color: #F8F7F2;
-    border: 1px solid #DDD9CE;
-    border-radius: 8px;
-    padding: 12px 14px;
-    margin-top: 10px;
-    font-size: 0.98rem;
-  }
-  .trans-box.show {
-    display: block;
-  }
-  .guide-box {
-    display: none;
-    background-color: #F8F7F2;
-    border: 1px solid #DDD9CE;
-    border-radius: 8px;
-    padding: 12px 14px;
-    margin-top: 8px;
-    margin-bottom: 12px;
-  }
-  .guide-box.show {
-    display: block;
-  }
-  .q-block {
-    border-bottom: 1px solid #EAE6DC;
-    padding-bottom: 14px;
-    margin-bottom: 16px;
-  }
-  .q-block label {
-    display: block;
-    padding: 7px 10px;
-    border: 1px solid #DDD9CE;
-    border-radius: 6px;
-    margin-bottom: 6px;
-    cursor: pointer;
-  }
-  .exp-txt {
-    display: none;
-    margin-top: 8px;
-    padding: 9px 12px;
-    border-radius: 6px;
-    font-size: 0.92rem;
-  }
-  .exp-txt.ok {
-    display: block;
-    background-color: #E5F5EC;
-    color: #1A5236;
-  }
-  .exp-txt.no {
-    display: block;
-    background-color: #FDECEA;
-    color: #8A1F17;
-  }
-  .submit-btn {
-    width: 100%;
-    padding: 13px;
-    background-color: #B85D3B;
-    color: #FFFFFF;
-    border: none;
-    border-radius: 8px;
-    font-size: 1.05rem;
-    font-weight: bold;
-    cursor: pointer;
-  }
-  .score-box {
-    display: none;
-    background-color: #1E5641;
-    color: #FFFFFF;
-    padding: 14px;
-    border-radius: 8px;
-    text-align: center;
-    margin-bottom: 16px;
-    font-weight: bold;
-  }
+:root{color-scheme:dark;--bg:#0d1228;--panel:#171e3a;--ink:#f1f0fa;--muted:#a9b2d2;--line:rgba(170,184,237,.17);--blue:#b5c7ff;--gold:#ffda90;--nav:#11162b}
+*{box-sizing:border-box}body{margin:0;font-family: "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:radial-gradient(ellipse at 78% 1%,#312958 0,transparent 38%),radial-gradient(ellipse at 4% 32%,#192b4d 0,transparent 40%),var(--bg);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(1px 1px at 20px 30px,#fff9 95%,transparent),radial-gradient(1px 1px at 88px 102px,#b1c6fa99 95%,transparent),radial-gradient(1.5px 1.5px at 136px 56px,#fff7 95%,transparent),radial-gradient(.9px .9px at 169px 132px,#fff6 95%,transparent);background-size:190px 173px,240px 223px,280px 210px,205px 190px}
+button,input,select,textarea{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #aabfff;outline-offset:3px}button{color:inherit}a{color:inherit;text-decoration:none}
+.top{display:flex;align-items:center;justify-content:space-between;max-width:1260px;margin:auto;padding:23px 32px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.08em}.brandmark{font-size:27px;color:#b7c7fb}.top-actions{display:flex;gap:12px;align-items:center}.top button{border:1px solid var(--line);background:#1e2749;padding:10px 15px;border-radius:11px;font-size:14px}.top .primary,.primary{color:#15213a;background:#b6caff;border:0;font-weight:700;box-shadow:0 4px 18px #738aff30}
+main{max-width:1260px;margin:auto;padding:0 32px 48px}.hero{display:flex;position:relative;align-items:center;justify-content:space-between;gap:28px;padding:54px 0 40px;min-height:242px;overflow:hidden}.hero-copy{position:relative;z-index:1}.eyebrow{color:#b0c3fb;font-size:13px;letter-spacing:.22em;font-weight:650;margin:0 0 12px}h1{font-size:clamp(32px,4.8vw,56px);font-family:"Noto Serif TC","Songti TC",serif;line-height:1.2;letter-spacing:.035em;margin:0 0 17px}.hero p{color:var(--muted);font-size:16px;line-height:1.7;margin:0}.hero-art{width:260px;height:190px;position:relative;flex:none;margin-right:25px;filter:drop-shadow(0 0 30px #a1aaff35)}.giant{position:absolute;top:10px;left:40px;width:170px;height:170px;border-radius:50%;background:radial-gradient(ellipse at 26% 20%,#e5dfff 0%,#b6a6eb 22%,#7369b3 52%,#282b68 83%);box-shadow:inset -22px -12px 25px #1c1b5170,0 0 35px #99a8ff30;overflow:hidden}.giant:after{content:"";position:absolute;inset:-10%;background:repeating-linear-gradient(160deg,transparent 0 14px,#ece1ff26 15px 19px,transparent 23px 35px);transform:rotate(-13deg)}.orbit{position:absolute;width:252px;height:60px;border:5px solid #b4b2ed9c;border-top-color:#dfe3ff40;border-radius:50%;top:65px;left:0;transform:rotate(-23deg);box-shadow:0 0 15px #b4b4ed60}.moon{position:absolute;width:27px;height:27px;background:radial-gradient(circle at 26% 26%,#d7e9ff,#5579be);border-radius:50%;top:16px;right:14px;box-shadow:0 0 16px #9bc0ff77}.twinkle{position:absolute;display:block;color:#f9eec5;font-size:23px;text-shadow:0 0 12px #ffe6a2}.one{left:5px;top:22px}.two{right:3px;bottom:19px;font-size:32px}.three{left:29px;bottom:3px;font-size:13px}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0 20px}.search{display:flex;align-items:center;gap:11px;background:#151d38;border:1px solid var(--line);border-radius:12px;flex:1;min-width:220px;padding:0 15px}.search span{color:#acbde9;font-size:25px;line-height:1}.search input{background:none;border:0;color:var(--ink);height:50px;outline:0;min-width:0;width:100%}.search input::placeholder{color:#a1aac5}.search button{border:0;background:none;font-size:19px;color:var(--muted)}select{appearance:none;color:var(--ink);border:1px solid var(--line);background:#161e39;padding:13px 36px 13px 14px;border-radius:12px;background-image:linear-gradient(45deg,transparent 50%,#aab6d9 50%),linear-gradient(135deg,#aab6d9 50%,transparent 50%);background-position:calc(100% - 15px) 48%,calc(100% - 10px) 48%;background-size:5px 5px;background-repeat:no-repeat}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:33px}.filter{padding:9px 14px;border:1px solid var(--line);border-radius:30px;background:#19213a80;color:#bbc5e2;font-size:14px;display:flex;align-items:center;gap:8px}.filter.active{color:#e8eeff;border-color:#9eb5ff;background:#25355b;box-shadow:inset 0 0 18px #91aaff15}.dot{height:10px;width:10px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}.count{font-size:12px;background:#ffffff10;padding:2px 6px;border-radius:20px}
+.section{margin:0 0 40px}.section-header{display:flex;align-items:center;gap:11px;margin:0 0 17px}.section-header h2{font-size:21px;letter-spacing:.025em;margin:0}.section-header p{color:var(--muted);font-size:13px;margin:0}.section-header:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent);margin-left:4px}.section-icon{font-size:20px;color:var(--c)}.islands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.island{min-width:0;position:relative;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:19px;background:linear-gradient(150deg,#222e4d9c,#151c32d9 65%);transition:transform .2s,border-color .2s,box-shadow .2s}.island:hover{transform:translateY(-4px);border-color:#abc0f57a;box-shadow:0 15px 28px #080c1c70}.island-visual{height:138px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at center,var(--halo),transparent 67%);border-radius:18px 18px 0 0}.island-visual:before{content:"";width:172px;height:43px;position:absolute;border:1px solid var(--ring);border-radius:50%;transform:rotate(-18deg);opacity:.65}.planet{z-index:1;width:95px;height:95px;border-radius:50%;position:relative;background:radial-gradient(circle at 26% 21%,var(--light),var(--mid) 40%,var(--dark) 81%);box-shadow:inset -14px -9px 13px #17223d65,0 0 23px var(--halo);overflow:hidden;display:grid;place-items:center;transform:rotate(-10deg)}.planet:before{content:"";position:absolute;inset:-10%;background:repeating-linear-gradient(168deg,transparent 0 9px,#fff2 11px 14px,transparent 16px 22px);opacity:.7}.planet:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 75%,#10173550,transparent 53%)}.little-star{position:absolute;color:var(--light);top:27px;left:23%;font-size:15px}.little-star.s2{top:91px;left:77%;font-size:10px}.satellite{width:11px;height:11px;background:var(--light);border-radius:50%;position:absolute;top:33px;right:22%;box-shadow:0 0 12px var(--light)}.fav{position:absolute;z-index:4;right:10px;top:10px;width:34px;height:34px;border-radius:50%;border:1px solid #b0bce33b;background:#101629a8;color:#c3cfef;font-size:20px;display:grid;place-items:center}.fav.on{color:var(--gold)}.content{padding:0 16px 13px;display:flex;flex:1;flex-direction:column}.label{color:var(--light);font-size:12px;letter-spacing:.08em;display:flex;gap:6px;align-items:center;margin:0 0 8px}.label:before{content:"";width:6px;height:6px;background:var(--light);border-radius:50%}.content h3{margin:0 0 8px;font-size:17px;line-height:1.45;overflow-wrap:anywhere}.desc{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 12px;min-height:43px;overflow-wrap:anywhere}.tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:16px}.tag{color:#b7c4e8;border:1px solid #9aafe12b;border-radius:6px;padding:2px 7px;font-size:12px}.actions{margin-top:auto;display:flex;gap:7px;border-top:1px solid var(--line);padding-top:12px}.visit{display:flex;align-items:center;justify-content:center;flex:1;min-height:37px;background:#91a9ed20;border:1px solid #9db3f24a;color:#d5e0ff;border-radius:8px;font-size:14px;font-weight:650;text-align:center}.visit:hover{background:#94aceb40}.mini{min-width:37px;min-height:37px;border-radius:8px;background:#ffffff08;border:1px solid var(--line);color:#cad4ed;font-size:16px}.empty{padding:65px 16px;text-align:center;border:1px dashed var(--line);border-radius:20px;color:var(--muted)}.empty h2{color:var(--ink)}footer{max-width:1260px;margin:auto;padding:18px 32px 26px;color:#a2abc6;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:13px;flex-wrap:wrap}
+dialog{max-height:90vh;overflow:auto;width:min(520px,calc(100vw - 32px));background:#19213c;color:var(--ink);border:1px solid #596991;border-radius:20px;padding:25px;box-shadow:0 18px 70px #03061088}dialog::backdrop{background:#070b1bc4;backdrop-filter:blur(4px)}dialog h2{margin:0 0 20px}.dialog-title{display:flex;justify-content:space-between;align-items:start}.x{font-size:23px;background:none;border:none;color:var(--muted);line-height:1}.field{margin-bottom:16px;display:grid;gap:7px}.field label{font-size:14px;color:#c3d0f0}.field input,.field textarea,.field select{width:100%;border:1px solid #65739a55;border-radius:9px;padding:11px;background:#0f172c;color:var(--ink)}.field textarea{resize:vertical;min-height:80px}.dialog-actions{display:flex;gap:10px;margin-top:20px;justify-content:flex-end;flex-wrap:wrap}.dialog-actions button{padding:10px 17px;border-radius:9px}.secondary{border:1px solid var(--line);background:#28334f}.danger{border:1px solid #d5878770;background:#5c303e;color:#ffbebe;margin-right:auto}.notice{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#222c46;font-size:14px;line-height:1.6;color:#b9c4e4}.menu-grid{display:grid;gap:10px}.menu-grid button{padding:12px;border:1px solid var(--line);border-radius:10px;background:#263050;text-align:left}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#d5e1ff;color:#192742;border-radius:12px;padding:12px 19px;font-weight:600;box-shadow:0 6px 25px #0008;z-index:20;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+@media(max-width:1050px){.islands{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:750px){.top,main,footer{padding-left:18px;padding-right:18px}.hero{padding:34px 0 26px;min-height:0}.hero-art{width:125px;height:110px;margin:0;transform:scale(.6);transform-origin:left center}.hero-copy{flex:1}.hero p{font-size:14px}.islands{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.brand{font-size:14px}.top-actions{gap:6px}.top button{font-size:13px;padding:9px 10px}.section-header p{display:none}}@media(max-width:390px){.hero-art{display:none}.island-visual{height:114px}.planet{width:78px;height:78px}.content{padding:0 11px 11px}.content h3{font-size:15px}.desc{font-size:13px}.actions{gap:4px}.mini{min-width:32px}.visit{font-size:13px}.top .brandmark{display:none}.top{padding:16px 12px}.toolbar select{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-
-<div class="top-box">
-  <h1>六朝名士畫廊——《世說新語》選</h1>
-  <p>八年級國文自學選文一</p>
-  <div class="tab-row">
-    <button type="button" class="tab-btn active" id="btn1" onclick="switchTab(1)">① 經典導讀</button>
-    <button type="button" class="tab-btn" id="btn2" onclick="switchTab(2)">② 點詞語譯與抄寫</button>
-    <button type="button" class="tab-btn" id="btn3" onclick="switchTab(3)">③ 文意小測驗 10題</button>
-  </div>
-</div>
-
-<div class="container">
-  <div class="panel active" id="p1">
-    <div class="card">
-      <div class="title-lg">《世說新語》小檔案（課本 P.166）</div>
-      <p>● 文體類別：漢魏六朝筆記小說，屬<strong>志人小說</strong>代表。</p>
-      <p>● 編撰作者：南朝劉宋<strong>劉義慶</strong>召集文士合力編撰，全書共<strong>三十六類</strong>。</p>
-      <p>● 內容特色：記載東漢至東晉名士言行軼聞，文字簡潔精鍊，善用對比、譬喻、誇飾。</p>
-    </div>
-
-    <div class="card">
-      <div class="title-lg">六朝名士四大風貌</div>
-
-      <button type="button" class="action-btn" onclick="togBox('gb1')">一、美男當道的世代（容止篇）</button>
-      <div class="guide-box show" id="gb1">
-        <p>1. 潘安（擲果盈車）：容貌英俊，出門時婦女爭相丟水果進車子表達愛慕。</p>
-        <p>2. 左思（東施效顰）：寫《三都賦》造成「洛陽紙貴」，因長相醜陋學潘安逛街卻被吐口水。</p>
-        <p>3. 王濟與衛玠（自慚形穢）：王濟雖俊美，但在外甥衛玠旁就自覺相貌醜陋。</p>
-      </div>
-
-      <button type="button" class="action-btn" onclick="togBox('gb2')">二、舉止瀟灑的風采（排調篇、雅量篇）</button>
-      <div class="guide-box" id="gb2">
-        <p>1. 郝隆晒書：七月七日富人晒書炫富，郝隆脫衣躺太陽下笑稱「在晒肚子裡的書」。</p>
-        <p>2. 王羲之（坦腹東床）：王家子弟聽聞挑女婿都拘謹裝模作樣，唯獨王羲之在東床露肚皮躺臥而獲選。</p>
-      </div>
-
-      <button type="button" class="action-btn" onclick="togBox('gb3')">三、個人特質的圖象（儉嗇篇、忿狷篇、賞譽篇）</button>
-      <div class="guide-box" id="gb3">
-        <p>1. 王戎（吝嗇）：家財萬貫卻極度小氣，賣李子前怕別人拿種子去種，先把李核鑽洞。</p>
-        <p>2. 王藍田（急躁與直率）：吃雞蛋急躁暴怒；但任王導屬下時敢直言不諱，不隨聲附和。</p>
-      </div>
-
-      <button type="button" class="action-btn" onclick="togBox('gb4')">四、靈敏巧對的機智（言語篇）</button>
-      <div class="guide-box" id="gb4">
-        <p>1. 孔融（小時了了）：面對陳韙嘲諷「小時聰明長大未必有成就」，立刻反擊「想必您小時候一定很聰明」。</p>
-        <p>2. 鍾毓、鍾會兄弟：面見曹丕時，哥哥緊張流汗「汗出如漿」，弟弟回答「汗不敢出」。</p>
-      </div>
-
-      <div style="margin-top:16px;">
-        <button type="button" class="action-btn" onclick="switchTab(2)">下一步：前往點詞語譯與抄寫 ➔</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="panel" id="p2">
-    <div class="card">
-      <div class="title-lg">坦腹東床</div>
-      <p class="sub-txt">《世說新語・雅量》 ｜ 讀完先回答三問：誰派人來？門生看見什麼？最後選了誰？</p>
-      <p class="hint-txt">先讀原文，遇到不懂的詞可以點開注釋（課本 P.169）。</p>
-      <div class="poem-area">
-        <p>郗太尉在京口，<button type="button" class="kw" onclick="pickKw('g1',this,'遣（ㄑㄧㄢˇ）：派遣、差使。')">遣</button>門生與王丞相<button type="button" class="kw" onclick="pickKw('g1',this,'書：信件、書信。')">書</button>，求女婿。丞相<button type="button" class="kw" onclick="pickKw('g1',this,'語（ㄩˋ）：告訴、對……說。')">語</button><button type="button" class="kw" onclick="pickKw('g1',this,'郗（ㄔ）信：郗太尉派來的使者。「信」指傳送信件的人。')">郗信</button>：「君往<button type="button" class="kw" onclick="pickKw('g1',this,'東廂：東邊的廂房。')">東廂</button>，任意選之。」</p>
-        <p>門生歸，<button type="button" class="kw" onclick="pickKw('g1',this,'白：稟報、報告。')">白</button>郗曰：「王家<button type="button" class="kw" onclick="pickKw('g1',this,'諸郎：各位年輕子弟。「諸」是眾、各的意思。')">諸郎</button>，亦皆可嘉，聞來覓婿，<button type="button" class="kw" onclick="pickKw('g1',this,'咸（ㄒㄧㄢˊ）：都、皆。')">咸</button>自<button type="button" class="kw" onclick="pickKw('g1',this,'矜（ㄐㄧㄣ）持：拘謹不自在。')">矜持</button>；唯有一郎，在東床上<button type="button" class="kw" onclick="pickKw('g1',this,'坦腹：露出肚皮。「坦」是露出。')">坦腹</button>臥，<button type="button" class="kw" onclick="pickKw('g1',this,'如：好像。')">如</button>不聞。」</p>
-        <p>郗公云：「正此好！」<button type="button" class="kw" onclick="pickKw('g1',this,'訪之：打聽這個人。「之」代指後面的逸少（王羲之）。')">訪之</button>，乃是<button type="button" class="kw" onclick="pickKw('g1',this,'逸少：王羲之的字。東晉著名書法家。')">逸少</button>。<button type="button" class="kw" onclick="pickKw('g1',this,'因嫁女與焉：於是就把女兒嫁給了他。「焉」代指前面的逸少。')">因嫁女與焉</button>。</p>
-      </div>
-      <div class="gloss-box" id="g1">點一下原文標示的詞語，這裡會顯示解釋。</div>
-      <button type="button" class="action-btn" onclick="togBox('tr1')">▸ 看分段白話（抄寫於課本 P.169）</button>
-      <div class="trans-box" id="tr1">
-        <p><strong>第一段：</strong>郗太尉在京口時，派遣門生送信給丞相王導，信中想在王家挑選一位女婿。王丞相告訴郗太尉的使者：「你到東廂房去，隨意挑選吧！」</p>
-        <p><strong>第二段：</strong>門生回去後，向郗太尉報告說：「王家的年輕子弟們也都很不錯，聽說有人來挑女婿，個個都表現得拘謹莊重；只有一位年輕人，在東邊的床上露出肚皮躺著，好像完全沒聽見這回事一樣。」</p>
-        <p style="margin-bottom:0;"><strong>第三段：</strong>郗太尉說：「正是這個人最好！」派人打聽之後，原來他就是王羲之。於是就把女兒嫁給了他。</p>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="title-lg">王藍田食雞子</div>
-      <p class="sub-txt">《世說新語・忿狷》 ｜ 讀完先圈出原文動作：刺、擲、蹍、取、內、齧、吐。</p>
-      <p class="hint-txt">先讀原文，遇到不懂的詞可以點開注釋（課本 P.171）。</p>
-      <div class="poem-area">
-        <p><button type="button" class="kw" onclick="pickKw('g2',this,'王藍田：指王述，東晉人，封藍田侯，故稱王藍田。')">王藍田</button>性急，<button type="button" class="kw" onclick="pickKw('g2',this,'嘗（ㄔㄤˊ）：曾經。')">嘗</button>食<button type="button" class="kw" onclick="pickKw('g2',this,'雞子：雞蛋。')">雞子</button>，<button type="button" class="kw" onclick="pickKw('g2',this,'以：用。')">以</button><button type="button" class="kw" onclick="pickKw('g2',this,'筯（ㄓㄨˋ）：同「箸」，筷子。')">筯</button>刺<button type="button" class="kw" onclick="pickKw('g2',this,'之：代指雞子。')">之</button>，不得，便大怒，<button type="button" class="kw" onclick="pickKw('g2',this,'舉以擲地：拿起雞蛋扔在地上。其中「以」作「而」解，「擲」音ㄓˊ，指丟。')">舉以擲地</button>。</p>
-        <p>雞子<button type="button" class="kw" onclick="pickKw('g2',this,'於：在。')">於</button>地<button type="button" class="kw" onclick="pickKw('g2',this,'圓轉未止：在地上滾動轉個不停。')">圓轉未止</button>，<button type="button" class="kw" onclick="pickKw('g2',this,'仍：於是。')">仍</button>下地<button type="button" class="kw" onclick="pickKw('g2',this,'以：用。')">以</button><button type="button" class="kw" onclick="pickKw('g2',this,'屐（ㄐㄧ）齒：木屐底部凸出像牙齒的部分。')">屐齒</button><button type="button" class="kw" onclick="pickKw('g2',this,'蹍（ㄋㄧㄢˇ）：踩踏。')">蹍</button>之，又不得，<button type="button" class="kw" onclick="pickKw('g2',this,'瞋（ㄔㄣ）甚：非常憤怒。瞋，睜大眼睛發怒。')">瞋甚</button>。復<button type="button" class="kw" onclick="pickKw('g2',this,'於：從。')">於</button>地取<button type="button" class="kw" onclick="pickKw('g2',this,'內（ㄋㄚˋ）：同「納」，放入。')">內</button>口中，齧破<button type="button" class="kw" onclick="pickKw('g2',this,'即：立刻、馬上。')">即</button>吐之。</p>
-        <p><button type="button" class="kw" onclick="pickKw('g2',this,'王右軍：指王羲之，曾任右軍將軍。')">王右軍</button>聞而大笑，曰：「<button type="button" class="kw" onclick="pickKw('g2',this,'使：假使。')">使</button><button type="button" class="kw" onclick="pickKw('g2',this,'安期：王承，王藍田的父親，為人誠信有清譽。')">安期</button>有此性，<button type="button" class="kw" onclick="pickKw('g2',this,'猶：還、仍、尚且。')">猶</button>當無<button type="button" class="kw" onclick="pickKw('g2',this,'一豪：同「一毫」，比喻事物的極微小。')">一豪</button>可論，況藍田<button type="button" class="kw" onclick="pickKw('g2',this,'耶（ㄧㄝˊ）：同「邪」，語末疑問助詞，呢。')">耶</button>？」</p>
-      </div>
-      <div class="gloss-box" id="g2">點一下原文標示的詞語，這裡會顯示解釋。</div>
-      <button type="button" class="action-btn" onclick="togBox('tr2')">▸ 看分段白話（抄寫於課本 P.171）</button>
-      <div class="trans-box" id="tr2">
-        <p><strong>第一段：</strong>王藍田性情急躁，曾經在吃雞蛋時，用筷子去刺它，沒有刺到，就非常生氣，拿起雞蛋扔在地上。</p>
-        <p><strong>第二段：</strong>雞蛋在地上滾動轉個不停，他於是走下坐榻用木屐去踩踏它，又沒踩到，變得更加憤怒。他又從地上把雞蛋撿起來放入口中，用力咬破後立刻吐出來。</p>
-        <p style="margin-bottom:0;"><strong>第三段：</strong>王羲之聽說這件事後大笑說：「假使他父親王安期有這種急躁脾氣，尚且沒有一絲一毫可取之處了，更何況是王藍田呢？」</p>
-      </div>
-      <div style="margin-top:16px;">
-        <button type="button" class="action-btn" onclick="switchTab(3)">抄寫完成！前往文意小測驗（10題） ➔</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="panel" id="p3">
-    <div class="score-box" id="scoreBox"></div>
-    <div class="card">
-      <div class="title-lg">《世說新語》隨堂小測驗（共 10 題，每題 10 分）</div>
-      <div class="q-block" data-ans="B">
-        <div><strong>1. 下列關於《世說新語》一書的說明，何者「錯誤」？</strong></div>
-        <label><input type="radio" name="q1" value="A"> (A) 屬於漢魏六朝筆記小說，是中國志人小說的代表作。</label>
-        <label><input type="radio" name="q1" value="B"> (B) 由南朝劉義慶獨力撰寫完成，依朝代先後順序編排。</label>
-        <label><input type="radio" name="q1" value="C"> (C) 全書分為三十六類，主要記載東漢至東晉名士言行。</label>
-        <label><input type="radio" name="q1" value="D"> (D) 文字簡潔精鍊且故事趣味橫生，對後世小說影響深遠。</label>
-        <div class="exp-txt">【解析】答案為 (B)。由劉義慶召集文士合力編撰，且按性質分類（共三十六類）。</div>
-      </div>
-      <div class="q-block" data-ans="C">
-        <div><strong>2. 郗太尉決定將女兒嫁給王羲之，主要是欣賞他的哪種特質？</strong></div>
-        <label><input type="radio" name="q2" value="A"> (A) 飽讀詩書，才華洋溢。</label>
-        <label><input type="radio" name="q2" value="B"> (B) 體格強健，不畏寒暑。</label>
-        <label><input type="radio" name="q2" value="C"> (C) 本性率真，毫不做作。</label>
-        <label><input type="radio" name="q2" value="D"> (D) 孤芳自賞，特立獨行。</label>
-        <div class="exp-txt">【解析】答案為 (C)。唯有王羲之「坦腹臥，如不聞」，展現率真本性。</div>
-      </div>
-      <div class="q-block" data-ans="A">
-        <div><strong>3. 下列哪一個字詞的字音與字義配對，完全「正確」？</strong></div>
-        <label><input type="radio" name="q3" value="A"> (A) 以「筯」刺之：音ㄓㄨˋ，指筷子。</label>
-        <label><input type="radio" name="q3" value="B"> (B) 以屐齒「蹍」之：音ㄍㄣ，指跟隨。</label>
-        <label><input type="radio" name="q3" value="C"> (C) 取「內」口中：音ㄋㄟˋ，指裡面。</label>
-        <label><input type="radio" name="q3" value="D"> (D) 「齧」破即吐之：音ㄋㄧㄝˋ，指捏碎。</label>
-        <div class="exp-txt">【解析】答案為 (A)。(B) 蹍音ㄋㄧㄢˇ，踩踏；(C) 內音ㄋㄚˋ，放入；(D) 齧音ㄋㄧㄝˋ，咬。</div>
-      </div>
-      <div class="q-block" data-ans="D">
-        <div><strong>4. 關於〈坦腹東床〉的字詞與代詞分析，下列何者「正確」？</strong></div>
-        <label><input type="radio" name="q4" value="A"> (A) 「丞相語郗信」的「信」，是指王丞相寫的回信。</label>
-        <label><input type="radio" name="q4" value="B"> (B) 「任意選之」的「之」，是指東廂房裡的書法作品。</label>
-        <label><input type="radio" name="q4" value="C"> (C) 「訪之，乃是逸少」的「之」，是指郗太尉的門生。</label>
-        <label><input type="radio" name="q4" value="D"> (D) 「因嫁女與焉」的「焉」，是指前面提到的王逸少。</label>
-        <div class="exp-txt">【解析】答案為 (D)。(A) 信指使者；(B) 之指王家諸郎；(C) 之指在東床上坦腹臥的逸少。</div>
-      </div>
-      <div class="q-block" data-ans="B">
-        <div><strong>5. 《王藍田食雞子》一文中，作者主要是透過哪一種寫作手法來凸顯人物性格？</strong></div>
-        <label><input type="radio" name="q5" value="A"> (A) 透過細膩的內心獨白，剖析人物的焦慮。</label>
-        <label><input type="radio" name="q5" value="B"> (B) 透過一連串誇張動作，展現人物的急躁。</label>
-        <label><input type="radio" name="q5" value="C"> (C) 透過激烈的言語辯論，呈現人物的機智。</label>
-        <label><input type="radio" name="q5" value="D"> (D) 透過詳實的環境描寫，襯托人物的孤獨。</label>
-        <div class="exp-txt">【解析】答案為 (B)。文中以「刺、擲、蹍、取、內、齧、吐」等誇張動作刻畫急躁。</div>
-      </div>
-      <div class="q-block" data-ans="C">
-        <div><strong>6. 王羲之笑說：「使安期有此性，猶當無一豪可論，況藍田耶？」這句話的意思為何？</strong></div>
-        <label><input type="radio" name="q6" value="A"> (A) 讚美王安期教子有方，虎父無犬子。</label>
-        <label><input type="radio" name="q6" value="B"> (B) 認為王藍田比父親王安期更加穩重。</label>
-        <label><input type="radio" name="q6" value="C"> (C) 譏諷王藍田遠不如父親安期那般賢能。</label>
-        <label><input type="radio" name="q6" value="D"> (D) 感嘆安期父子兩人都同樣性急且魯莽。</label>
-        <div class="exp-txt">【解析】答案為 (C)。連名聲好的安期若有此脾氣都無可取，何況王藍田呢？</div>
-      </div>
-      <div class="q-block" data-ans="A">
-        <div><strong>7. 下列魏晉名士與其「形象特色」的配對，何者「正確」？</strong></div>
-        <label><input type="radio" name="q7" value="A"> (A) 郝隆七月七日赤身坦腹躺太陽下 ── 不隨流俗。</label>
-        <label><input type="radio" name="q7" value="B"> (B) 王戎賣李子前先把李核鑽個洞 ── 眼光獨特。</label>
-        <label><input type="radio" name="q7" value="C"> (C) 孔融反駁陳韙小時了了的言論 ── 吝嗇小氣。</label>
-        <label><input type="radio" name="q7" value="D"> (D) 王藍田質疑王導說話未必全對 ── 聰慧機靈。</label>
-        <div class="exp-txt">【解析】答案為 (A)。(B) 王戎吝嗇小氣；(C) 孔融聰慧機靈；(D) 王藍田不隨聲附和。</div>
-      </div>
-      <div class="q-block" data-ans="D">
-        <div><strong>8. 下列成語皆出自《世說新語》，何者的解釋與使用情境「不恰當」？</strong></div>
-        <label><input type="radio" name="q8" value="A"> (A) 東床快婿：用來稱讚別人女婿才貌出眾。</label>
-        <label><input type="radio" name="q8" value="B"> (B) 自慚形穢：比喻因不如別人而感到羞愧。</label>
-        <label><input type="radio" name="q8" value="C"> (C) 擲果盈車：用來形容男子容貌極為英俊。</label>
-        <label><input type="radio" name="q8" value="D"> (D) 小時了了：用來讚美少年長大必成大器。</label>
-        <div class="exp-txt">【解析】答案為 (D)。「小時了了，大未必佳」帶戲謔語氣，不可用來讚美長大必成大器。</div>
-      </div>
-      <div class="q-block" data-ans="B">
-        <div><strong>9. 關於〈坦腹東床〉與〈王藍田食雞子〉兩則故事的情節理解，下列何者「正確」？</strong></div>
-        <label><input type="radio" name="q9" value="A"> (A) 郗太尉親自到王家挑選女婿，最後看中王羲之。</label>
-        <label><input type="radio" name="q9" value="B"> (B) 王藍田先用筷子刺蛋、再以木屐踩蛋，最後咬破吐出。</label>
-        <label><input type="radio" name="q9" value="C"> (C) 王家諸郎聽聞來覓婿都十分隨意，唯有王羲之最拘謹。</label>
-        <label><input type="radio" name="q9" value="D"> (D) 王藍田吃雞蛋時不小心打翻湯碗，因此氣得大發雷霆。</label>
-        <div class="exp-txt">【解析】答案為 (B)。文中寫王藍田先「以筯刺之」，不得後「舉以擲地」，再「以屐齒蹍之」，又不得後「復於地取內口中，齧破即吐之」。(A) 是派門生送信並聽門生回報後決定；(C) 諸郎「咸自矜持」，唯獨王羲之坦腹臥；(D) 是因刺不到雞蛋而發怒。</div>
-      </div>
-      <div class="q-block" data-ans="C">
-        <div><strong>10. 關於《世說新語》的寫作特色，下列敘述何者「正確」？</strong></div>
-        <label><input type="radio" name="q10" value="A"> (A) 屬於嚴謹的史傳文學，所有情節皆經嚴格考證。</label>
-        <label><input type="radio" name="q10" value="B"> (B) 內容以神怪靈異為主，與《搜神記》屬於同類。</label>
-        <label><input type="radio" name="q10" value="C"> (C) 善用對比、譬喻與誇飾，讓名士形象躍然紙上。</label>
-        <label><input type="radio" name="q10" value="D"> (D) 每則故事篇幅冗長，偏向細膩描寫戰爭經過。</label>
-        <div class="exp-txt">【解析】答案為 (C)。《世說新語》是志人小說，篇幅精鍊，善用對比、譬喻與誇飾。</div>
-      </div>
-      <button type="button" class="submit-btn" onclick="scoreQuiz()">送出答案（查看 10 題成績與解析）</button>
-    </div>
-  </div>
-</div>
-
+<header class="top"><div class="brand"><span class="brandmark">✧</span> YISHAN'S UNIVERSE</div><div class="top-actions"><button id="manage">收藏備份</button><button class="primary" id="add">＋ 新增星球</button></div></header>
+<main>
+<section class="hero"><div class="hero-copy"><p class="eyebrow">我的共備宇宙</p><h1>怡姍的共備收藏庫</h1><p>把每一次教學靈感，收藏成一顆星球。<br>需要的時候，隨時出發。</p></div><div class="hero-art" aria-hidden="true"><div class="giant"></div><div class="orbit"></div><div class="moon"></div><span class="twinkle one">✧</span><span class="twinkle two">✦</span><span class="twinkle three">✧</span></div></section>
+<div class="toolbar"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜尋課文、網頁名稱、標籤…" aria-label="搜尋網頁"><button id="clear" aria-label="清除搜尋" hidden>×</button></label><select id="sort" aria-label="排序"><option value="default">預設排序</option><option value="recent">最近開啟</option><option value="name">名稱排序</option><option value="added">最新新增</option></select></div>
+<nav class="filters" id="filters" aria-label="網頁分類"></nav><div id="universe" aria-live="polite"></div>
+</main><footer><span>怡姍的共備宇宙 · 每顆星球都是一段用心的創作。</span><span id="total"></span></footer>
+<dialog id="editor"><form id="entry-form"><div class="dialog-title"><h2 id="editor-title">新增星球</h2><button class="x" type="button" data-close="editor" aria-label="關閉">×</button></div><div class="field"><label for="title">星球名稱</label><input id="title" required maxlength="100" placeholder="例如：木蘭詩｜互動自學教室"></div><div class="field"><label for="url">網頁網址</label><input id="url" type="url" placeholder="https://..." required></div><div class="field"><label for="category">星球群島</label><select id="category"></select></div><div class="field"><label for="desc">簡短介紹</label><textarea id="desc" maxlength="300" placeholder="記錄此網頁的教學用途或內容"></textarea></div><div class="field"><label for="tags">搜尋標籤（以頓號或逗號分隔）</label><input id="tags" maxlength="200" placeholder="國二、古文、自學"></div><div class="dialog-actions"><button type="button" class="danger" id="delete">移除星球</button><button type="button" class="secondary" data-close="editor">取消</button><button class="primary" type="submit">儲存星球</button></div></form></dialog>
+<dialog id="backup"><div class="dialog-title"><h2>收藏備份</h2><button class="x" data-close="backup" aria-label="關閉">×</button></div><p class="notice">目前新增的星球、收藏及編輯紀錄儲存在這個瀏覽器。匯出備份後，可在其他裝置匯入，保留完整收藏。</p><div class="menu-grid"><button id="export">匯出全部星球與收藏（JSON）</button><button id="import">匯入備份（JSON）</button><input id="file" type="file" accept=".json,application/json" hidden></div></dialog>
+<div class="toast" id="toast" role="status"></div>
 <script>
-window.switchTab = function(n) {
-  for (var i = 1; i <= 3; i++) {
-    var p = document.getElementById("p" + i);
-    var b = document.getElementById("btn" + i);
-    if (p) p.className = (i === n) ? "panel active" : "panel";
-    if (b) b.className = (i === n) ? "tab-btn active" : "tab-btn";
-  }
+const CATS={
+teach:{name:"國文共備星群",label:"國文教學",icon:"✦",emoji:"📖",light:"#d4c6ff",mid:"#977edc",dark:"#503f8e",halo:"#a891de52",ring:"#c6b6fa",desc:"課文、自學與數位教材"},
+class:{name:"班級經營星群",label:"班級經營",icon:"✦",emoji:"🌱",light:"#c9f4df",mid:"#6fc9aa",dark:"#2b756f",halo:"#78d9c34a",ring:"#b8ecdb",desc:"班級日常及導師工具"},
+work:{name:"教師工作星群",label:"教師工具",icon:"✦",emoji:"🗂️",light:"#c1e5ff",mid:"#70a9e0",dark:"#345a9d",halo:"#79b5ff49",ring:"#b3d8ff",desc:"教學工作、親師與資源入口"},
+personal:{name:"私人生活星群",label:"個人收藏",icon:"✦",emoji:"☾",light:"#ffd6b3",mid:"#df977e",dark:"#9b5065",halo:"#f6ab864b",ring:"#ffd7c3",desc:"個人創作與生活紀錄"},
+other:{name:"其他星群",label:"其他",icon:"✦",emoji:"✨",light:"#f1e6ae",mid:"#bfa75c",dark:"#695e32",halo:"#f1d77440",ring:"#e6d394",desc:"其他值得收藏的網頁"}
 };
-window.togBox = function(id) {
-  var el = document.getElementById(id);
-  if (!el) return;
-  var has = el.className.indexOf("show") > -1;
-  el.className = el.className.replace(" show", "");
-  if (!has) el.className = el.className + " show";
-};
-window.pickKw = function(gid, el, txt) {
-  var card = el.parentNode.parentNode;
-  var kws = card.getElementsByClassName("kw");
-  for (var i = 0; i < kws.length; i++) {
-    kws[i].className = kws[i].className.replace(" on", "");
-  }
-  el.className = el.className + " on";
-  var box = document.getElementById(gid);
-  if (box) box.innerHTML = "<strong>【" + el.innerText + "】</strong>" + txt;
-};
-window.scoreQuiz = function() {
-  var qs = document.getElementsByClassName("q-block");
-  var total = 0;
-  var unans = 0;
-  for (var i = 0; i < qs.length; i++) {
-    var rs = document.getElementsByName("q" + (i + 1));
-    var picked = false;
-    for (var r = 0; r < rs.length; r++) {
-      if (rs[r].checked) picked = true;
-    }
-    if (!picked) unans++;
-  }
-  if (unans > 0) {
-    alert("還有 " + unans + " 題沒寫喔！");
-    return;
-  }
-  for (var j = 0; j < qs.length; j++) {
-    var ans = qs[j].getAttribute("data-ans");
-    var rs2 = document.getElementsByName("q" + (j + 1));
-    var val = "";
-    for (var r2 = 0; r2 < rs2.length; r2++) {
-      if (rs2[r2].checked) val = rs2[r2].value;
-    }
-    var exp = qs[j].getElementsByClassName("exp-txt")[0];
-    if (exp) exp.className = (val === ans) ? "exp-txt ok" : "exp-txt no";
-    if (val === ans) total += 10;
-  }
-  var sb = document.getElementById("scoreBox");
-  if (sb) {
-    sb.style.display = "block";
-    sb.innerText = "測驗完成！本次得分：" + total + " 分（每題 10 分）";
-  }
-};
+const SEED=[
+{id:"painting",title:"畫的哀傷｜小說閱讀自學教室",url:"https://painting-sorrow-reading-lab.yishan-lo0814.chatgpt.site",category:"teach",desc:"兩節課的小說閱讀、故事山、互動練習及理解。",tags:["八年級","小說","自學"],symbol:"🖼️"},
+{id:"shishuo",title:"世說新語｜魏晉人物偵探社",url:"https://shishuo-reading-lab.yishan-lo0814.chatgpt.site",category:"teach",desc:"走進魏晉人物故事，透過自學關卡與測驗理解文本。",tags:["八年級","古文","自學"],symbol:"🔎"},
+{id:"zhang1",title:"張釋之執法｜第一節課",url:"https://lo-shan14.github.io/yishan.github.io/zhang-shizhi.html",category:"teach",desc:"認識《史記》、司馬遷與課文閱讀關卡。",tags:["八年級","古文","GitHub"],symbol:"📜"},
+{id:"zhang2",title:"張釋之執法｜第二節課",url:"https://lo-shan14.github.io/yishan.github.io/2-zhang-shizhi.html",category:"teach",desc:"延伸課文理解，進行第二節的學習任務。",tags:["八年級","古文","GitHub"],symbol:"⚖️"},
+{id:"class21",title:"21班・我們的星辰大海",url:"https://class21-star-ocean.yishan-lo0814.chatgpt.site",category:"class",desc:"收藏班級回憶、新聞佳作與孩子們的創作。",tags:["821","班級作品","回憶"],symbol:"🌊"},
+{id:"points",title:"821 星海點數站",url:"https://class-821-star-points.yishan-lo0814.chatgpt.site",category:"class",desc:"班級加扣點、成長紀錄與嘉獎管理。",tags:["821","點數","班級制度"],symbol:"⭐"},
+{id:"rewards",title:"821 星海獎勵兌換站",url:"https://class821-rewards-station.yishan-lo0814.chatgpt.site",category:"class",desc:"段考達標獎勵、點數折抵及餐點彙整紀錄。",tags:["821","段考","獎勵"],symbol:"🎁"},
+{id:"studio",title:"怡姍的教室｜教學與導師工作站",url:"https://yishan-teaching-studio.robustflea34.chatgpt.site",category:"work",desc:"整理備課靈感、教學工具、導師日常與行政工作。",tags:["教師工作站","備課","導師"],symbol:"🏫"},
+{id:"grades",title:"怡姍老師的親師成績站",url:"https://yishan-family-grades.robustflea34.chatgpt.site",category:"work",desc:"國文平時成績管理與家長專屬查詢入口。",tags:["成績","親師","國文"],symbol:"📊"},
+{id:"github",title:"怡姍的 GitHub Pages 網站",url:"https://lo-shan14.github.io/yishan.github.io/",category:"work",desc:"已建立的 GitHub 教學網站首頁。",tags:["GitHub","教學資源"],symbol:"💻"},
+{id:"days",title:"怡姍的小日子｜留一點時間給自己",url:"https://yishan-little-days.robustflea34.chatgpt.site",category:"personal",desc:"收藏心情、生活中的小確幸與願望。",tags:["日記","生活紀錄"],symbol:"🌙"},
+{id:"memory",title:"把日子寫成我們",url:"https://our-little-days-yishan-1028.robustflea34.chatgpt.site",category:"personal",desc:"個人紀念日互動網頁。",tags:["紀念日","回憶"],symbol:"🪐"}
+];
+const KEY="yishan-island-collection-v1";let data={entries:SEED.map(x=>({...x})),stars:[],recent:{}};let category="all",editing=null;
+function validURL(value){try{let u=new URL(value);return ["http:","https:"].includes(u.protocol)}catch{return false}}
+function parseData(raw){if(!raw||!Array.isArray(raw.entries)||!Array.isArray(raw.stars))throw Error("格式不正確");let ids=new Set();let entries=raw.entries.map(x=>{if(!x||typeof x.id!=="string"||ids.has(x.id)||typeof x.title!=="string"||!x.title.trim()||!validURL(x.url)||!CATS[x.category])throw Error("星球資料不正確");ids.add(x.id);return {id:x.id,title:x.title.slice(0,100),url:x.url,category:x.category,desc:String(x.desc||"").slice(0,300),tags:Array.isArray(x.tags)?x.tags.filter(t=>typeof t==="string").slice(0,20):[],symbol:typeof x.symbol==="string"?x.symbol.slice(0,12):CATS[x.category].emoji,added:Number(x.added)||0}});return {entries,stars:raw.stars.filter(id=>ids.has(id)),recent:raw.recent&&typeof raw.recent==="object"&&!Array.isArray(raw.recent)?Object.fromEntries(Object.entries(raw.recent).filter(([k,v])=>ids.has(k)&&Number.isFinite(v))):{}}}
+try{let raw=localStorage.getItem(KEY);if(raw)data=parseData(JSON.parse(raw))}catch(e){console.warn(e)}
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch{toast("瀏覽器儲存失敗，請先匯出備份");return false}}
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+let toastTimer;function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2400)}
+function styleFor(n,c){for(const k of ["light","mid","dark","halo","ring"])n.style.setProperty("--"+k,c[k])}
+function renderFilters(){let f=$("filters");f.replaceChildren();let options=[["all","全部星球","#b6caff",data.entries.length],["fav","我的收藏","#ffda90",data.stars.length],...Object.entries(CATS).map(([k,v])=>[k,v.label,v.light,data.entries.filter(x=>x.category===k).length])];for(const [id,title,color,count] of options){let b=el("button","filter"+(id===category?" active":""));b.setAttribute("aria-pressed",id===category);let d=el("span","dot");d.style.setProperty("--c",color);b.append(d,document.createTextNode(title),el("span","count",count));b.onclick=()=>{category=id;render()};f.append(b)}}
+function card(item){let c=CATS[item.category],a=el("article","island");styleFor(a,c);let v=el("div","island-visual");let p=el("a","planet");p.href=item.url;p.target="_blank";p.rel="noopener noreferrer";p.setAttribute("aria-label","探索："+item.title);p.onclick=()=>{data.recent[item.id]=Date.now();save()};v.append(el("span","little-star","✧"),el("span","little-star s2","✦"),el("span","satellite"),p);let star=el("button","fav"+(data.stars.includes(item.id)?" on":""),data.stars.includes(item.id)?"★":"☆");star.title=data.stars.includes(item.id)?"取消收藏":"加入收藏";star.setAttribute("aria-label",star.title+"："+item.title);star.setAttribute("aria-pressed",data.stars.includes(item.id));star.onclick=()=>{let has=data.stars.includes(item.id);data.stars=has?data.stars.filter(id=>id!==item.id):[...data.stars,item.id];save();render();toast(has?"已取消收藏":"已收藏星球")};v.append(star);let body=el("div","content");body.append(el("div","label",c.label),el("h3","",item.title),el("p","desc",item.desc||"尚未加入介紹"));let tags=el("div","tags");item.tags.forEach(t=>tags.append(el("span","tag",t)));body.append(tags);let actions=el("div","actions");let link=el("a","visit","探索星球");link.href=item.url;link.target="_blank";link.rel="noopener noreferrer";link.onclick=()=>{data.recent[item.id]=Date.now();save();if($("sort").value==="recent")setTimeout(render,0)};let copy=el("button","mini","⧉");copy.title="複製網址";copy.setAttribute("aria-label","複製網址："+item.title);copy.onclick=async()=>{try{await navigator.clipboard.writeText(item.url);toast("網址已複製")}catch{let t=document.createElement("textarea");t.value=item.url;t.style.position="fixed";t.style.opacity="0";document.body.append(t);t.select();let ok=document.execCommand("copy");t.remove();toast(ok?"網址已複製":"無法複製，請使用編輯功能查看網址")}};let edit=el("button","mini","✎");edit.title="編輯星球";edit.setAttribute("aria-label","編輯："+item.title);edit.onclick=()=>openEditor(item);actions.append(link,copy,edit);body.append(actions);a.append(v,body);return a}
+function render(){renderFilters();let q=$("search").value.trim().toLowerCase();$("clear").hidden=!q;let rows=data.entries.filter(i=>(category==="all"||category==="fav"&&data.stars.includes(i.id)||i.category===category)&&(!q||[i.title,i.desc,i.url,CATS[i.category].label,...i.tags].join(" ").toLowerCase().includes(q)));let sort=$("sort").value;if(sort==="name")rows.sort((a,b)=>a.title.localeCompare(b.title,"zh-Hant"));if(sort==="recent")rows.sort((a,b)=>(data.recent[b.id]||0)-(data.recent[a.id]||0));if(sort==="added")rows.sort((a,b)=>(b.added||0)-(a.added||0));let root=$("universe");root.replaceChildren();if(!rows.length){let empty=el("section","empty");empty.append(el("div","","✧"),el("h2","",category==="fav"&&!q?"還沒有收藏星球":"沒有符合的星球"),el("p","",category==="fav"&&!q?"點選星球右上角的星星，即可將它加入收藏。":"試試其他關鍵字或新增新的網頁。"));root.append(empty)}else{let groups=sort==="default"&&category!=="fav"?Object.keys(CATS).map(k=>[k,rows.filter(x=>x.category===k)]).filter(x=>x[1].length):[[null,rows]];for(let [k,arr] of groups){let section=el("section","section");let head=el("div","section-header");let icon=el("span","section-icon","✦");icon.style.setProperty("--c",k?CATS[k].light:"#b6caff");head.append(icon,el("h2","",k?CATS[k].name:category==="fav"?"我的收藏": "搜尋與排序結果"),el("p","",arr.length+" 顆星球"));let grid=el("div","islands");arr.forEach(x=>grid.append(card(x)));section.append(head,grid);root.append(section)}}$("total").textContent="顯示 "+rows.length+" / "+data.entries.length+" 顆星球 · "+data.stars.length+" 顆收藏"}
+for(const [key,c] of Object.entries(CATS)){let opt=el("option","",c.label);opt.value=key;$("category").append(opt)}
+function openEditor(item){editing=item?.id||null;$("editor-title").textContent=item?"編輯星球":"新增星球";$("title").value=item?.title||"";$("url").value=item?.url||"";$("category").value=item?.category||(CATS[category]?category:"teach");$("desc").value=item?.desc||"";$("tags").value=item?.tags.join("、")||"";$("delete").hidden=!item;$("editor").showModal()}
+$("add").onclick=()=>openEditor(null);$("manage").onclick=()=>$("backup").showModal();$("search").oninput=render;$("clear").onclick=()=>{$("search").value="";render();$("search").focus()};$("sort").onchange=render;
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).close());$("entry-form").onsubmit=e=>{e.preventDefault();let url=$("url").value.trim();if(!validURL(url)){toast("請輸入有效的 http 或 https 網址");return}let existing=data.entries.find(i=>i.id===editing);let cat=$("category").value;let item={id:editing||crypto.randomUUID(),title:$("title").value.trim(),url,category:cat,desc:$("desc").value.trim(),tags:[...new Set($("tags").value.split(/[,，、]+/).map(s=>s.trim()).filter(Boolean))],symbol:existing?.category===cat?existing.symbol:CATS[cat].emoji,added:existing?.added||Date.now()};if(!item.title){toast("請輸入星球名稱");return}if(editing)data.entries=data.entries.map(x=>x.id===editing?item:x);else data.entries.unshift(item);let wasEdit=!!editing;save();$("editor").close();category="all";$("search").value="";render();toast(wasEdit?"星球已更新":"新星球已加入宇宙")};
+$("delete").onclick=()=>{if(!editing)return;let item=data.entries.find(x=>x.id===editing);if(!confirm("確定從收藏庫移除「"+item.title+"」？原本的網頁不會被刪除。"))return;data.entries=data.entries.filter(x=>x.id!==editing);data.stars=data.stars.filter(x=>x!==editing);delete data.recent[editing];save();$("editor").close();render();toast("已移除星球")};
+$("export").onclick=()=>{let url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));let a=el("a");a.href=url;a.download="怡姍的共備星球收藏.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("已產生備份檔")};
+$("import").onclick=()=>$("file").click();$("file").onchange=async()=>{let file=$("file").files[0];if(!file)return;try{if(file.size>2e6)throw Error("檔案過大");let next=parseData(JSON.parse(await file.text()));if(!confirm("匯入 "+next.entries.length+" 顆星球，並取代目前這個瀏覽器的收藏？"))return;data=next;save();$("backup").close();category="all";$("search").value="";render();toast("已匯入收藏")}catch(e){toast("無法匯入："+e.message)}finally{$("file").value=""}};
+render();
 </script>
-</body>
-</html>
+</body></html>
