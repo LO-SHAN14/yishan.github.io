@@ -150,6 +150,7 @@ function bindSubmission(){
   const endpoint=form.action;
   function finish(){if(ended)return;ended=true;clearTimeout(timer);clearTimeout(pollTimer);if(activeProbe)activeProbe();window.removeEventListener("message",onReceipt);frame.remove();form.remove();sending=false;if($("submitAll")){$("submitAll").disabled=false;$("submitAll").textContent="一鍵繳交作業"}}
   function success(d){
+   if(ended)return;
    finish();
    const s1=quizRecord(3).score*5,s2=quizRecord(6).score*5;
    if(Number(d.score1)!==s1||Number(d.score2)!==s2||Number(d.total)!==s1+s2){showSubmit("老師已收到，但試算表分數與本頁不同，請通知老師核對。",true);return}
@@ -165,7 +166,7 @@ function bindSubmission(){
    if(ended)return;
    const cb="huaReceipt_"+crypto.randomUUID().replace(/-/g,"");
    const tag=document.createElement("script");let probeTimeout,cleaned=false;
-   function clean(){if(cleaned)return;cleaned=true;clearTimeout(probeTimeout);delete window[cb];tag.remove();activeProbe=null}
+   function clean(){if(cleaned)return;cleaned=true;clearTimeout(probeTimeout);window[cb]=()=>{};setTimeout(()=>delete window[cb],60000);tag.remove();activeProbe=null}
    activeProbe=clean;
    window[cb]=data=>{clean();if(!ended)callback(data)};
    tag.onerror=()=>{clean();if(!ended)callback(null)};
