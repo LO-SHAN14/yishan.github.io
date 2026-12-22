@@ -14,8 +14,8 @@
 .opt.answerGreen,.opt.answerGreen:has(input:checked){background:#e6f3e9;border-color:#9cc6a9;color:var(--ink);font-weight:600}.opt.answerPink,.opt.answerPink:hover,.opt.answerPink:has(input:checked){background:#fce8ee;border-color:#e3afbd;color:var(--ink);font-weight:600}.teacherPage #message{margin-top:16px;color:#28766d;font-weight:700}
 .sectionHead{margin-top:28px}
 
-.submitGrid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:600px){.submitGrid{grid-template-columns:1fr 1fr}.submitGrid label:last-child{grid-column:1/-1}}.totalScore{border-width:2px;font-size:18px}.totalScore b{font-size:22px;color:#215f55}</style></head>
-<body><header class="top"><div class="brand"><span class="mark">畫</span><div>小說閱讀自學教室<small>八年級國文 · 第十課</small></div></div><div class="progress"><div><span>學習進度</span><b id="progressText">0 / 8</b></div><div class="track"><i id="bar"></i></div></div></header>
+.submitGrid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:600px){.submitGrid{grid-template-columns:1fr 1fr}.submitGrid label:last-child{grid-column:1/-1}}.totalScore{border-width:2px;font-size:18px}.totalScore b{font-size:22px;color:#215f55}#resetLearning{border:1px solid var(--line);background:white;border-radius:9px;padding:6px 10px;font-size:12px;white-space:nowrap;color:var(--muted)}.reset-wrap{display:flex;align-items:center;gap:12px}@media(max-width:600px){.reset-wrap{flex-direction:column;gap:4px}.reset-wrap .progress{width:105px}#resetLearning{padding:3px 6px;font-size:11px}}</style></head>
+<body><header class="top"><div class="brand"><span class="mark">畫</span><div>小說閱讀自學教室<small>八年級國文 · 第十課</small></div></div><div class="reset-wrap"><div class="progress"><div><span>學習進度</span><b id="progressText">0 / 8</b></div><div class="track"><i id="bar"></i></div></div><button type="button" id="resetLearning">重置學習紀錄</button></div></header>
 <div class="shell"><aside><div class="sidehead">學習路線</div><nav id="nav"></nav><div class="sidenote">準備課本、平板與兩色筆。<br>請依序閱讀課文、完成互動練習及測驗。</div></aside>
 <main><section class="hero"><div class="hero-copy"><span class="eyebrow">國木田獨步 · 成長小說</span><h1>畫的哀傷</h1><p>從競爭到理解，沿著故事的起伏，讀懂一段珍貴友誼。</p><div class="hero-meta"><span>45 分鐘自學</span><span>8 個學習任務</span><span>課本筆記 ＋ 互動闖關</span></div></div><div class="art" aria-hidden="true"><div class="sun"></div><div class="hill h1"></div><div class="hill h2"></div><div class="river"></div><div class="frame"><div class="canvas"><div class="paint-sun"></div><div class="paint-land"></div><div class="paint-river"></div></div></div><div class="easel"></div></div></section>
 
@@ -231,4 +231,9 @@ function bind(i){
 $("prev").onclick=()=>go(state.current-1);$("next").onclick=()=>{if(state.current<7)go(state.current+1);else{let missing=steps.filter((_,n)=>!state.done.includes(n));$("footStatus").textContent=missing.length?"尚未完成："+missing.map(s=>s.nav).join("、"):"恭喜！8 個任務全部完成。"}};render();
 
 if(typeof window!=="undefined")window.addEventListener("storage",e=>{if(e.key==="painting-sorrow-v1"&&e.newValue===null)location.reload()});
+
+ document.getElementById("resetLearning").addEventListener("click",()=>{
+ if(!confirm("確定清除本裝置的所有學習紀錄？包含姓名、測驗、心得及進度。已繳交至試算表的資料不會刪除。"))return;
+ try{localStorage.removeItem("painting-sorrow-v1");location.reload()}catch(e){alert("無法清除瀏覽器資料，請確認瀏覽器設定。")}
+ });
 </script></body></html>
