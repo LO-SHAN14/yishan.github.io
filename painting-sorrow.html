@@ -184,15 +184,8 @@ function bindSubmission(){
   }
   window.addEventListener("message",onReceipt);
   timer=setTimeout(()=>{finish();showSubmit("尚未確認收件。請重試確認，系統不會重複新增作業。",true)},65000);
-  // 先查同一份作業是否已收到，避免因舊畫面停在傳送中而重複寫入。
-  probe(d=>{
-   if(d?.version!=="hua100-v3"){
-    finish();showSubmit("無法確認新版收件程式。請老師更新 Apps Script 部署，並確認網址仍正確。",true);return
-   }
-   if(d.needsSetup){finish();showSubmit("請老師先執行百分制 setup。",true);return}
-   if(d.found&&d.id===pending.id){success(d);return}
-   try{form.submit();pollTimer=setTimeout(poll,1500)}catch{finish();showSubmit("傳送失敗，請重試。",true)}
-  });
+  // 直接送出，不讓收件查詢阻擋 POST。
+  try{form.submit();pollTimer=setTimeout(poll,1500)}catch{finish();showSubmit("傳送失敗，請重試。",true)}
 
  };
 }
